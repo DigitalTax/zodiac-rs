@@ -51,5 +51,15 @@ jobs:
         run: cargo run -q -p zodiac-rs-codegen -- --ir examples/basic/ir --out examples/basic/src/generated --hooks-path crate::hooks --overrides examples/basic/overrides.json --check
       - name: Rust matches Zod
         run: cargo test -p zodiac-rs-example-basic
+      - name: Adversarial suite - export Zod schemas and record expected outputs
+        run: pnpm --filter zodiac-rs-example-adversarial export
+      - name: Adversarial suite - generated Rust is up to date
+        run: cargo run -q -p zodiac-rs-codegen -- --ir examples/adversarial/ir --out examples/adversarial/src/generated --hooks-path crate::hooks --overrides examples/adversarial/overrides.json --check
+      - name: Adversarial suite - conformance, runtime unions and hostile inputs
+        run: cargo test -p zodiac-rs-example-adversarial
+      - name: Adversarial suite - seeded differential fuzzing against Zod
+        run: |
+          pnpm --filter zodiac-rs-example-adversarial fuzz
+          cargo test -p zodiac-rs-example-adversarial --test fuzz -- --include-ignored
       - name: Recorded files are committed
-        run: git diff --exit-code examples/basic
+        run: git diff --exit-code examples/basic examples/adversarial

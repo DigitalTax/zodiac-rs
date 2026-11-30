@@ -49,3 +49,21 @@ let n = zodiac_rs::conformance::run(&cases_dir, &expected_dir, my_crate::generat
 ```
 
 `run` takes any dispatcher `Fn(module, schema, input) -> Option<Value>`, so it works with hand-written ones too.
+
+## The adversarial suite
+
+`examples/adversarial` has one schema per Zod feature or suspected divergence, wired like `examples/basic`
+(export -> codegen -> hooks -> conformance), plus:
+
+```sh
+examples/adversarial/regenerate.sh                          # export + codegen (add --check in CI)
+cargo test -p zodiac-rs-example-adversarial                 # hand-written cases, runtime unions, hostile inputs
+pnpm --filter zodiac-rs-example-adversarial fuzz            # seeded inputs + Zod's answers (FUZZ_SEED, FUZZ_ITERATIONS)
+cargo test -p zodiac-rs-example-adversarial --test fuzz -- --include-ignored
+cargo test -p zodiac-rs-codegen                             # adversarial IR, CLI, generated code must compile
+pnpm test                                                   # exporter and recorder
+```
+
+Divergences already reported live in `tests/known-failures/*.txt` (and as `it.fails` in the npm tests): they are
+printed on every run, a new divergence fails, and a listed one that starts passing fails too until you remove it.
+`ZODIAC_STRICT=1` turns every known failure red.
