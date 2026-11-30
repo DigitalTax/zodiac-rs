@@ -8,6 +8,10 @@ updates:
     directory: /
     schedule: { interval: weekly }
     groups: { npm: { patterns: ["*"] } }
+    ignore:
+      # zodiac-rs reproduces Zod 3 semantics; Zod 4 changes messages and internals. Supporting it is its own issue.
+      - dependency-name: zod
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
