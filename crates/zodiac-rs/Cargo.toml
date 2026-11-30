@@ -1,0 +1,21 @@
+[package]
+name = "zodiac-rs"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Zod 3 validation semantics in Rust: same output, error paths and default messages as Zod."
+readme = "../../README.md"
+keywords = ["zod", "validation", "schema", "json", "codegen"]
+categories = ["parser-implementations", "web-programming"]
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+regex = "1"
+serde = "1"
+serde_json = "1"
+
+[lints]
+workspace = true
