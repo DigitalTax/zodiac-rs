@@ -1,0 +1,10 @@
+{
+  "name": "zodiac-rs-workspace",
+  "private": true,
+  "license": "MIT OR Apache-2.0",
+  "packageManager": "pnpm@11.5.3",
+  "scripts": {
+    "build": "pnpm --filter @digitaltax/zodiac-rs build",
+    "test": "pnpm --filter @digitaltax/zodiac-rs test"
+  }
+}

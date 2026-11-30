@@ -1,0 +1,26 @@
+{
+  "name": "@digitaltax/zodiac-rs",
+  "version": "0.1.0",
+  "description": "Exports Zod 3 schemas to the JSON IR that zodiac-rs-codegen turns into Rust, and records Zod's answers for conformance tests.",
+  "license": "MIT OR Apache-2.0",
+  "repository": { "type": "git", "url": "git+https://github.com/DigitalTax/zodiac-rs.git", "directory": "packages/zodiac-rs" },
+  "keywords": ["zod", "rust", "codegen", "validation"],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": { "zod": "^3.25.0" },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0",
+    "zod": "^3.25.0"
+  }
+}
