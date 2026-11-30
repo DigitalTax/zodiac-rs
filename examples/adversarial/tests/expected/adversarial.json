@@ -3103,5 +3103,3431 @@
     "empty": {
       "ok": []
     }
+  },
+  "BiInclusive": {
+    "0": {
+      "ok": 0
+    },
+    "1": {
+      "ok": 1
+    },
+    "4": {
+      "ok": 4
+    },
+    "5": {
+      "ok": 5
+    },
+    "6": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "10": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "11": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "100": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "101": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "255": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "256": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "1000": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "1001": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "-0": {
+      "ok": 0
+    },
+    "-1": {
+      "ok": -1
+    },
+    "-5": {
+      "ok": -5
+    },
+    "-6": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to -5"
+        ]
+      }
+    },
+    "2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "-2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "4.999": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "-0.4": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "10.4": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float",
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "-1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to -5"
+        ]
+      }
+    },
+    "1e21": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "2^53-1": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "-(2^53-1)": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to -5"
+        ]
+      }
+    },
+    "2^53": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "-2^53": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to -5"
+        ]
+      }
+    },
+    "2^53+1 (reads as 2^53)": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "2^53+2": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "string 5": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received string"
+        ]
+      }
+    },
+    "null": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received null"
+        ]
+      }
+    },
+    "true": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received boolean"
+        ]
+      }
+    },
+    "[5]": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received array"
+        ]
+      }
+    },
+    "{}": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received object"
+        ]
+      }
+    }
+  },
+  "BiExclusive": {
+    "0": {
+      "ok": 0
+    },
+    "1": {
+      "ok": 1
+    },
+    "4": {
+      "ok": 4
+    },
+    "5": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 5"
+        ]
+      }
+    },
+    "6": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 5"
+        ]
+      }
+    },
+    "10": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 5"
+        ]
+      }
+    },
+    "11": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 5"
+        ]
+      }
+    },
+    "100": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 5"
+        ]
+      }
+    },
+    "101": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 5"
+        ]
+      }
+    },
+    "255": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 5"
+        ]
+      }
+    },
+    "256": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 5"
+        ]
+      }
+    },
+    "1000": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 5"
+        ]
+      }
+    },
+    "1001": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 5"
+        ]
+      }
+    },
+    "-0": {
+      "ok": 0
+    },
+    "-1": {
+      "ok": -1
+    },
+    "-5": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than -5"
+        ]
+      }
+    },
+    "-6": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than -5"
+        ]
+      }
+    },
+    "2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "-2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "4.999": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "-0.4": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "10.4": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float",
+          "Number must be less than 5"
+        ]
+      }
+    },
+    "1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 5"
+        ]
+      }
+    },
+    "-1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than -5"
+        ]
+      }
+    },
+    "1e21": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 5"
+        ]
+      }
+    },
+    "2^53-1": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 5"
+        ]
+      }
+    },
+    "-(2^53-1)": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than -5"
+        ]
+      }
+    },
+    "2^53": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 5"
+        ]
+      }
+    },
+    "-2^53": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than -5"
+        ]
+      }
+    },
+    "2^53+1 (reads as 2^53)": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 5"
+        ]
+      }
+    },
+    "2^53+2": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 5"
+        ]
+      }
+    },
+    "string 5": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received string"
+        ]
+      }
+    },
+    "null": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received null"
+        ]
+      }
+    },
+    "true": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received boolean"
+        ]
+      }
+    },
+    "[5]": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received array"
+        ]
+      }
+    },
+    "{}": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received object"
+        ]
+      }
+    }
+  },
+  "BiPositiveLte": {
+    "0": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than 0"
+        ]
+      }
+    },
+    "1": {
+      "ok": 1
+    },
+    "4": {
+      "ok": 4
+    },
+    "5": {
+      "ok": 5
+    },
+    "6": {
+      "ok": 6
+    },
+    "10": {
+      "ok": 10
+    },
+    "11": {
+      "ok": 11
+    },
+    "100": {
+      "ok": 100
+    },
+    "101": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 100"
+        ]
+      }
+    },
+    "255": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 100"
+        ]
+      }
+    },
+    "256": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 100"
+        ]
+      }
+    },
+    "1000": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 100"
+        ]
+      }
+    },
+    "1001": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 100"
+        ]
+      }
+    },
+    "-0": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than 0"
+        ]
+      }
+    },
+    "-1": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than 0"
+        ]
+      }
+    },
+    "-5": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than 0"
+        ]
+      }
+    },
+    "-6": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than 0"
+        ]
+      }
+    },
+    "2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "-2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float",
+          "Number must be greater than 0"
+        ]
+      }
+    },
+    "4.999": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "-0.4": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float",
+          "Number must be greater than 0"
+        ]
+      }
+    },
+    "10.4": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 100"
+        ]
+      }
+    },
+    "-1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than 0"
+        ]
+      }
+    },
+    "1e21": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 100"
+        ]
+      }
+    },
+    "2^53-1": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 100"
+        ]
+      }
+    },
+    "-(2^53-1)": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than 0"
+        ]
+      }
+    },
+    "2^53": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 100"
+        ]
+      }
+    },
+    "-2^53": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than 0"
+        ]
+      }
+    },
+    "2^53+1 (reads as 2^53)": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 100"
+        ]
+      }
+    },
+    "2^53+2": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 100"
+        ]
+      }
+    },
+    "string 5": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received string"
+        ]
+      }
+    },
+    "null": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received null"
+        ]
+      }
+    },
+    "true": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received boolean"
+        ]
+      }
+    },
+    "[5]": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received array"
+        ]
+      }
+    },
+    "{}": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received object"
+        ]
+      }
+    }
+  },
+  "BiFractionalBounds": {
+    "0": {
+      "ok": 0
+    },
+    "1": {
+      "ok": 1
+    },
+    "4": {
+      "ok": 4
+    },
+    "5": {
+      "ok": 5
+    },
+    "6": {
+      "ok": 6
+    },
+    "10": {
+      "ok": 10
+    },
+    "11": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 10.5"
+        ]
+      }
+    },
+    "100": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 10.5"
+        ]
+      }
+    },
+    "101": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 10.5"
+        ]
+      }
+    },
+    "255": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 10.5"
+        ]
+      }
+    },
+    "256": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 10.5"
+        ]
+      }
+    },
+    "1000": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 10.5"
+        ]
+      }
+    },
+    "1001": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 10.5"
+        ]
+      }
+    },
+    "-0": {
+      "ok": 0
+    },
+    "-1": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than -0.5"
+        ]
+      }
+    },
+    "-5": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than -0.5"
+        ]
+      }
+    },
+    "-6": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than -0.5"
+        ]
+      }
+    },
+    "2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "-2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float",
+          "Number must be greater than -0.5"
+        ]
+      }
+    },
+    "4.999": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "-0.4": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "10.4": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 10.5"
+        ]
+      }
+    },
+    "-1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than -0.5"
+        ]
+      }
+    },
+    "1e21": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 10.5"
+        ]
+      }
+    },
+    "2^53-1": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 10.5"
+        ]
+      }
+    },
+    "-(2^53-1)": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than -0.5"
+        ]
+      }
+    },
+    "2^53": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 10.5"
+        ]
+      }
+    },
+    "-2^53": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than -0.5"
+        ]
+      }
+    },
+    "2^53+1 (reads as 2^53)": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 10.5"
+        ]
+      }
+    },
+    "2^53+2": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 10.5"
+        ]
+      }
+    },
+    "string 5": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received string"
+        ]
+      }
+    },
+    "null": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received null"
+        ]
+      }
+    },
+    "true": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received boolean"
+        ]
+      }
+    },
+    "[5]": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received array"
+        ]
+      }
+    },
+    "{}": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received object"
+        ]
+      }
+    }
+  },
+  "BiSafeEdges": {
+    "0": {
+      "ok": 0
+    },
+    "1": {
+      "ok": 1
+    },
+    "4": {
+      "ok": 4
+    },
+    "5": {
+      "ok": 5
+    },
+    "6": {
+      "ok": 6
+    },
+    "10": {
+      "ok": 10
+    },
+    "11": {
+      "ok": 11
+    },
+    "100": {
+      "ok": 100
+    },
+    "101": {
+      "ok": 101
+    },
+    "255": {
+      "ok": 255
+    },
+    "256": {
+      "ok": 256
+    },
+    "1000": {
+      "ok": 1000
+    },
+    "1001": {
+      "ok": 1001
+    },
+    "-0": {
+      "ok": 0
+    },
+    "-1": {
+      "ok": -1
+    },
+    "-5": {
+      "ok": -5
+    },
+    "-6": {
+      "ok": -6
+    },
+    "2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "-2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "4.999": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "-0.4": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "10.4": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 9007199254740991"
+        ]
+      }
+    },
+    "-1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to -9007199254740991"
+        ]
+      }
+    },
+    "1e21": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 9007199254740991"
+        ]
+      }
+    },
+    "2^53-1": {
+      "ok": 9007199254740991
+    },
+    "-(2^53-1)": {
+      "ok": -9007199254740991
+    },
+    "2^53": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 9007199254740991"
+        ]
+      }
+    },
+    "-2^53": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to -9007199254740991"
+        ]
+      }
+    },
+    "2^53+1 (reads as 2^53)": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 9007199254740991"
+        ]
+      }
+    },
+    "2^53+2": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 9007199254740991"
+        ]
+      }
+    },
+    "string 5": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received string"
+        ]
+      }
+    },
+    "null": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received null"
+        ]
+      }
+    },
+    "true": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received boolean"
+        ]
+      }
+    },
+    "[5]": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received array"
+        ]
+      }
+    },
+    "{}": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received object"
+        ]
+      }
+    }
+  },
+  "BiSafe": {
+    "0": {
+      "ok": 0
+    },
+    "1": {
+      "ok": 1
+    },
+    "4": {
+      "ok": 4
+    },
+    "5": {
+      "ok": 5
+    },
+    "6": {
+      "ok": 6
+    },
+    "10": {
+      "ok": 10
+    },
+    "11": {
+      "ok": 11
+    },
+    "100": {
+      "ok": 100
+    },
+    "101": {
+      "ok": 101
+    },
+    "255": {
+      "ok": 255
+    },
+    "256": {
+      "ok": 256
+    },
+    "1000": {
+      "ok": 1000
+    },
+    "1001": {
+      "ok": 1001
+    },
+    "-0": {
+      "ok": 0
+    },
+    "-1": {
+      "ok": -1
+    },
+    "-5": {
+      "ok": -5
+    },
+    "-6": {
+      "ok": -6
+    },
+    "2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "-2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "4.999": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "-0.4": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "10.4": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 9007199254740991"
+        ]
+      }
+    },
+    "-1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to -9007199254740991"
+        ]
+      }
+    },
+    "1e21": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 9007199254740991"
+        ]
+      }
+    },
+    "2^53-1": {
+      "ok": 9007199254740991
+    },
+    "-(2^53-1)": {
+      "ok": -9007199254740991
+    },
+    "2^53": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 9007199254740991"
+        ]
+      }
+    },
+    "-2^53": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to -9007199254740991"
+        ]
+      }
+    },
+    "2^53+1 (reads as 2^53)": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 9007199254740991"
+        ]
+      }
+    },
+    "2^53+2": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 9007199254740991"
+        ]
+      }
+    },
+    "string 5": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received string"
+        ]
+      }
+    },
+    "null": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received null"
+        ]
+      }
+    },
+    "true": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received boolean"
+        ]
+      }
+    },
+    "[5]": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received array"
+        ]
+      }
+    },
+    "{}": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received object"
+        ]
+      }
+    }
+  },
+  "BiBeyondMax": {
+    "0": {
+      "ok": 0
+    },
+    "1": {
+      "ok": 1
+    },
+    "4": {
+      "ok": 4
+    },
+    "5": {
+      "ok": 5
+    },
+    "6": {
+      "ok": 6
+    },
+    "10": {
+      "ok": 10
+    },
+    "11": {
+      "ok": 11
+    },
+    "100": {
+      "ok": 100
+    },
+    "101": {
+      "ok": 101
+    },
+    "255": {
+      "ok": 255
+    },
+    "256": {
+      "ok": 256
+    },
+    "1000": {
+      "ok": 1000
+    },
+    "1001": {
+      "ok": 1001
+    },
+    "-0": {
+      "ok": 0
+    },
+    "-1": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "-5": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "-6": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "-2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float",
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "4.999": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "-0.4": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float",
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "10.4": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 9007199254740992"
+        ]
+      }
+    },
+    "-1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "1e21": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 9007199254740992"
+        ]
+      }
+    },
+    "2^53-1": {
+      "ok": 9007199254740991
+    },
+    "-(2^53-1)": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "2^53": {
+      "ok": 9007199254740992
+    },
+    "-2^53": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "2^53+1 (reads as 2^53)": {
+      "ok": 9007199254740992
+    },
+    "2^53+2": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 9007199254740992"
+        ]
+      }
+    },
+    "string 5": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received string"
+        ]
+      }
+    },
+    "null": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received null"
+        ]
+      }
+    },
+    "true": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received boolean"
+        ]
+      }
+    },
+    "[5]": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received array"
+        ]
+      }
+    },
+    "{}": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received object"
+        ]
+      }
+    }
+  },
+  "BiBeyondMin": {
+    "0": {
+      "ok": 0
+    },
+    "1": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 0"
+        ]
+      }
+    },
+    "4": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 0"
+        ]
+      }
+    },
+    "5": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 0"
+        ]
+      }
+    },
+    "6": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 0"
+        ]
+      }
+    },
+    "10": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 0"
+        ]
+      }
+    },
+    "11": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 0"
+        ]
+      }
+    },
+    "100": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 0"
+        ]
+      }
+    },
+    "101": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 0"
+        ]
+      }
+    },
+    "255": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 0"
+        ]
+      }
+    },
+    "256": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 0"
+        ]
+      }
+    },
+    "1000": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 0"
+        ]
+      }
+    },
+    "1001": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 0"
+        ]
+      }
+    },
+    "-0": {
+      "ok": 0
+    },
+    "-1": {
+      "ok": -1
+    },
+    "-5": {
+      "ok": -5
+    },
+    "-6": {
+      "ok": -6
+    },
+    "2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float",
+          "Number must be less than or equal to 0"
+        ]
+      }
+    },
+    "-2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "4.999": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float",
+          "Number must be less than or equal to 0"
+        ]
+      }
+    },
+    "-0.4": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "10.4": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float",
+          "Number must be less than or equal to 0"
+        ]
+      }
+    },
+    "1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 0"
+        ]
+      }
+    },
+    "-1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to -9007199254740992"
+        ]
+      }
+    },
+    "1e21": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 0"
+        ]
+      }
+    },
+    "2^53-1": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 0"
+        ]
+      }
+    },
+    "-(2^53-1)": {
+      "ok": -9007199254740991
+    },
+    "2^53": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 0"
+        ]
+      }
+    },
+    "-2^53": {
+      "ok": -9007199254740992
+    },
+    "2^53+1 (reads as 2^53)": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 0"
+        ]
+      }
+    },
+    "2^53+2": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 0"
+        ]
+      }
+    },
+    "string 5": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received string"
+        ]
+      }
+    },
+    "null": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received null"
+        ]
+      }
+    },
+    "true": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received boolean"
+        ]
+      }
+    },
+    "[5]": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received array"
+        ]
+      }
+    },
+    "{}": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received object"
+        ]
+      }
+    }
+  },
+  "BiExclusiveBeyond": {
+    "0": {
+      "ok": 0
+    },
+    "1": {
+      "ok": 1
+    },
+    "4": {
+      "ok": 4
+    },
+    "5": {
+      "ok": 5
+    },
+    "6": {
+      "ok": 6
+    },
+    "10": {
+      "ok": 10
+    },
+    "11": {
+      "ok": 11
+    },
+    "100": {
+      "ok": 100
+    },
+    "101": {
+      "ok": 101
+    },
+    "255": {
+      "ok": 255
+    },
+    "256": {
+      "ok": 256
+    },
+    "1000": {
+      "ok": 1000
+    },
+    "1001": {
+      "ok": 1001
+    },
+    "-0": {
+      "ok": 0
+    },
+    "-1": {
+      "ok": -1
+    },
+    "-5": {
+      "ok": -5
+    },
+    "-6": {
+      "ok": -6
+    },
+    "2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "-2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "4.999": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "-0.4": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "10.4": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 9007199254740992"
+        ]
+      }
+    },
+    "-1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than -9007199254740992"
+        ]
+      }
+    },
+    "1e21": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 9007199254740992"
+        ]
+      }
+    },
+    "2^53-1": {
+      "ok": 9007199254740991
+    },
+    "-(2^53-1)": {
+      "ok": -9007199254740991
+    },
+    "2^53": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 9007199254740992"
+        ]
+      }
+    },
+    "-2^53": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than -9007199254740992"
+        ]
+      }
+    },
+    "2^53+1 (reads as 2^53)": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 9007199254740992"
+        ]
+      }
+    },
+    "2^53+2": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 9007199254740992"
+        ]
+      }
+    },
+    "string 5": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received string"
+        ]
+      }
+    },
+    "null": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received null"
+        ]
+      }
+    },
+    "true": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received boolean"
+        ]
+      }
+    },
+    "[5]": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received array"
+        ]
+      }
+    },
+    "{}": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received object"
+        ]
+      }
+    }
+  },
+  "BiMinOnly": {
+    "0": {
+      "ok": 0
+    },
+    "1": {
+      "ok": 1
+    },
+    "4": {
+      "ok": 4
+    },
+    "5": {
+      "ok": 5
+    },
+    "6": {
+      "ok": 6
+    },
+    "10": {
+      "ok": 10
+    },
+    "11": {
+      "ok": 11
+    },
+    "100": {
+      "ok": 100
+    },
+    "101": {
+      "ok": 101
+    },
+    "255": {
+      "ok": 255
+    },
+    "256": {
+      "ok": 256
+    },
+    "1000": {
+      "ok": 1000
+    },
+    "1001": {
+      "ok": 1001
+    },
+    "-0": {
+      "ok": 0
+    },
+    "-1": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "-5": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "-6": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "-2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float",
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "4.999": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "-0.4": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float",
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "10.4": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "1e20": {
+      "ok": 100000000000000000000
+    },
+    "-1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "1e21": {
+      "ok": 1e+21
+    },
+    "2^53-1": {
+      "ok": 9007199254740991
+    },
+    "-(2^53-1)": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "2^53": {
+      "ok": 9007199254740992
+    },
+    "-2^53": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "2^53+1 (reads as 2^53)": {
+      "ok": 9007199254740992
+    },
+    "2^53+2": {
+      "ok": 9007199254740994
+    },
+    "string 5": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received string"
+        ]
+      }
+    },
+    "null": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received null"
+        ]
+      }
+    },
+    "true": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received boolean"
+        ]
+      }
+    },
+    "[5]": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received array"
+        ]
+      }
+    },
+    "{}": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received object"
+        ]
+      }
+    }
+  },
+  "BiNoInt": {
+    "0": {
+      "ok": 0
+    },
+    "1": {
+      "ok": 1
+    },
+    "4": {
+      "ok": 4
+    },
+    "5": {
+      "ok": 5
+    },
+    "6": {
+      "ok": 6
+    },
+    "10": {
+      "ok": 10
+    },
+    "11": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "100": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "101": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "255": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "256": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "1000": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "1001": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "-0": {
+      "ok": 0
+    },
+    "-1": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "-5": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "-6": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "2.5": {
+      "ok": 2.5
+    },
+    "-2.5": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "4.999": {
+      "ok": 4.999
+    },
+    "-0.4": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "10.4": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "-1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "1e21": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "2^53-1": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "-(2^53-1)": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "2^53": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "-2^53": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "2^53+1 (reads as 2^53)": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "2^53+2": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "string 5": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received string"
+        ]
+      }
+    },
+    "null": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received null"
+        ]
+      }
+    },
+    "true": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received boolean"
+        ]
+      }
+    },
+    "[5]": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received array"
+        ]
+      }
+    },
+    "{}": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received object"
+        ]
+      }
+    }
+  },
+  "BiDefaultOutside": {
+    "0": {
+      "ok": 0
+    },
+    "1": {
+      "ok": 1
+    },
+    "4": {
+      "ok": 4
+    },
+    "5": {
+      "ok": 5
+    },
+    "6": {
+      "ok": 6
+    },
+    "10": {
+      "ok": 10
+    },
+    "11": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "100": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "101": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "255": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "256": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "1000": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "1001": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "-0": {
+      "ok": 0
+    },
+    "-1": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "-5": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "-6": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "-2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float",
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "4.999": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "-0.4": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float",
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "10.4": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float",
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "-1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "1e21": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "2^53-1": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "-(2^53-1)": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "2^53": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "-2^53": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "2^53+1 (reads as 2^53)": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "2^53+2": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "string 5": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received string"
+        ]
+      }
+    },
+    "null": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received null"
+        ]
+      }
+    },
+    "true": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received boolean"
+        ]
+      }
+    },
+    "[5]": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received array"
+        ]
+      }
+    },
+    "{}": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received object"
+        ]
+      }
+    }
+  },
+  "BiRefined": {
+    "0": {
+      "fieldErrors": {
+        "root": [
+          "saw 0"
+        ]
+      }
+    },
+    "1": {
+      "fieldErrors": {
+        "root": [
+          "saw 1"
+        ]
+      }
+    },
+    "4": {
+      "fieldErrors": {
+        "root": [
+          "saw 4"
+        ]
+      }
+    },
+    "5": {
+      "fieldErrors": {
+        "root": [
+          "saw 5"
+        ]
+      }
+    },
+    "6": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5",
+          "saw 6"
+        ]
+      }
+    },
+    "10": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5",
+          "saw 10"
+        ]
+      }
+    },
+    "11": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5",
+          "saw 11"
+        ]
+      }
+    },
+    "100": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5",
+          "saw 100"
+        ]
+      }
+    },
+    "101": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5",
+          "saw 101"
+        ]
+      }
+    },
+    "255": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5",
+          "saw 255"
+        ]
+      }
+    },
+    "256": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5",
+          "saw 256"
+        ]
+      }
+    },
+    "1000": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5",
+          "saw 1000"
+        ]
+      }
+    },
+    "1001": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5",
+          "saw 1001"
+        ]
+      }
+    },
+    "-0": {
+      "fieldErrors": {
+        "root": [
+          "saw 0"
+        ]
+      }
+    },
+    "-1": {
+      "fieldErrors": {
+        "root": [
+          "saw -1"
+        ]
+      }
+    },
+    "-5": {
+      "fieldErrors": {
+        "root": [
+          "saw -5"
+        ]
+      }
+    },
+    "-6": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to -5",
+          "saw -6"
+        ]
+      }
+    },
+    "2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float",
+          "saw 2.5"
+        ]
+      }
+    },
+    "-2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float",
+          "saw -2.5"
+        ]
+      }
+    },
+    "4.999": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float",
+          "saw 4.999"
+        ]
+      }
+    },
+    "-0.4": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float",
+          "saw -0.4"
+        ]
+      }
+    },
+    "10.4": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float",
+          "Number must be less than or equal to 5",
+          "saw 10.4"
+        ]
+      }
+    },
+    "1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5",
+          "saw 100000000000000000000"
+        ]
+      }
+    },
+    "-1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to -5",
+          "saw -100000000000000000000"
+        ]
+      }
+    },
+    "1e21": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5",
+          "saw 1e+21"
+        ]
+      }
+    },
+    "2^53-1": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5",
+          "saw 9007199254740991"
+        ]
+      }
+    },
+    "-(2^53-1)": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to -5",
+          "saw -9007199254740991"
+        ]
+      }
+    },
+    "2^53": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5",
+          "saw 9007199254740992"
+        ]
+      }
+    },
+    "-2^53": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to -5",
+          "saw -9007199254740992"
+        ]
+      }
+    },
+    "2^53+1 (reads as 2^53)": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5",
+          "saw 9007199254740992"
+        ]
+      }
+    },
+    "2^53+2": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5",
+          "saw 9007199254740994"
+        ]
+      }
+    },
+    "string 5": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received string"
+        ]
+      }
+    },
+    "null": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received null"
+        ]
+      }
+    },
+    "true": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received boolean"
+        ]
+      }
+    },
+    "[5]": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received array"
+        ]
+      }
+    },
+    "{}": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received object"
+        ]
+      }
+    }
+  },
+  "BiPreprocess": {
+    "0": {
+      "ok": 0
+    },
+    "1": {
+      "ok": 1
+    },
+    "4": {
+      "ok": 4
+    },
+    "5": {
+      "ok": 5
+    },
+    "6": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "10": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "11": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "100": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "101": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "255": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "256": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "1000": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "1001": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "-0": {
+      "ok": 0
+    },
+    "-1": {
+      "ok": -1
+    },
+    "-5": {
+      "ok": -5
+    },
+    "-6": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to -5"
+        ]
+      }
+    },
+    "2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "-2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "4.999": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "-0.4": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "10.4": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float",
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "-1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to -5"
+        ]
+      }
+    },
+    "1e21": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "2^53-1": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "-(2^53-1)": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to -5"
+        ]
+      }
+    },
+    "2^53": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "-2^53": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to -5"
+        ]
+      }
+    },
+    "2^53+1 (reads as 2^53)": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "2^53+2": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 5"
+        ]
+      }
+    },
+    "string 5": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received string"
+        ]
+      }
+    },
+    "null": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received null"
+        ]
+      }
+    },
+    "true": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received boolean"
+        ]
+      }
+    },
+    "[5]": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received array"
+        ]
+      }
+    },
+    "{}": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received object"
+        ]
+      }
+    }
+  },
+  "BiCoerce": {
+    "5": {
+      "ok": 5
+    },
+    " 5 ": {
+      "ok": 5
+    },
+    "-0": {
+      "ok": 0
+    },
+    "2.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "1e1": {
+      "ok": 10
+    },
+    "1e20": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "0x5": {
+      "ok": 5
+    },
+    "empty": {
+      "ok": 0
+    },
+    "[]": {
+      "ok": 0
+    },
+    "[\"3\"]": {
+      "ok": 3
+    },
+    "true": {
+      "ok": 1
+    },
+    "null": {
+      "ok": 0
+    },
+    "abc": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received nan"
+        ]
+      }
+    },
+    "number 11": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "-10": {
+      "ok": -10
+    }
+  },
+  "BiArray": {
+    "ok": {
+      "ok": [
+        0,
+        255,
+        7
+      ]
+    },
+    "bounds": {
+      "fieldErrors": {
+        "0": [
+          "Number must be greater than or equal to 0"
+        ],
+        "1": [
+          "Number must be less than or equal to 255"
+        ]
+      }
+    },
+    "float": {
+      "fieldErrors": {
+        "0": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "-0": {
+      "ok": [
+        0
+      ]
+    },
+    "big": {
+      "fieldErrors": {
+        "0": [
+          "Number must be less than or equal to 255"
+        ]
+      }
+    },
+    "too many": {
+      "fieldErrors": {
+        "root": [
+          "Array must contain at most 3 element(s)"
+        ]
+      }
+    },
+    "empty": {
+      "ok": []
+    },
+    "mixed": {
+      "fieldErrors": {
+        "1": [
+          "Expected number, received string"
+        ],
+        "2": [
+          "Expected number, received null"
+        ]
+      }
+    }
+  },
+  "BiArrayRefined": {
+    "ok": {
+      "fieldErrors": {
+        "root": [
+          "saw 1|2"
+        ]
+      }
+    },
+    "dirty": {
+      "fieldErrors": {
+        "0": [
+          "Expected integer, received float"
+        ],
+        "2": [
+          "Number must be less than or equal to 5"
+        ],
+        "3": [
+          "Number must be less than or equal to 5"
+        ],
+        "root": [
+          "saw 2.5|0|100000000000000000000|6"
+        ]
+      }
+    },
+    "aborted": {
+      "fieldErrors": {
+        "1": [
+          "Expected number, received string"
+        ]
+      }
+    },
+    "empty": {
+      "fieldErrors": {
+        "root": [
+          "saw "
+        ]
+      }
+    }
+  },
+  "BiWrappers": {
+    "empty": {
+      "ok": {
+        "nul": null,
+        "def": 3
+      }
+    },
+    "all null": {
+      "fieldErrors": {
+        "opt": [
+          "Expected number, received null"
+        ],
+        "def": [
+          "Expected number, received null"
+        ],
+        "defOpt": [
+          "Expected number, received null"
+        ]
+      }
+    },
+    "all values": {
+      "ok": {
+        "opt": 1,
+        "nul": -2,
+        "nullish": 3,
+        "optNul": -4,
+        "def": 5,
+        "defOpt": -5
+      }
+    },
+    "all dirty": {
+      "fieldErrors": {
+        "opt": [
+          "Expected integer, received float"
+        ],
+        "nul": [
+          "Number must be less than or equal to 5"
+        ],
+        "nullish": [
+          "Number must be less than or equal to 5"
+        ],
+        "def": [
+          "Number must be greater than or equal to -5"
+        ],
+        "defOpt": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "nul missing": {
+      "fieldErrors": {
+        "nul": [
+          "Required"
+        ]
+      }
+    }
+  },
+  "BiRefinedParent": {
+    "ok": {
+      "fieldErrors": {
+        "root": [
+          "saw 3"
+        ]
+      }
+    },
+    "2.5": {
+      "fieldErrors": {
+        "n": [
+          "Expected integer, received float"
+        ],
+        "root": [
+          "saw 2.5"
+        ]
+      }
+    },
+    "-0": {
+      "fieldErrors": {
+        "root": [
+          "saw 0"
+        ]
+      }
+    },
+    "1e20": {
+      "fieldErrors": {
+        "n": [
+          "Number must be less than or equal to 5"
+        ],
+        "root": [
+          "saw 100000000000000000000"
+        ]
+      }
+    },
+    "-1e20": {
+      "fieldErrors": {
+        "n": [
+          "Number must be greater than or equal to -5"
+        ],
+        "root": [
+          "saw -100000000000000000000"
+        ]
+      }
+    },
+    "missing": {
+      "fieldErrors": {
+        "n": [
+          "Required"
+        ]
+      }
+    },
+    "string": {
+      "fieldErrors": {
+        "n": [
+          "Expected number, received string"
+        ]
+      }
+    }
+  },
+  "BiOptionalRefined": {
+    "absent": {
+      "fieldErrors": {
+        "n": [
+          "saw undefined"
+        ]
+      }
+    },
+    "value": {
+      "fieldErrors": {
+        "n": [
+          "saw 2"
+        ]
+      }
+    },
+    "2.5": {
+      "fieldErrors": {
+        "n": [
+          "Expected integer, received float",
+          "saw 2.5"
+        ]
+      }
+    },
+    "-0": {
+      "fieldErrors": {
+        "n": [
+          "saw 0"
+        ]
+      }
+    },
+    "1e20": {
+      "fieldErrors": {
+        "n": [
+          "Number must be less than or equal to 5",
+          "saw 100000000000000000000"
+        ]
+      }
+    },
+    "null": {
+      "fieldErrors": {
+        "n": [
+          "Expected number, received null"
+        ]
+      }
+    }
+  },
+  "BiTransformedParent": {
+    "ok": {
+      "ok": "n=3"
+    },
+    "-0": {
+      "ok": "n=0"
+    },
+    "dirty": {
+      "fieldErrors": {
+        "n": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "aborted": {
+      "fieldErrors": {
+        "n": [
+          "Expected number, received string"
+        ]
+      }
+    }
+  },
+  "BiShareDirect": {
+    "ok": {
+      "ok": {
+        "id": 1,
+        "plain": 1000
+      }
+    },
+    "dirty": {
+      "fieldErrors": {
+        "id": [
+          "Expected integer, received float"
+        ],
+        "plain": [
+          "Number must be less than or equal to 1000"
+        ]
+      }
+    },
+    "zero": {
+      "fieldErrors": {
+        "id": [
+          "Number must be greater than or equal to 1"
+        ],
+        "plain": [
+          "Number must be greater than or equal to 1"
+        ]
+      }
+    },
+    "missing": {
+      "fieldErrors": {
+        "id": [
+          "Required"
+        ],
+        "plain": [
+          "Required"
+        ]
+      }
+    }
+  },
+  "BiShareRefined": {
+    "ok": {
+      "fieldErrors": {
+        "root": [
+          "saw 7"
+        ]
+      }
+    },
+    "2.5": {
+      "fieldErrors": {
+        "id": [
+          "Expected integer, received float"
+        ],
+        "root": [
+          "saw 2.5"
+        ]
+      }
+    },
+    "1e20": {
+      "fieldErrors": {
+        "id": [
+          "Number must be less than or equal to 1000"
+        ],
+        "root": [
+          "saw 100000000000000000000"
+        ]
+      }
+    },
+    "-0": {
+      "fieldErrors": {
+        "id": [
+          "Number must be greater than or equal to 1"
+        ],
+        "root": [
+          "saw 0"
+        ]
+      }
+    },
+    "missing": {
+      "fieldErrors": {
+        "id": [
+          "Required"
+        ]
+      }
+    }
   }
 }

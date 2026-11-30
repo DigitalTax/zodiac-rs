@@ -172,7 +172,7 @@ export const transformAfterRefineSchema = z
   .transform((s) => s.length)
   .refine((n) => n < 5, "long");
 
-// ---- fuzz-only targets (their inputs are routed here so other schemas keep a clean signal) ------------------
+// ---- fuzz-only targets (targeted generators in scripts/fuzz.ts) -------------------------------------------
 /** Numbers whose JS `String()` is not plain digits: exponent notation (>= 1e21, < 1e-6) and integers above 2^53. */
 export const strCoerceNumberFormatSchema = z.coerce.string();
 /** Long 0x/0o/0b strings: JS rounds the exact value once; a digit-by-digit fold rounds many times. */
@@ -183,3 +183,54 @@ export const numIntParseSchema = z.number().int();
 export const reCatastrophicSchema = z.string().regex(/^(a+)+$/);
 /** Many datetimes in one payload (hostile tests time it). */
 export const arrDatetimesSchema = z.array(z.string().datetime({ offset: true }));
+
+// ---- bounded ints: `i64` only for `.int()` with a min and a max within ±(2^53−1) and no hook above ----------
+const SAFE = Number.MAX_SAFE_INTEGER;
+const bounded = () => z.number().int().min(-5).max(5);
+const seen = (v: unknown) => `saw ${String(v)}`;
+export const biInclusiveSchema = bounded();
+export const biExclusiveSchema = z.number().int().gt(-5).lt(5);
+export const biPositiveLteSchema = z.number().int().positive().lte(100);
+export const biFractionalBoundsSchema = z.number().int().gt(-0.5).lt(10.5);
+export const biSafeEdgesSchema = z.number().int().min(-SAFE).max(SAFE);
+export const biSafeSchema = z.number().int().safe();
+/** One past the safe range: stays `f64`. */
+export const biBeyondMaxSchema = z.number().int().min(0).max(2 ** 53);
+export const biBeyondMinSchema = z.number().int().min(-(2 ** 53)).max(0);
+export const biExclusiveBeyondSchema = z.number().int().gt(-(2 ** 53)).lt(2 ** 53);
+export const biMinOnlySchema = z.number().int().min(0);
+export const biNoIntSchema = z.number().min(0).max(10);
+export const biCoerceSchema = z.coerce.number().int().min(-10).max(10);
+export const biArraySchema = z.array(z.number().int().min(0).max(255)).max(3);
+export const biWrappersSchema = z.object({
+  opt: bounded().optional(),
+  nul: bounded().nullable(),
+  nullish: bounded().nullish(),
+  optNul: bounded().optional().nullable(),
+  def: bounded().default(3),
+  defOpt: bounded().default(3).optional(),
+});
+export const biDefaultOutsideSchema = z.number().int().min(0).max(10).default(5);
+// Under a hook: `f64`, and the hook sees the value as Zod does (2.5, 1e20 and -0 untruncated).
+export const biRefinedSchema = bounded().superRefine((n, ctx) => ctx.addIssue({ code: "custom", message: seen(n) }));
+export const biRefinedParentSchema = z
+  .object({ n: bounded() })
+  .superRefine((v, ctx) => ctx.addIssue({ code: "custom", message: seen(v.n) }));
+export const biArrayRefinedSchema = z
+  .array(bounded())
+  .superRefine((a, ctx) => ctx.addIssue({ code: "custom", message: seen(a.join("|")) }));
+export const biTransformedParentSchema = z.object({ n: bounded() }).transform((v) => `n=${String(v.n)}`);
+export const biPreprocessSchema = z.preprocess((v) => v, bounded());
+export const biOptionalRefinedSchema = z.object({
+  n: bounded()
+    .optional()
+    .superRefine((n, ctx) => ctx.addIssue({ code: "custom", message: seen(n) })),
+});
+/** Shared: cited directly and under a refine, so it is `f64` everywhere. */
+export const boundedIdSchema = z.number().int().min(1).max(1000);
+/** Shared and never under a hook: `i64`. */
+export const boundedPlainSchema = z.number().int().min(1).max(1000);
+export const biShareDirectSchema = z.object({ id: boundedIdSchema, plain: boundedPlainSchema });
+export const biShareRefinedSchema = z
+  .object({ id: boundedIdSchema })
+  .superRefine((v, ctx) => ctx.addIssue({ code: "custom", message: seen(v.id) }));

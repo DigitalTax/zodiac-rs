@@ -2,6 +2,50 @@
   "irVersion": 1,
   "module": "adversarial",
   "defs": {
+    "BoundedId": {
+      "t": "number",
+      "coerce": false,
+      "checks": [
+        {
+          "kind": "int",
+          "message": null
+        },
+        {
+          "kind": "min",
+          "value": 1,
+          "inclusive": true,
+          "message": null
+        },
+        {
+          "kind": "max",
+          "value": 1000,
+          "inclusive": true,
+          "message": null
+        }
+      ]
+    },
+    "BoundedPlain": {
+      "t": "number",
+      "coerce": false,
+      "checks": [
+        {
+          "kind": "int",
+          "message": null
+        },
+        {
+          "kind": "min",
+          "value": 1,
+          "inclusive": true,
+          "message": null
+        },
+        {
+          "kind": "max",
+          "value": 1000,
+          "inclusive": true,
+          "message": null
+        }
+      ]
+    },
     "Tag": {
       "t": "effects",
       "effect": "refinement",
@@ -203,6 +247,802 @@
             }
           }
         }
+      }
+    },
+    {
+      "name": "BiArrayRefined",
+      "node": {
+        "t": "effects",
+        "effect": "refinement",
+        "hook": "bi_array_refined__refine_0",
+        "inner": {
+          "t": "array",
+          "item": {
+            "t": "number",
+            "coerce": false,
+            "checks": [
+              {
+                "kind": "int",
+                "message": null
+              },
+              {
+                "kind": "min",
+                "value": -5,
+                "inclusive": true,
+                "message": null
+              },
+              {
+                "kind": "max",
+                "value": 5,
+                "inclusive": true,
+                "message": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "BiArray",
+      "node": {
+        "t": "array",
+        "item": {
+          "t": "number",
+          "coerce": false,
+          "checks": [
+            {
+              "kind": "int",
+              "message": null
+            },
+            {
+              "kind": "min",
+              "value": 0,
+              "inclusive": true,
+              "message": null
+            },
+            {
+              "kind": "max",
+              "value": 255,
+              "inclusive": true,
+              "message": null
+            }
+          ]
+        },
+        "max": {
+          "value": 3,
+          "message": null
+        }
+      }
+    },
+    {
+      "name": "BiBeyondMax",
+      "node": {
+        "t": "number",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "int",
+            "message": null
+          },
+          {
+            "kind": "min",
+            "value": 0,
+            "inclusive": true,
+            "message": null
+          },
+          {
+            "kind": "max",
+            "value": 9007199254740992,
+            "inclusive": true,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "BiBeyondMin",
+      "node": {
+        "t": "number",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "int",
+            "message": null
+          },
+          {
+            "kind": "min",
+            "value": -9007199254740992,
+            "inclusive": true,
+            "message": null
+          },
+          {
+            "kind": "max",
+            "value": 0,
+            "inclusive": true,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "BiCoerce",
+      "node": {
+        "t": "number",
+        "coerce": true,
+        "checks": [
+          {
+            "kind": "int",
+            "message": null
+          },
+          {
+            "kind": "min",
+            "value": -10,
+            "inclusive": true,
+            "message": null
+          },
+          {
+            "kind": "max",
+            "value": 10,
+            "inclusive": true,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "BiDefaultOutside",
+      "node": {
+        "t": "default",
+        "value": 5,
+        "inner": {
+          "t": "number",
+          "coerce": false,
+          "checks": [
+            {
+              "kind": "int",
+              "message": null
+            },
+            {
+              "kind": "min",
+              "value": 0,
+              "inclusive": true,
+              "message": null
+            },
+            {
+              "kind": "max",
+              "value": 10,
+              "inclusive": true,
+              "message": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "BiExclusiveBeyond",
+      "node": {
+        "t": "number",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "int",
+            "message": null
+          },
+          {
+            "kind": "min",
+            "value": -9007199254740992,
+            "inclusive": false,
+            "message": null
+          },
+          {
+            "kind": "max",
+            "value": 9007199254740992,
+            "inclusive": false,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "BiExclusive",
+      "node": {
+        "t": "number",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "int",
+            "message": null
+          },
+          {
+            "kind": "min",
+            "value": -5,
+            "inclusive": false,
+            "message": null
+          },
+          {
+            "kind": "max",
+            "value": 5,
+            "inclusive": false,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "BiFractionalBounds",
+      "node": {
+        "t": "number",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "int",
+            "message": null
+          },
+          {
+            "kind": "min",
+            "value": -0.5,
+            "inclusive": false,
+            "message": null
+          },
+          {
+            "kind": "max",
+            "value": 10.5,
+            "inclusive": false,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "BiInclusive",
+      "node": {
+        "t": "number",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "int",
+            "message": null
+          },
+          {
+            "kind": "min",
+            "value": -5,
+            "inclusive": true,
+            "message": null
+          },
+          {
+            "kind": "max",
+            "value": 5,
+            "inclusive": true,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "BiMinOnly",
+      "node": {
+        "t": "number",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "int",
+            "message": null
+          },
+          {
+            "kind": "min",
+            "value": 0,
+            "inclusive": true,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "BiNoInt",
+      "node": {
+        "t": "number",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "min",
+            "value": 0,
+            "inclusive": true,
+            "message": null
+          },
+          {
+            "kind": "max",
+            "value": 10,
+            "inclusive": true,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "BiOptionalRefined",
+      "node": {
+        "t": "object",
+        "unknownKeys": "strip",
+        "shape": [
+          {
+            "key": "n",
+            "node": {
+              "t": "effects",
+              "effect": "refinement",
+              "hook": "bi_optional_refined__n__refine_0",
+              "inner": {
+                "t": "optional",
+                "inner": {
+                  "t": "number",
+                  "coerce": false,
+                  "checks": [
+                    {
+                      "kind": "int",
+                      "message": null
+                    },
+                    {
+                      "kind": "min",
+                      "value": -5,
+                      "inclusive": true,
+                      "message": null
+                    },
+                    {
+                      "kind": "max",
+                      "value": 5,
+                      "inclusive": true,
+                      "message": null
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "BiPositiveLte",
+      "node": {
+        "t": "number",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "int",
+            "message": null
+          },
+          {
+            "kind": "min",
+            "value": 0,
+            "inclusive": false,
+            "message": null
+          },
+          {
+            "kind": "max",
+            "value": 100,
+            "inclusive": true,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "BiPreprocess",
+      "node": {
+        "t": "effects",
+        "effect": "preprocess",
+        "hook": "bi_preprocess__preprocess_0",
+        "inner": {
+          "t": "number",
+          "coerce": false,
+          "checks": [
+            {
+              "kind": "int",
+              "message": null
+            },
+            {
+              "kind": "min",
+              "value": -5,
+              "inclusive": true,
+              "message": null
+            },
+            {
+              "kind": "max",
+              "value": 5,
+              "inclusive": true,
+              "message": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "BiRefinedParent",
+      "node": {
+        "t": "effects",
+        "effect": "refinement",
+        "hook": "bi_refined_parent__refine_0",
+        "inner": {
+          "t": "object",
+          "unknownKeys": "strip",
+          "shape": [
+            {
+              "key": "n",
+              "node": {
+                "t": "number",
+                "coerce": false,
+                "checks": [
+                  {
+                    "kind": "int",
+                    "message": null
+                  },
+                  {
+                    "kind": "min",
+                    "value": -5,
+                    "inclusive": true,
+                    "message": null
+                  },
+                  {
+                    "kind": "max",
+                    "value": 5,
+                    "inclusive": true,
+                    "message": null
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "BiRefined",
+      "node": {
+        "t": "effects",
+        "effect": "refinement",
+        "hook": "bi_refined__refine_0",
+        "inner": {
+          "t": "number",
+          "coerce": false,
+          "checks": [
+            {
+              "kind": "int",
+              "message": null
+            },
+            {
+              "kind": "min",
+              "value": -5,
+              "inclusive": true,
+              "message": null
+            },
+            {
+              "kind": "max",
+              "value": 5,
+              "inclusive": true,
+              "message": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "BiSafeEdges",
+      "node": {
+        "t": "number",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "int",
+            "message": null
+          },
+          {
+            "kind": "min",
+            "value": -9007199254740991,
+            "inclusive": true,
+            "message": null
+          },
+          {
+            "kind": "max",
+            "value": 9007199254740991,
+            "inclusive": true,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "BiSafe",
+      "node": {
+        "t": "number",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "int",
+            "message": null
+          },
+          {
+            "kind": "min",
+            "value": -9007199254740991,
+            "inclusive": true,
+            "message": null
+          },
+          {
+            "kind": "max",
+            "value": 9007199254740991,
+            "inclusive": true,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "BiShareDirect",
+      "node": {
+        "t": "object",
+        "unknownKeys": "strip",
+        "shape": [
+          {
+            "key": "id",
+            "node": {
+              "t": "ref",
+              "name": "BoundedId"
+            }
+          },
+          {
+            "key": "plain",
+            "node": {
+              "t": "ref",
+              "name": "BoundedPlain"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "BiShareRefined",
+      "node": {
+        "t": "effects",
+        "effect": "refinement",
+        "hook": "bi_share_refined__refine_0",
+        "inner": {
+          "t": "object",
+          "unknownKeys": "strip",
+          "shape": [
+            {
+              "key": "id",
+              "node": {
+                "t": "ref",
+                "name": "BoundedId"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "BiTransformedParent",
+      "node": {
+        "t": "effects",
+        "effect": "transform",
+        "hook": "bi_transformed_parent__transform_0",
+        "inner": {
+          "t": "object",
+          "unknownKeys": "strip",
+          "shape": [
+            {
+              "key": "n",
+              "node": {
+                "t": "number",
+                "coerce": false,
+                "checks": [
+                  {
+                    "kind": "int",
+                    "message": null
+                  },
+                  {
+                    "kind": "min",
+                    "value": -5,
+                    "inclusive": true,
+                    "message": null
+                  },
+                  {
+                    "kind": "max",
+                    "value": 5,
+                    "inclusive": true,
+                    "message": null
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "BiWrappers",
+      "node": {
+        "t": "object",
+        "unknownKeys": "strip",
+        "shape": [
+          {
+            "key": "opt",
+            "node": {
+              "t": "optional",
+              "inner": {
+                "t": "number",
+                "coerce": false,
+                "checks": [
+                  {
+                    "kind": "int",
+                    "message": null
+                  },
+                  {
+                    "kind": "min",
+                    "value": -5,
+                    "inclusive": true,
+                    "message": null
+                  },
+                  {
+                    "kind": "max",
+                    "value": 5,
+                    "inclusive": true,
+                    "message": null
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "key": "nul",
+            "node": {
+              "t": "nullable",
+              "inner": {
+                "t": "number",
+                "coerce": false,
+                "checks": [
+                  {
+                    "kind": "int",
+                    "message": null
+                  },
+                  {
+                    "kind": "min",
+                    "value": -5,
+                    "inclusive": true,
+                    "message": null
+                  },
+                  {
+                    "kind": "max",
+                    "value": 5,
+                    "inclusive": true,
+                    "message": null
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "key": "nullish",
+            "node": {
+              "t": "optional",
+              "inner": {
+                "t": "nullable",
+                "inner": {
+                  "t": "number",
+                  "coerce": false,
+                  "checks": [
+                    {
+                      "kind": "int",
+                      "message": null
+                    },
+                    {
+                      "kind": "min",
+                      "value": -5,
+                      "inclusive": true,
+                      "message": null
+                    },
+                    {
+                      "kind": "max",
+                      "value": 5,
+                      "inclusive": true,
+                      "message": null
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "key": "optNul",
+            "node": {
+              "t": "nullable",
+              "inner": {
+                "t": "optional",
+                "inner": {
+                  "t": "number",
+                  "coerce": false,
+                  "checks": [
+                    {
+                      "kind": "int",
+                      "message": null
+                    },
+                    {
+                      "kind": "min",
+                      "value": -5,
+                      "inclusive": true,
+                      "message": null
+                    },
+                    {
+                      "kind": "max",
+                      "value": 5,
+                      "inclusive": true,
+                      "message": null
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "key": "def",
+            "node": {
+              "t": "default",
+              "value": 3,
+              "inner": {
+                "t": "number",
+                "coerce": false,
+                "checks": [
+                  {
+                    "kind": "int",
+                    "message": null
+                  },
+                  {
+                    "kind": "min",
+                    "value": -5,
+                    "inclusive": true,
+                    "message": null
+                  },
+                  {
+                    "kind": "max",
+                    "value": 5,
+                    "inclusive": true,
+                    "message": null
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "key": "defOpt",
+            "node": {
+              "t": "optional",
+              "inner": {
+                "t": "default",
+                "value": 3,
+                "inner": {
+                  "t": "number",
+                  "coerce": false,
+                  "checks": [
+                    {
+                      "kind": "int",
+                      "message": null
+                    },
+                    {
+                      "kind": "min",
+                      "value": -5,
+                      "inclusive": true,
+                      "message": null
+                    },
+                    {
+                      "kind": "max",
+                      "value": 5,
+                      "inclusive": true,
+                      "message": null
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
       }
     },
     {

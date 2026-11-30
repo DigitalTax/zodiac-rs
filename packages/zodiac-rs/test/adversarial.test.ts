@@ -2,16 +2,11 @@
  * Adversarial tests for the exporter and the recorder, against the README contract:
  * "The exporter fails with the schema path instead of exporting something wrong".
  * A red test here is a finding: the comment above it says what the contract expects.
+ * Findings that are not fixed yet run as `it.fails` with a "[known failure]" title (none today).
  */
 import { describe, expect, it } from "vitest";
 import { type ZodTypeAny, z } from "zod";
 import { exportModule, outcome, recordCases } from "../src/index.js";
-
-/**
- * A reported finding: the test states the contract and fails today. `it.fails` keeps CI green while it fails
- * and turns red as soon as it passes (then switch it to `it`). `ZODIAC_STRICT=1` runs them as plain tests.
- */
-const finding = (name: string, fn: () => void) => it(name, fn);
 
 const exportOne = (schema: ZodTypeAny) => exportModule({ module: "m", schemas: { Root: schema } });
 /** Puts `inner` at `Root.outer.inner` so the error must name a nested path. */
@@ -68,16 +63,8 @@ describe("unsupported Zod features throw an error naming the path", () => {
     ["string base64", z.string().base64()],
     ["number multipleOf", z.number().multipleOf(2)],
   ];
-  // Findings: unions of non-string-literals and standalone literals are exported; only the codegen refuses them.
-  const exportedAnyway = new Set([
-    "union of non-literals",
-    "union of number literals",
-    "union of a literal and a string",
-    "standalone string literal",
-    "standalone number literal",
-  ]);
   for (const [name, schema] of unsupported) {
-    (exportedAnyway.has(name) ? finding : it)(name, () => {
+    it(name, () => {
       expect(() => exportOne(nested(schema))).toThrow(/Root\.outer\.inner/);
     });
   }
@@ -95,7 +82,7 @@ describe("custom error maps are rejected, not silently dropped (README: not supp
     ["invalid_type_error on array", z.array(z.string(), { invalid_type_error: "List expected" })],
   ];
   for (const [name, schema] of withErrorMaps) {
-    finding(name, () => {
+    it(name, () => {
       expect(() => exportOne(nested(schema))).toThrow(/Root\.outer\.inner/);
     });
   }
@@ -108,8 +95,7 @@ describe("defaults that JSON cannot carry", () => {
     ["NaN", Number.NaN],
     ["Infinity", Number.POSITIVE_INFINITY],
   ] as const) {
-    // Finding: NaN and Infinity defaults become `null` in the JSON IR.
-    finding(`default(${name})`, () => {
+    it(`default(${name})`, () => {
       const schema = z.object({ n: z.number().default(value) });
       let ir: unknown;
       try {
@@ -200,9 +186,9 @@ describe("the IR is plain JSON", () => {
 
 describe("outcome / recordCases", () => {
   // Contract (record.ts): issue paths become fieldErrors keys. A path named like an Object.prototype member
-  // must work: today `fieldErrors["constructor"]` is Object's constructor, so `??=` keeps it and `.push` throws.
+  // must work (`fieldErrors["constructor"]` must not resolve to Object's constructor).
   for (const key of ["constructor", "toString", "hasOwnProperty", "__proto__", "valueOf"]) {
-    finding(`records an error on the key "${key}"`, () => {
+    it(`records an error on the key "${key}"`, () => {
       const schema = z.object({ [key]: z.string() });
       const input = JSON.parse(`{"${key}": 1}`) as unknown;
       expect(outcome(schema, input)).toEqual({ fieldErrors: { [key]: ["Expected string, received number"] } });

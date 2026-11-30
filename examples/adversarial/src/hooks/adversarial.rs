@@ -10,7 +10,8 @@
     reason = "signatures are fixed by the generated code"
 )]
 use crate::generated::adversarial::{
-    ArrAbortRefine, ObjRefineRuns, ObjTransformDirty, SuperRefinePath, UnionTransform,
+    ArrAbortRefine, BiRefinedParent, BiShareRefined, BiTransformedParent, ObjRefineRuns,
+    ObjTransformDirty, SuperRefinePath, UnionTransform,
 };
 use serde_json::Value;
 use zodiac_rs::Ctx;
@@ -125,4 +126,51 @@ pub fn transform_change_type__len__transform_0(value: String, _ctx: &mut Ctx) ->
 /// `.transform(v => v === "on")`.
 pub fn union_transform__transform_0(value: UnionTransform, _ctx: &mut Ctx) -> bool {
     value == UnionTransform::On
+}
+
+/// `` `saw ${String(v)}` `` of the bounded-int schemas.
+fn saw(ctx: &mut Ctx, v: f64) {
+    ctx.issue(format!("saw {}", zodiac_rs::js::format_number(v)));
+}
+
+/// `superRefine((n, ctx) => ctx.addIssue({ message: seen(n) }))`.
+pub fn bi_refined__refine_0(value: &f64, ctx: &mut Ctx) {
+    saw(ctx, *value);
+}
+
+/// The same on the object: `seen(v.n)`.
+pub fn bi_refined_parent__refine_0(value: &BiRefinedParent, ctx: &mut Ctx) {
+    saw(ctx, value.n);
+}
+
+/// `seen(a.join("|"))`.
+pub fn bi_array_refined__refine_0(value: &Vec<f64>, ctx: &mut Ctx) {
+    let joined: Vec<String> = value
+        .iter()
+        .map(|n| zodiac_rs::js::format_number(*n))
+        .collect();
+    ctx.issue(format!("saw {}", joined.join("|")));
+}
+
+/// `seen(n)` with `n` possibly `undefined`.
+pub fn bi_optional_refined__n__refine_0(value: &Option<f64>, ctx: &mut Ctx) {
+    match value {
+        Some(n) => saw(ctx, *n),
+        None => ctx.issue("saw undefined"),
+    }
+}
+
+/// `seen(v.id)` on the shared definition.
+pub fn bi_share_refined__refine_0(value: &BiShareRefined, ctx: &mut Ctx) {
+    saw(ctx, value.id);
+}
+
+/// `` .transform(v => `n=${String(v.n)}`) ``.
+pub fn bi_transformed_parent__transform_0(value: BiTransformedParent, _ctx: &mut Ctx) -> String {
+    format!("n={}", zodiac_rs::js::format_number(value.n))
+}
+
+/// `z.preprocess(v => v, ...)`.
+pub fn bi_preprocess__preprocess_0(value: Option<Value>, _ctx: &mut Ctx) -> Option<Value> {
+    value
 }

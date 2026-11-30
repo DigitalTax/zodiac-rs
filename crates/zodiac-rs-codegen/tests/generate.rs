@@ -247,3 +247,233 @@ fn mutated_ir_never_panics() {
         assert!(result.is_ok(), "iteration {i}: generate panicked");
     }
 }
+
+/// `int` + `min` + `max` within ±(2^53−1), with no hook above it (directly or through a `ref`): `i64`, else `f64`.
+mod bounded_int {
+    use super::{generate, opts};
+    use serde_json::{Value, json};
+
+    const SAFE: f64 = 9_007_199_254_740_991.0;
+
+    fn num(checks: &[Value]) -> Value {
+        json!({ "t": "number", "coerce": false, "checks": checks })
+    }
+    fn int() -> Value {
+        json!({ "kind": "int", "message": null })
+    }
+    fn min(v: f64, inclusive: bool) -> Value {
+        json!({ "kind": "min", "value": v, "inclusive": inclusive, "message": null })
+    }
+    fn max(v: f64, inclusive: bool) -> Value {
+        json!({ "kind": "max", "value": v, "inclusive": inclusive, "message": null })
+    }
+    fn bounded() -> Value {
+        num(&[int(), min(-5.0, true), max(5.0, true)])
+    }
+    fn effects(effect: &str, hook: &str, inner: Value) -> Value {
+        json!({ "t": "effects", "effect": effect, "hook": hook, "inner": inner })
+    }
+    fn obj(field: Value) -> Value {
+        json!({ "t": "object", "unknownKeys": "strip", "shape": [{ "key": "n", "node": field }] })
+    }
+
+    /// The return type of `parse_s` and the type of field `n` (when `S` is an object).
+    fn types(defs: Value, node: Value) -> (String, String) {
+        let doc = json!({ "irVersion": 1, "module": "m", "defs": defs, "schemas": [{ "name": "S", "node": node }] });
+        let code = &generate(std::slice::from_ref(&doc), &opts()).unwrap()[0].1;
+        let ret = code
+            .split("pub fn parse_s(input: &Value) -> Result<")
+            .nth(1)
+            .and_then(|r| r.split(", Errors>").next())
+            .unwrap_or_default()
+            .to_string();
+        let field = code
+            .split("pub n: ")
+            .nth(1)
+            .and_then(|r| r.split(',').next())
+            .unwrap_or_default()
+            .to_string();
+        (ret, field)
+    }
+
+    #[test]
+    fn plain_numbers() {
+        let cases = [
+            (
+                "inclusive bounds",
+                num(&[int(), min(-5.0, true), max(5.0, true)]),
+                "i64",
+            ),
+            (
+                "exclusive bounds",
+                num(&[int(), min(-5.0, false), max(5.0, false)]),
+                "i64",
+            ),
+            (
+                "fractional bounds",
+                num(&[int(), min(-0.5, false), max(10.5, false)]),
+                "i64",
+            ),
+            (
+                "bounds before int",
+                num(&[min(0.0, true), max(9.0, true), int()]),
+                "i64",
+            ),
+            (
+                "exactly ±(2^53−1)",
+                num(&[int(), min(-SAFE, true), max(SAFE, true)]),
+                "i64",
+            ),
+            (
+                "max 2^53",
+                num(&[int(), min(0.0, true), max(SAFE + 1.0, true)]),
+                "f64",
+            ),
+            (
+                "min −2^53",
+                num(&[int(), min(-SAFE - 1.0, true), max(0.0, true)]),
+                "f64",
+            ),
+            (
+                "exclusive ±2^53",
+                num(&[int(), min(-SAFE - 1.0, false), max(SAFE + 1.0, false)]),
+                "f64",
+            ),
+            (
+                "1e20 bound",
+                num(&[int(), min(0.0, true), max(1e20, true)]),
+                "f64",
+            ),
+            ("min only", num(&[int(), min(0.0, true)]), "f64"),
+            ("max only", num(&[int(), max(0.0, true)]), "f64"),
+            ("no int", num(&[min(0.0, true), max(9.0, true)]), "f64"),
+            ("int only", num(&[int()]), "f64"),
+            (
+                "two mins, no max",
+                num(&[int(), min(0.0, true), min(1.0, true)]),
+                "f64",
+            ),
+        ];
+        for (what, node, ty) in cases {
+            assert_eq!(types(json!({}), node).0, ty, "{what}");
+        }
+        let coerced = json!({ "t": "number", "coerce": true, "checks": [int(), min(-5.0, true), max(5.0, true)] });
+        assert_eq!(types(json!({}), coerced).0, "i64", "coerce");
+    }
+
+    #[test]
+    fn wrappers_and_arrays_keep_i64() {
+        let b = bounded();
+        for (node, ty) in [
+            (json!({ "t": "optional", "inner": b }), "Option<i64>"),
+            (json!({ "t": "nullable", "inner": b }), "Option<i64>"),
+            (
+                json!({ "t": "optional", "inner": { "t": "nullable", "inner": b } }),
+                "Nullish<i64>",
+            ),
+            (
+                json!({ "t": "nullable", "inner": { "t": "optional", "inner": b } }),
+                "Nullish<i64>",
+            ),
+            (json!({ "t": "default", "value": 3, "inner": b }), "i64"),
+            (
+                json!({ "t": "optional", "inner": { "t": "default", "value": 3, "inner": b } }),
+                "Option<i64>",
+            ),
+            (json!({ "t": "array", "item": b }), "Vec<i64>"),
+            (
+                json!({ "t": "array", "item": { "t": "array", "item": b } }),
+                "Vec<Vec<i64>>",
+            ),
+        ] {
+            assert_eq!(types(json!({}), obj(node.clone())).1, ty, "{node}");
+        }
+    }
+
+    #[test]
+    fn anything_under_a_hook_is_f64() {
+        let b = bounded();
+        for (what, node, ret, field) in [
+            (
+                "refine on it",
+                effects("refinement", "s__refine_0", b.clone()),
+                "f64",
+                "",
+            ),
+            (
+                "transform on it",
+                effects("transform", "s__transform_0", b.clone()),
+                "f64",
+                "",
+            ),
+            (
+                "preprocess on it",
+                effects("preprocess", "s__preprocess_0", b.clone()),
+                "f64",
+                "",
+            ),
+            (
+                "refine on the parent object",
+                effects("refinement", "s__refine_0", obj(b.clone())),
+                "S",
+                "f64",
+            ),
+            (
+                "refine on an optional",
+                obj(effects(
+                    "refinement",
+                    "s__n__refine_0",
+                    json!({ "t": "optional", "inner": b }),
+                )),
+                "S",
+                "Option<f64>",
+            ),
+            (
+                "refine on the array",
+                obj(effects(
+                    "refinement",
+                    "s__n__refine_0",
+                    json!({ "t": "array", "item": b }),
+                )),
+                "S",
+                "Vec<f64>",
+            ),
+            // The first `pub n:` is the inner struct's number field.
+            (
+                "refine two levels up",
+                effects("refinement", "s__refine_0", obj(obj(b.clone()))),
+                "S",
+                "f64",
+            ),
+        ] {
+            let (r, f) = types(json!({}), node);
+            assert_eq!((r.as_str(), f.as_str()), (ret, field), "{what}");
+        }
+    }
+
+    #[test]
+    fn shared_definitions_follow_every_use() {
+        let refs = |name: &str| json!({ "t": "ref", "name": name });
+        // Cited plainly only: i64.
+        assert_eq!(types(json!({ "Id": bounded() }), obj(refs("Id"))).1, "i64");
+        // Cited plainly by S, under a refine by another schema of the module: f64 everywhere.
+        let doc = json!({ "irVersion": 1, "module": "m", "defs": { "Id": bounded() }, "schemas": [
+            { "name": "S", "node": obj(refs("Id")) },
+            { "name": "T", "node": effects("refinement", "t__refine_0", obj(refs("Id"))) },
+        ] });
+        let code = &generate(std::slice::from_ref(&doc), &opts()).unwrap()[0].1;
+        assert!(
+            code.contains("fn p_id(ctx: &mut Ctx, v: Option<&Value>) -> Option<f64>"),
+            "{code}"
+        );
+        // Through a chain of refs (Outer -> Inner -> number) under a hook: f64.
+        let doc = json!({ "irVersion": 1, "module": "m",
+            "defs": { "Inner": bounded(), "Outer": obj(refs("Inner")) },
+            "schemas": [{ "name": "S", "node": effects("refinement", "s__refine_0", refs("Outer")) }] });
+        let code = &generate(std::slice::from_ref(&doc), &opts()).unwrap()[0].1;
+        assert!(
+            code.contains("fn p_inner(ctx: &mut Ctx, v: Option<&Value>) -> Option<f64>"),
+            "{code}"
+        );
+    }
+}
