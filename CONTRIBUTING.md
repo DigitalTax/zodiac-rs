@@ -90,7 +90,8 @@ Releases are automated with [release-plz](https://release-plz.dev) in `.github/w
 2. Merging the release PR tags `vX.Y.Z`, creates the GitHub release and publishes `zodiac-rs` and `zodiac-rs-codegen`
    to crates.io (both always share one version) and `@digitaltax/zodiac-rs` to npm with the same version.
 
-crates.io uses **trusted publishing**: the crates only accept releases from that workflow running in the `release`
-environment (restricted to `main`), with a short-lived OIDC token; no crates.io token is stored. Repository secrets:
-`NPM_TOKEN` (npm automation token; npm is skipped without it) and, optionally, `RELEASE_PLZ_TOKEN` (a GitHub App or
-fine-grained token with contents and pull-requests write, so release PRs run CI).
+crates.io and npm use **trusted publishing**: they only accept releases from that workflow running in the `release`
+environment (restricted to `main`), with a short-lived OIDC token, and npm adds provenance. No registry token is
+stored. Optional secret: `RELEASE_PLZ_TOKEN` (a GitHub App or fine-grained token with contents and pull-requests
+write, so release PRs run CI).
+

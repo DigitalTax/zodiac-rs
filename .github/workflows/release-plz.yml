@@ -55,34 +55,33 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CARGO_REGISTRY_TOKEN: ${{ steps.crates-io.outputs.token }}
 
-      # npm: same version as the crates. Skipped while there is no NPM_TOKEN.
+      # npm: same version as the crates, published with trusted publishing (OIDC, provenance included). npm trusts
+      # this workflow file in the `release` environment; no npm token is stored.
       - name: Version released
         id: version
         if: steps.release-plz.outputs.releases_created == 'true'
         env:
           RELEASES: ${{ steps.release-plz.outputs.releases }}
-          HAS_NPM_TOKEN: ${{ secrets.NPM_TOKEN != '' }}
         run: |
           version=$(jq -r '.[] | select(.package_name == "zodiac-rs") | .version' <<<"$RELEASES")
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "npm=$([ -n "$version" ] && [ "$HAS_NPM_TOKEN" = true ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       - uses: pnpm/action-setup@v4
-        if: steps.version.outputs.npm == 'true'
+        if: steps.version.outputs.version != ''
       - uses: actions/setup-node@v4
-        if: steps.version.outputs.npm == 'true'
+        if: steps.version.outputs.version != ''
         with:
-          node-version: 22
+          node-version: 24
           registry-url: https://registry.npmjs.org
           cache: pnpm
       - name: Publish @digitaltax/zodiac-rs
-        if: steps.version.outputs.npm == 'true'
+        if: steps.version.outputs.version != ''
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           VERSION: ${{ steps.version.outputs.version }}
         run: |
+          npm install -g npm@^11.5.1
           pnpm install --frozen-lockfile
           pnpm --filter @digitaltax/zodiac-rs build
           pnpm --filter @digitaltax/zodiac-rs test
           cd packages/zodiac-rs
           npm version "$VERSION" --no-git-tag-version --allow-same-version
-          npm publish --provenance --access public
+          npm publish --access public
