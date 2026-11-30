@@ -1,0 +1,8 @@
+name: Feature request
+description: Support for a Zod feature or a new capability
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What should zodiac-rs support?, description: Include the Zod schema you want to use. }
+    validations: { required: true }

@@ -1,0 +1,25 @@
+# Releases with release-plz: every push to main opens or updates a release PR (versions + CHANGELOG from Conventional
+# Commits). Merging it tags `vX.Y.Z`, creates the GitHub release and publishes the crates. The npm package is
+# published from that release by `.github/workflows/npm-publish.yml` with the same version.
+[workspace]
+changelog_update = false
+git_release_enable = false
+git_tag_enable = false
+publish = false
+dependencies_update = false
+
+[[package]]
+name = "zodiac-rs"
+changelog_update = true
+changelog_path = "CHANGELOG.md"
+publish = true
+git_tag_enable = true
+git_tag_name = "v{{ version }}"
+git_release_enable = true
+git_release_name = "v{{ version }}"
+version_group = "zodiac"
+
+[[package]]
+name = "zodiac-rs-codegen"
+publish = true
+version_group = "zodiac"

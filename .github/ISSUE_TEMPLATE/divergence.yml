@@ -1,0 +1,23 @@
+name: Divergence from Zod
+description: zodiac-rs answers differently than Zod 3 for the same schema and input
+labels: [bug, divergence]
+body:
+  - type: textarea
+    id: schema
+    attributes: { label: Zod schema, description: The smallest schema that reproduces it., render: ts }
+    validations: { required: true }
+  - type: textarea
+    id: input
+    attributes: { label: Input, render: json }
+    validations: { required: true }
+  - type: textarea
+    id: zod
+    attributes: { label: What Zod returns (safeParse), render: json }
+    validations: { required: true }
+  - type: textarea
+    id: rust
+    attributes: { label: What zodiac-rs returns, render: json }
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes: { label: Versions, placeholder: "zod 3.25.x, zodiac-rs 0.1.0" }
