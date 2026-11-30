@@ -5,6 +5,13 @@
 //   pub fn arr_abort_refine__refine_0(value: &ArrAbortRefine, ctx: &mut Ctx)
 //   pub fn arr_transform_dirty__item__transform_0(value: String, ctx: &mut Ctx) -> String
 //   pub fn arr_transform_dirty__refine_0(value: &Vec<String>, ctx: &mut Ctx)
+//   pub fn bi_array_refined__refine_0(value: &Vec<f64>, ctx: &mut Ctx)
+//   pub fn bi_optional_refined__n__refine_0(value: &Option<f64>, ctx: &mut Ctx)
+//   pub fn bi_preprocess__preprocess_0(value: Option<Value>, ctx: &mut Ctx) -> Option<Value>
+//   pub fn bi_refined_parent__refine_0(value: &BiRefinedParent, ctx: &mut Ctx)
+//   pub fn bi_refined__refine_0(value: &f64, ctx: &mut Ctx)
+//   pub fn bi_share_refined__refine_0(value: &BiShareRefined, ctx: &mut Ctx)
+//   pub fn bi_transformed_parent__transform_0(value: BiTransformedParent, ctx: &mut Ctx) -> String
 //   pub fn obj_refine_runs__refine_0(value: &ObjRefineRuns, ctx: &mut Ctx)
 //   pub fn obj_transform_dirty__a__transform_0(value: String, ctx: &mut Ctx) -> String
 //   pub fn obj_transform_dirty__refine_0(value: &ObjTransformDirty, ctx: &mut Ctx)
@@ -167,6 +174,48 @@ static RE_24: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new("\\A[\\x{30}-\\x{39}\\x{41}-\\x{5A}\\x{5F}\\x{61}-\\x{7A}]+\\z")
         .expect("pattern validated at generation time")
 });
+fn p_bounded_id(ctx: &mut Ctx, v: Option<&Value>) -> Option<f64> {
+    number(
+        ctx,
+        v,
+        false,
+        &[
+            NumCheck::Int(None),
+            NumCheck::Min {
+                value: 1.0,
+                inclusive: true,
+                message: None,
+            },
+            NumCheck::Max {
+                value: 1000.0,
+                inclusive: true,
+                message: None,
+            },
+        ],
+    )
+}
+
+fn p_bounded_plain(ctx: &mut Ctx, v: Option<&Value>) -> Option<i64> {
+    int(
+        ctx,
+        v,
+        false,
+        &[
+            NumCheck::Int(None),
+            NumCheck::Min {
+                value: 1.0,
+                inclusive: true,
+                message: None,
+            },
+            NumCheck::Max {
+                value: 1000.0,
+                inclusive: true,
+                message: None,
+            },
+        ],
+    )
+}
+
 fn p_tag(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
     {
         let r = (string(ctx, v, false, &[StrCheck::Trim, StrCheck::Min(1, None)]))?;
@@ -350,6 +399,771 @@ fn p_arr_transform_dirty(ctx: &mut Ctx, v: Option<&Value>) -> Option<Vec<String>
     }
 }
 
+fn p_bi_array_refined(ctx: &mut Ctx, v: Option<&Value>) -> Option<Vec<f64>> {
+    {
+        let r = (array(
+            ctx,
+            v,
+            &ArrayChecks {
+                min: None,
+                max: None,
+                exact: None,
+            },
+            |ctx: &mut Ctx, v: Option<&Value>| {
+                number(
+                    ctx,
+                    v,
+                    false,
+                    &[
+                        NumCheck::Int(None),
+                        NumCheck::Min {
+                            value: -5.0,
+                            inclusive: true,
+                            message: None,
+                        },
+                        NumCheck::Max {
+                            value: 5.0,
+                            inclusive: true,
+                            message: None,
+                        },
+                    ],
+                )
+            },
+        ))?;
+        hooks::bi_array_refined__refine_0(&r, ctx);
+        Some(r)
+    }
+}
+
+fn p_bi_array(ctx: &mut Ctx, v: Option<&Value>) -> Option<Vec<i64>> {
+    array(
+        ctx,
+        v,
+        &ArrayChecks {
+            min: None,
+            max: Some((3.0, None)),
+            exact: None,
+        },
+        |ctx: &mut Ctx, v: Option<&Value>| {
+            int(
+                ctx,
+                v,
+                false,
+                &[
+                    NumCheck::Int(None),
+                    NumCheck::Min {
+                        value: 0.0,
+                        inclusive: true,
+                        message: None,
+                    },
+                    NumCheck::Max {
+                        value: 255.0,
+                        inclusive: true,
+                        message: None,
+                    },
+                ],
+            )
+        },
+    )
+}
+
+fn p_bi_beyond_max(ctx: &mut Ctx, v: Option<&Value>) -> Option<f64> {
+    number(
+        ctx,
+        v,
+        false,
+        &[
+            NumCheck::Int(None),
+            NumCheck::Min {
+                value: 0.0,
+                inclusive: true,
+                message: None,
+            },
+            NumCheck::Max {
+                value: 9007199254740992.0,
+                inclusive: true,
+                message: None,
+            },
+        ],
+    )
+}
+
+fn p_bi_beyond_min(ctx: &mut Ctx, v: Option<&Value>) -> Option<f64> {
+    number(
+        ctx,
+        v,
+        false,
+        &[
+            NumCheck::Int(None),
+            NumCheck::Min {
+                value: -9007199254740992.0,
+                inclusive: true,
+                message: None,
+            },
+            NumCheck::Max {
+                value: 0.0,
+                inclusive: true,
+                message: None,
+            },
+        ],
+    )
+}
+
+fn p_bi_coerce(ctx: &mut Ctx, v: Option<&Value>) -> Option<i64> {
+    int(
+        ctx,
+        v,
+        true,
+        &[
+            NumCheck::Int(None),
+            NumCheck::Min {
+                value: -10.0,
+                inclusive: true,
+                message: None,
+            },
+            NumCheck::Max {
+                value: 10.0,
+                inclusive: true,
+                message: None,
+            },
+        ],
+    )
+}
+
+fn p_bi_default_outside(ctx: &mut Ctx, v: Option<&Value>) -> Option<i64> {
+    {
+        let d = serde_json::json!(5);
+        let v: Option<&Value> = Some(v.unwrap_or(&d));
+        int(
+            ctx,
+            v,
+            false,
+            &[
+                NumCheck::Int(None),
+                NumCheck::Min {
+                    value: 0.0,
+                    inclusive: true,
+                    message: None,
+                },
+                NumCheck::Max {
+                    value: 10.0,
+                    inclusive: true,
+                    message: None,
+                },
+            ],
+        )
+    }
+}
+
+fn p_bi_exclusive_beyond(ctx: &mut Ctx, v: Option<&Value>) -> Option<f64> {
+    number(
+        ctx,
+        v,
+        false,
+        &[
+            NumCheck::Int(None),
+            NumCheck::Min {
+                value: -9007199254740992.0,
+                inclusive: false,
+                message: None,
+            },
+            NumCheck::Max {
+                value: 9007199254740992.0,
+                inclusive: false,
+                message: None,
+            },
+        ],
+    )
+}
+
+fn p_bi_exclusive(ctx: &mut Ctx, v: Option<&Value>) -> Option<i64> {
+    int(
+        ctx,
+        v,
+        false,
+        &[
+            NumCheck::Int(None),
+            NumCheck::Min {
+                value: -5.0,
+                inclusive: false,
+                message: None,
+            },
+            NumCheck::Max {
+                value: 5.0,
+                inclusive: false,
+                message: None,
+            },
+        ],
+    )
+}
+
+fn p_bi_fractional_bounds(ctx: &mut Ctx, v: Option<&Value>) -> Option<i64> {
+    int(
+        ctx,
+        v,
+        false,
+        &[
+            NumCheck::Int(None),
+            NumCheck::Min {
+                value: -0.5,
+                inclusive: false,
+                message: None,
+            },
+            NumCheck::Max {
+                value: 10.5,
+                inclusive: false,
+                message: None,
+            },
+        ],
+    )
+}
+
+fn p_bi_inclusive(ctx: &mut Ctx, v: Option<&Value>) -> Option<i64> {
+    int(
+        ctx,
+        v,
+        false,
+        &[
+            NumCheck::Int(None),
+            NumCheck::Min {
+                value: -5.0,
+                inclusive: true,
+                message: None,
+            },
+            NumCheck::Max {
+                value: 5.0,
+                inclusive: true,
+                message: None,
+            },
+        ],
+    )
+}
+
+fn p_bi_min_only(ctx: &mut Ctx, v: Option<&Value>) -> Option<f64> {
+    number(
+        ctx,
+        v,
+        false,
+        &[
+            NumCheck::Int(None),
+            NumCheck::Min {
+                value: 0.0,
+                inclusive: true,
+                message: None,
+            },
+        ],
+    )
+}
+
+fn p_bi_no_int(ctx: &mut Ctx, v: Option<&Value>) -> Option<f64> {
+    number(
+        ctx,
+        v,
+        false,
+        &[
+            NumCheck::Min {
+                value: 0.0,
+                inclusive: true,
+                message: None,
+            },
+            NumCheck::Max {
+                value: 10.0,
+                inclusive: true,
+                message: None,
+            },
+        ],
+    )
+}
+
+/// `BiOptionalRefined`, generated from the Zod schema.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct BiOptionalRefined {
+    #[serde(rename = "n", skip_serializing_if = "Option::is_none")]
+    pub n: Option<f64>,
+}
+
+fn p_bi_optional_refined_obj(ctx: &mut Ctx, v: Option<&Value>) -> Option<BiOptionalRefined> {
+    let m = object(ctx, v)?;
+    let f0 = ctx.key("n", |ctx| {
+        let v = m.get("n");
+        {
+            let r = (match v {
+                None => Some(None),
+                Some(_) => (number(
+                    ctx,
+                    v,
+                    false,
+                    &[
+                        NumCheck::Int(None),
+                        NumCheck::Min {
+                            value: -5.0,
+                            inclusive: true,
+                            message: None,
+                        },
+                        NumCheck::Max {
+                            value: 5.0,
+                            inclusive: true,
+                            message: None,
+                        },
+                    ],
+                ))
+                .map(Some),
+            })?;
+            hooks::bi_optional_refined__n__refine_0(&r, ctx);
+            Some(r)
+        }
+    });
+    Some(BiOptionalRefined { n: f0? })
+}
+
+fn p_bi_optional_refined(ctx: &mut Ctx, v: Option<&Value>) -> Option<BiOptionalRefined> {
+    p_bi_optional_refined_obj(ctx, v)
+}
+
+fn p_bi_positive_lte(ctx: &mut Ctx, v: Option<&Value>) -> Option<i64> {
+    int(
+        ctx,
+        v,
+        false,
+        &[
+            NumCheck::Int(None),
+            NumCheck::Min {
+                value: 0.0,
+                inclusive: false,
+                message: None,
+            },
+            NumCheck::Max {
+                value: 100.0,
+                inclusive: true,
+                message: None,
+            },
+        ],
+    )
+}
+
+fn p_bi_preprocess(ctx: &mut Ctx, v: Option<&Value>) -> Option<f64> {
+    {
+        let pre = zodiac_rs::js::Owned::new(hooks::bi_preprocess__preprocess_0(
+            v.map(zodiac_rs::js::clone_value),
+            ctx,
+        ));
+        let v = pre.as_ref();
+        number(
+            ctx,
+            v,
+            false,
+            &[
+                NumCheck::Int(None),
+                NumCheck::Min {
+                    value: -5.0,
+                    inclusive: true,
+                    message: None,
+                },
+                NumCheck::Max {
+                    value: 5.0,
+                    inclusive: true,
+                    message: None,
+                },
+            ],
+        )
+    }
+}
+
+/// `BiRefinedParent`, generated from the Zod schema.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct BiRefinedParent {
+    #[serde(rename = "n")]
+    pub n: f64,
+}
+
+fn p_bi_refined_parent_obj(ctx: &mut Ctx, v: Option<&Value>) -> Option<BiRefinedParent> {
+    let m = object(ctx, v)?;
+    let f0 = ctx.key("n", |ctx| {
+        let v = m.get("n");
+        number(
+            ctx,
+            v,
+            false,
+            &[
+                NumCheck::Int(None),
+                NumCheck::Min {
+                    value: -5.0,
+                    inclusive: true,
+                    message: None,
+                },
+                NumCheck::Max {
+                    value: 5.0,
+                    inclusive: true,
+                    message: None,
+                },
+            ],
+        )
+    });
+    Some(BiRefinedParent { n: f0? })
+}
+
+fn p_bi_refined_parent(ctx: &mut Ctx, v: Option<&Value>) -> Option<BiRefinedParent> {
+    {
+        let r = (p_bi_refined_parent_obj(ctx, v))?;
+        hooks::bi_refined_parent__refine_0(&r, ctx);
+        Some(r)
+    }
+}
+
+fn p_bi_refined(ctx: &mut Ctx, v: Option<&Value>) -> Option<f64> {
+    {
+        let r = (number(
+            ctx,
+            v,
+            false,
+            &[
+                NumCheck::Int(None),
+                NumCheck::Min {
+                    value: -5.0,
+                    inclusive: true,
+                    message: None,
+                },
+                NumCheck::Max {
+                    value: 5.0,
+                    inclusive: true,
+                    message: None,
+                },
+            ],
+        ))?;
+        hooks::bi_refined__refine_0(&r, ctx);
+        Some(r)
+    }
+}
+
+fn p_bi_safe_edges(ctx: &mut Ctx, v: Option<&Value>) -> Option<i64> {
+    int(
+        ctx,
+        v,
+        false,
+        &[
+            NumCheck::Int(None),
+            NumCheck::Min {
+                value: -9007199254740991.0,
+                inclusive: true,
+                message: None,
+            },
+            NumCheck::Max {
+                value: 9007199254740991.0,
+                inclusive: true,
+                message: None,
+            },
+        ],
+    )
+}
+
+fn p_bi_safe(ctx: &mut Ctx, v: Option<&Value>) -> Option<i64> {
+    int(
+        ctx,
+        v,
+        false,
+        &[
+            NumCheck::Int(None),
+            NumCheck::Min {
+                value: -9007199254740991.0,
+                inclusive: true,
+                message: None,
+            },
+            NumCheck::Max {
+                value: 9007199254740991.0,
+                inclusive: true,
+                message: None,
+            },
+        ],
+    )
+}
+
+/// `BiShareDirect`, generated from the Zod schema.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct BiShareDirect {
+    #[serde(rename = "id")]
+    pub id: f64,
+    #[serde(rename = "plain")]
+    pub plain: i64,
+}
+
+fn p_bi_share_direct_obj(ctx: &mut Ctx, v: Option<&Value>) -> Option<BiShareDirect> {
+    let m = object(ctx, v)?;
+    let f0 = ctx.key("id", |ctx| {
+        let v = m.get("id");
+        p_bounded_id(ctx, v)
+    });
+    let f1 = ctx.key("plain", |ctx| {
+        let v = m.get("plain");
+        p_bounded_plain(ctx, v)
+    });
+    Some(BiShareDirect {
+        id: f0?,
+        plain: f1?,
+    })
+}
+
+fn p_bi_share_direct(ctx: &mut Ctx, v: Option<&Value>) -> Option<BiShareDirect> {
+    p_bi_share_direct_obj(ctx, v)
+}
+
+/// `BiShareRefined`, generated from the Zod schema.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct BiShareRefined {
+    #[serde(rename = "id")]
+    pub id: f64,
+}
+
+fn p_bi_share_refined_obj(ctx: &mut Ctx, v: Option<&Value>) -> Option<BiShareRefined> {
+    let m = object(ctx, v)?;
+    let f0 = ctx.key("id", |ctx| {
+        let v = m.get("id");
+        p_bounded_id(ctx, v)
+    });
+    Some(BiShareRefined { id: f0? })
+}
+
+fn p_bi_share_refined(ctx: &mut Ctx, v: Option<&Value>) -> Option<BiShareRefined> {
+    {
+        let r = (p_bi_share_refined_obj(ctx, v))?;
+        hooks::bi_share_refined__refine_0(&r, ctx);
+        Some(r)
+    }
+}
+
+/// `BiTransformedParent`, generated from the Zod schema.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct BiTransformedParent {
+    #[serde(rename = "n")]
+    pub n: f64,
+}
+
+fn p_bi_transformed_parent_obj(ctx: &mut Ctx, v: Option<&Value>) -> Option<BiTransformedParent> {
+    let m = object(ctx, v)?;
+    let f0 = ctx.key("n", |ctx| {
+        let v = m.get("n");
+        number(
+            ctx,
+            v,
+            false,
+            &[
+                NumCheck::Int(None),
+                NumCheck::Min {
+                    value: -5.0,
+                    inclusive: true,
+                    message: None,
+                },
+                NumCheck::Max {
+                    value: 5.0,
+                    inclusive: true,
+                    message: None,
+                },
+            ],
+        )
+    });
+    Some(BiTransformedParent { n: f0? })
+}
+
+fn p_bi_transformed_parent(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
+    {
+        let before = ctx.count();
+        let r = (p_bi_transformed_parent_obj(ctx, v))?;
+        if ctx.count() != before {
+            None
+        } else {
+            Some(hooks::bi_transformed_parent__transform_0(r, ctx))
+        }
+    }
+}
+
+/// `BiWrappers`, generated from the Zod schema.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct BiWrappers {
+    #[serde(rename = "opt", skip_serializing_if = "Option::is_none")]
+    pub opt: Option<i64>,
+    #[serde(rename = "nul")]
+    pub nul: Option<i64>,
+    #[serde(rename = "nullish", skip_serializing_if = "Nullish::is_absent")]
+    pub nullish: Nullish<i64>,
+    #[serde(rename = "optNul", skip_serializing_if = "Nullish::is_absent")]
+    pub opt_nul: Nullish<i64>,
+    #[serde(rename = "def")]
+    pub def: i64,
+    #[serde(rename = "defOpt", skip_serializing_if = "Option::is_none")]
+    pub def_opt: Option<i64>,
+}
+
+fn p_bi_wrappers_obj(ctx: &mut Ctx, v: Option<&Value>) -> Option<BiWrappers> {
+    let m = object(ctx, v)?;
+    let f0 = ctx.key("opt", |ctx| {
+        let v = m.get("opt");
+        match v {
+            None => Some(None),
+            Some(_) => (int(
+                ctx,
+                v,
+                false,
+                &[
+                    NumCheck::Int(None),
+                    NumCheck::Min {
+                        value: -5.0,
+                        inclusive: true,
+                        message: None,
+                    },
+                    NumCheck::Max {
+                        value: 5.0,
+                        inclusive: true,
+                        message: None,
+                    },
+                ],
+            ))
+            .map(Some),
+        }
+    });
+    let f1 = ctx.key("nul", |ctx| {
+        let v = m.get("nul");
+        match v {
+            Some(Value::Null) => Some(None),
+            _ => (int(
+                ctx,
+                v,
+                false,
+                &[
+                    NumCheck::Int(None),
+                    NumCheck::Min {
+                        value: -5.0,
+                        inclusive: true,
+                        message: None,
+                    },
+                    NumCheck::Max {
+                        value: 5.0,
+                        inclusive: true,
+                        message: None,
+                    },
+                ],
+            ))
+            .map(Some),
+        }
+    });
+    let f2 = ctx.key("nullish", |ctx| {
+        let v = m.get("nullish");
+        match v {
+            None => Some(Nullish::Absent),
+            Some(Value::Null) => Some(Nullish::Null),
+            Some(_) => (int(
+                ctx,
+                v,
+                false,
+                &[
+                    NumCheck::Int(None),
+                    NumCheck::Min {
+                        value: -5.0,
+                        inclusive: true,
+                        message: None,
+                    },
+                    NumCheck::Max {
+                        value: 5.0,
+                        inclusive: true,
+                        message: None,
+                    },
+                ],
+            ))
+            .map(Nullish::Value),
+        }
+    });
+    let f3 = ctx.key("optNul", |ctx| {
+        let v = m.get("optNul");
+        match v {
+            None => Some(Nullish::Absent),
+            Some(Value::Null) => Some(Nullish::Null),
+            Some(_) => (int(
+                ctx,
+                v,
+                false,
+                &[
+                    NumCheck::Int(None),
+                    NumCheck::Min {
+                        value: -5.0,
+                        inclusive: true,
+                        message: None,
+                    },
+                    NumCheck::Max {
+                        value: 5.0,
+                        inclusive: true,
+                        message: None,
+                    },
+                ],
+            ))
+            .map(Nullish::Value),
+        }
+    });
+    let f4 = ctx.key("def", |ctx| {
+        let v = m.get("def");
+        {
+            let d = serde_json::json!(3);
+            let v: Option<&Value> = Some(v.unwrap_or(&d));
+            int(
+                ctx,
+                v,
+                false,
+                &[
+                    NumCheck::Int(None),
+                    NumCheck::Min {
+                        value: -5.0,
+                        inclusive: true,
+                        message: None,
+                    },
+                    NumCheck::Max {
+                        value: 5.0,
+                        inclusive: true,
+                        message: None,
+                    },
+                ],
+            )
+        }
+    });
+    let f5 = ctx.key("defOpt", |ctx| {
+        let v = m.get("defOpt");
+        match v {
+            None => Some(None),
+            Some(_) => ({
+                let d = serde_json::json!(3);
+                let v: Option<&Value> = Some(v.unwrap_or(&d));
+                int(
+                    ctx,
+                    v,
+                    false,
+                    &[
+                        NumCheck::Int(None),
+                        NumCheck::Min {
+                            value: -5.0,
+                            inclusive: true,
+                            message: None,
+                        },
+                        NumCheck::Max {
+                            value: 5.0,
+                            inclusive: true,
+                            message: None,
+                        },
+                    ],
+                )
+            })
+            .map(Some),
+        }
+    });
+    Some(BiWrappers {
+        opt: f0?,
+        nul: f1?,
+        nullish: f2?,
+        opt_nul: f3?,
+        def: f4?,
+        def_opt: f5?,
+    })
+}
+
+fn p_bi_wrappers(ctx: &mut Ctx, v: Option<&Value>) -> Option<BiWrappers> {
+    p_bi_wrappers_obj(ctx, v)
+}
+
 fn p_bool_coerce(ctx: &mut Ctx, v: Option<&Value>) -> Option<bool> {
     boolean(ctx, v, true)
 }
@@ -515,8 +1329,8 @@ fn p_num_coerce_finite(ctx: &mut Ctx, v: Option<&Value>) -> Option<f64> {
     number(ctx, v, true, &[NumCheck::Finite(None)])
 }
 
-fn p_num_coerce_int(ctx: &mut Ctx, v: Option<&Value>) -> Option<f64> {
-    number(
+fn p_num_coerce_int(ctx: &mut Ctx, v: Option<&Value>) -> Option<i64> {
+    int(
         ctx,
         v,
         true,
@@ -544,8 +1358,8 @@ fn p_num_coerce(ctx: &mut Ctx, v: Option<&Value>) -> Option<f64> {
     number(ctx, v, true, &[])
 }
 
-fn p_num_custom_msg(ctx: &mut Ctx, v: Option<&Value>) -> Option<f64> {
-    number(
+fn p_num_custom_msg(ctx: &mut Ctx, v: Option<&Value>) -> Option<i64> {
+    int(
         ctx,
         v,
         false,
@@ -1823,6 +2637,167 @@ pub fn parse_arr_transform_dirty(input: &Value) -> Result<Vec<String>, Errors> {
     ctx.finish(out)
 }
 
+/// Validates a `BiArrayRefined` like `BiArrayRefined.safeParse` in Node.
+pub fn parse_bi_array_refined(input: &Value) -> Result<Vec<f64>, Errors> {
+    let mut ctx = Ctx::new();
+    let out = p_bi_array_refined(&mut ctx, Some(input));
+    ctx.finish(out)
+}
+
+/// Validates a `BiArray` like `BiArray.safeParse` in Node.
+pub fn parse_bi_array(input: &Value) -> Result<Vec<i64>, Errors> {
+    let mut ctx = Ctx::new();
+    let out = p_bi_array(&mut ctx, Some(input));
+    ctx.finish(out)
+}
+
+/// Validates a `BiBeyondMax` like `BiBeyondMax.safeParse` in Node.
+pub fn parse_bi_beyond_max(input: &Value) -> Result<f64, Errors> {
+    let mut ctx = Ctx::new();
+    let out = p_bi_beyond_max(&mut ctx, Some(input));
+    ctx.finish(out)
+}
+
+/// Validates a `BiBeyondMin` like `BiBeyondMin.safeParse` in Node.
+pub fn parse_bi_beyond_min(input: &Value) -> Result<f64, Errors> {
+    let mut ctx = Ctx::new();
+    let out = p_bi_beyond_min(&mut ctx, Some(input));
+    ctx.finish(out)
+}
+
+/// Validates a `BiCoerce` like `BiCoerce.safeParse` in Node.
+pub fn parse_bi_coerce(input: &Value) -> Result<i64, Errors> {
+    let mut ctx = Ctx::new();
+    let out = p_bi_coerce(&mut ctx, Some(input));
+    ctx.finish(out)
+}
+
+/// Validates a `BiDefaultOutside` like `BiDefaultOutside.safeParse` in Node.
+pub fn parse_bi_default_outside(input: &Value) -> Result<i64, Errors> {
+    let mut ctx = Ctx::new();
+    let out = p_bi_default_outside(&mut ctx, Some(input));
+    ctx.finish(out)
+}
+
+/// Validates a `BiExclusiveBeyond` like `BiExclusiveBeyond.safeParse` in Node.
+pub fn parse_bi_exclusive_beyond(input: &Value) -> Result<f64, Errors> {
+    let mut ctx = Ctx::new();
+    let out = p_bi_exclusive_beyond(&mut ctx, Some(input));
+    ctx.finish(out)
+}
+
+/// Validates a `BiExclusive` like `BiExclusive.safeParse` in Node.
+pub fn parse_bi_exclusive(input: &Value) -> Result<i64, Errors> {
+    let mut ctx = Ctx::new();
+    let out = p_bi_exclusive(&mut ctx, Some(input));
+    ctx.finish(out)
+}
+
+/// Validates a `BiFractionalBounds` like `BiFractionalBounds.safeParse` in Node.
+pub fn parse_bi_fractional_bounds(input: &Value) -> Result<i64, Errors> {
+    let mut ctx = Ctx::new();
+    let out = p_bi_fractional_bounds(&mut ctx, Some(input));
+    ctx.finish(out)
+}
+
+/// Validates a `BiInclusive` like `BiInclusive.safeParse` in Node.
+pub fn parse_bi_inclusive(input: &Value) -> Result<i64, Errors> {
+    let mut ctx = Ctx::new();
+    let out = p_bi_inclusive(&mut ctx, Some(input));
+    ctx.finish(out)
+}
+
+/// Validates a `BiMinOnly` like `BiMinOnly.safeParse` in Node.
+pub fn parse_bi_min_only(input: &Value) -> Result<f64, Errors> {
+    let mut ctx = Ctx::new();
+    let out = p_bi_min_only(&mut ctx, Some(input));
+    ctx.finish(out)
+}
+
+/// Validates a `BiNoInt` like `BiNoInt.safeParse` in Node.
+pub fn parse_bi_no_int(input: &Value) -> Result<f64, Errors> {
+    let mut ctx = Ctx::new();
+    let out = p_bi_no_int(&mut ctx, Some(input));
+    ctx.finish(out)
+}
+
+/// Validates a `BiOptionalRefined` like `BiOptionalRefined.safeParse` in Node.
+pub fn parse_bi_optional_refined(input: &Value) -> Result<BiOptionalRefined, Errors> {
+    let mut ctx = Ctx::new();
+    let out = p_bi_optional_refined(&mut ctx, Some(input));
+    ctx.finish(out)
+}
+
+/// Validates a `BiPositiveLte` like `BiPositiveLte.safeParse` in Node.
+pub fn parse_bi_positive_lte(input: &Value) -> Result<i64, Errors> {
+    let mut ctx = Ctx::new();
+    let out = p_bi_positive_lte(&mut ctx, Some(input));
+    ctx.finish(out)
+}
+
+/// Validates a `BiPreprocess` like `BiPreprocess.safeParse` in Node.
+pub fn parse_bi_preprocess(input: &Value) -> Result<f64, Errors> {
+    let mut ctx = Ctx::new();
+    let out = p_bi_preprocess(&mut ctx, Some(input));
+    ctx.finish(out)
+}
+
+/// Validates a `BiRefinedParent` like `BiRefinedParent.safeParse` in Node.
+pub fn parse_bi_refined_parent(input: &Value) -> Result<BiRefinedParent, Errors> {
+    let mut ctx = Ctx::new();
+    let out = p_bi_refined_parent(&mut ctx, Some(input));
+    ctx.finish(out)
+}
+
+/// Validates a `BiRefined` like `BiRefined.safeParse` in Node.
+pub fn parse_bi_refined(input: &Value) -> Result<f64, Errors> {
+    let mut ctx = Ctx::new();
+    let out = p_bi_refined(&mut ctx, Some(input));
+    ctx.finish(out)
+}
+
+/// Validates a `BiSafeEdges` like `BiSafeEdges.safeParse` in Node.
+pub fn parse_bi_safe_edges(input: &Value) -> Result<i64, Errors> {
+    let mut ctx = Ctx::new();
+    let out = p_bi_safe_edges(&mut ctx, Some(input));
+    ctx.finish(out)
+}
+
+/// Validates a `BiSafe` like `BiSafe.safeParse` in Node.
+pub fn parse_bi_safe(input: &Value) -> Result<i64, Errors> {
+    let mut ctx = Ctx::new();
+    let out = p_bi_safe(&mut ctx, Some(input));
+    ctx.finish(out)
+}
+
+/// Validates a `BiShareDirect` like `BiShareDirect.safeParse` in Node.
+pub fn parse_bi_share_direct(input: &Value) -> Result<BiShareDirect, Errors> {
+    let mut ctx = Ctx::new();
+    let out = p_bi_share_direct(&mut ctx, Some(input));
+    ctx.finish(out)
+}
+
+/// Validates a `BiShareRefined` like `BiShareRefined.safeParse` in Node.
+pub fn parse_bi_share_refined(input: &Value) -> Result<BiShareRefined, Errors> {
+    let mut ctx = Ctx::new();
+    let out = p_bi_share_refined(&mut ctx, Some(input));
+    ctx.finish(out)
+}
+
+/// Validates a `BiTransformedParent` like `BiTransformedParent.safeParse` in Node.
+pub fn parse_bi_transformed_parent(input: &Value) -> Result<String, Errors> {
+    let mut ctx = Ctx::new();
+    let out = p_bi_transformed_parent(&mut ctx, Some(input));
+    ctx.finish(out)
+}
+
+/// Validates a `BiWrappers` like `BiWrappers.safeParse` in Node.
+pub fn parse_bi_wrappers(input: &Value) -> Result<BiWrappers, Errors> {
+    let mut ctx = Ctx::new();
+    let out = p_bi_wrappers(&mut ctx, Some(input));
+    ctx.finish(out)
+}
+
 /// Validates a `BoolCoerce` like `BoolCoerce.safeParse` in Node.
 pub fn parse_bool_coerce(input: &Value) -> Result<bool, Errors> {
     let mut ctx = Ctx::new();
@@ -1901,7 +2876,7 @@ pub fn parse_num_coerce_finite(input: &Value) -> Result<f64, Errors> {
 }
 
 /// Validates a `NumCoerceInt` like `NumCoerceInt.safeParse` in Node.
-pub fn parse_num_coerce_int(input: &Value) -> Result<f64, Errors> {
+pub fn parse_num_coerce_int(input: &Value) -> Result<i64, Errors> {
     let mut ctx = Ctx::new();
     let out = p_num_coerce_int(&mut ctx, Some(input));
     ctx.finish(out)
@@ -1922,7 +2897,7 @@ pub fn parse_num_coerce(input: &Value) -> Result<f64, Errors> {
 }
 
 /// Validates a `NumCustomMsg` like `NumCustomMsg.safeParse` in Node.
-pub fn parse_num_custom_msg(input: &Value) -> Result<f64, Errors> {
+pub fn parse_num_custom_msg(input: &Value) -> Result<i64, Errors> {
     let mut ctx = Ctx::new();
     let out = p_num_custom_msg(&mut ctx, Some(input));
     ctx.finish(out)
@@ -2471,6 +3446,29 @@ pub fn conformance(schema: &str, input: &Value) -> Option<Value> {
         "ArrNonEmpty" => Some(outcome(parse_arr_non_empty(input))),
         "ArrOfObjects" => Some(outcome(parse_arr_of_objects(input))),
         "ArrTransformDirty" => Some(outcome(parse_arr_transform_dirty(input))),
+        "BiArrayRefined" => Some(outcome(parse_bi_array_refined(input))),
+        "BiArray" => Some(outcome(parse_bi_array(input))),
+        "BiBeyondMax" => Some(outcome(parse_bi_beyond_max(input))),
+        "BiBeyondMin" => Some(outcome(parse_bi_beyond_min(input))),
+        "BiCoerce" => Some(outcome(parse_bi_coerce(input))),
+        "BiDefaultOutside" => Some(outcome(parse_bi_default_outside(input))),
+        "BiExclusiveBeyond" => Some(outcome(parse_bi_exclusive_beyond(input))),
+        "BiExclusive" => Some(outcome(parse_bi_exclusive(input))),
+        "BiFractionalBounds" => Some(outcome(parse_bi_fractional_bounds(input))),
+        "BiInclusive" => Some(outcome(parse_bi_inclusive(input))),
+        "BiMinOnly" => Some(outcome(parse_bi_min_only(input))),
+        "BiNoInt" => Some(outcome(parse_bi_no_int(input))),
+        "BiOptionalRefined" => Some(outcome(parse_bi_optional_refined(input))),
+        "BiPositiveLte" => Some(outcome(parse_bi_positive_lte(input))),
+        "BiPreprocess" => Some(outcome(parse_bi_preprocess(input))),
+        "BiRefinedParent" => Some(outcome(parse_bi_refined_parent(input))),
+        "BiRefined" => Some(outcome(parse_bi_refined(input))),
+        "BiSafeEdges" => Some(outcome(parse_bi_safe_edges(input))),
+        "BiSafe" => Some(outcome(parse_bi_safe(input))),
+        "BiShareDirect" => Some(outcome(parse_bi_share_direct(input))),
+        "BiShareRefined" => Some(outcome(parse_bi_share_refined(input))),
+        "BiTransformedParent" => Some(outcome(parse_bi_transformed_parent(input))),
+        "BiWrappers" => Some(outcome(parse_bi_wrappers(input))),
         "BoolCoerce" => Some(outcome(parse_bool_coerce(input))),
         "Bool" => Some(outcome(parse_bool(input))),
         "DtLocalOffset" => Some(outcome(parse_dt_local_offset(input))),

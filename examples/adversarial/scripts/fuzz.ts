@@ -37,7 +37,9 @@ const chance = (p: number): boolean => rand() < p;
 const spaces = [" ", "\t", "\n", "\r", "\u000b", "\u000c", " ", "﻿", "\u0085", " ", " ", " ", " ", " ", " ", " ", "　", "᠎", "​"];
 const atoms = ["a", "Z", "z", "0", "9", "_", "-", ".", ",", "@", "+", "'", "\"", "\\", "/", ":", "&", "~", "{", "}", "p", "u", "A", "ß", "İ", "ı", "ſ", "K", "é", "é", "ñ", "Σ", "ς", "λ", "٣", "１", "😀", "🇪🇸", "👨‍👩‍👧", "\u{20000}", "\u0000", "\u0002", "\u007f", "‮"];
 const numericStrings = ["", " ", "0", "-0", "+0", "1", " 1 ", " 1 ", "﻿1", "\u00851", "1.5", ".5", "5.", ".", "+.5", "-.5", "1e3", "1E3", "1e+3", "1e-3", "1e", "e1", "1e309", "-1e309", "1e-400", "Infinity", "-Infinity", "+Infinity", "infinity", "inf", "NaN", "nan", "0x1F", "0X1f", "0x", "-0x10", "+0x10", "0o17", "0O7", "0o8", "0b101", "0B1", "0b2", "00x1", "1_000", "1,5", "١٢", "１２", "0x1FFFFFFFFFFFFF", "9007199254740993", "100", "101", "99.999", "abc", "true", "false", "null", "[]", "{}"];
-const numbers = [0, -0, 1, -1, 2, 5, 9, 10, 11, 100, 101, 0.5, 1.5, -1.5, 2.5, 2.4999999999999996, 0.1, 0.09, 0.3, 0.30000000000000004, 0.1 + 0.2, 100.0000001, 5e-324, -5e-324, 1e-7, 1e21, -1e21, 1e20, 2 ** 31, 2 ** 53, 2 ** 53 + 2, -(2 ** 53), 1.7976931348623157e308, -1.7976931348623157e308, 123456.789, 1e-6];
+const numbers = [0, -0, 1, -1, 2, 5, 9, 10, 11, 100, 101, 0.5, 1.5, -1.5, 2.5, 2.4999999999999996, 0.1, 0.09, 0.3, 0.30000000000000004, 0.1 + 0.2, 100.0000001, 5e-324, -5e-324, 1e-7, 1e21, -1e21, 1e20, 2 ** 31, 2 ** 53, 2 ** 53 + 2, -(2 ** 53), 1.7976931348623157e308, -1.7976931348623157e308, 123456.789, 1e-6,
+  // bounded-int edges
+  -5, 5, -6, 6, 4.5, 255, 256, 1000, 1001, 2 ** 53 - 1, -(2 ** 53 - 1), 2 ** 53, -(2 ** 53), 2 ** 53 + 2, 1e20, -1e20];
 const datetimes = ["2026-11-30T10:00:00Z", "2026-11-30T10:00:00.123Z", "2026-11-30T10:00Z", "2026-11-30T10:00:00+01:00", "2026-11-30T10:00:00+0100", "2026-11-30T10:00:00", "2024-02-29T00:00:00Z", "2025-02-29T00:00:00Z", "2000-02-29T00:00:00.1Z", "1900-02-29T00:00:00Z", "2026-12-31T23:59:59.999999Z", "2026-11-30T24:00:00Z", "2026-11-30T23:59:60Z", "2026-04-31T10:00:00Z", "2026-11-30T10:00:00.12Z", "2026-11-30T10:00:00-14:00"];
 const shapes = ["123e4567-e89b-12d3-a456-426614174000", "00000000-0000-0000-0000-000000000000", "ana@digitaltax.es", ".a@digitaltax.es", "a..b@digitaltax.es", "a@digitaltax.e", "https://digitaltax.es/x", "cat", "a cat", "cats", "dog", "ab", "abxyz", "xyz", "yes", "no", "on", "off", "draft", "sent", "paid", "1abc", "with space", "ñandú", "UPPER", "a'b", "a,b", "a,,b", "a b", "bad", "uu", "p{L}", "A", "a&b", "+", "-"];
 
@@ -206,29 +208,17 @@ const special: Record<string, () => unknown> = {
   },
 };
 
-/** `String()` of these numbers is not plain digits in JS: routed to `StrCoerceNumberFormat` only (see below). */
-const jsFormatted = (v: unknown): boolean =>
-  typeof v === "number"
-    ? /e/.test(String(v)) || (Number.isInteger(v) && Math.abs(v) > 2 ** 53)
-    : Array.isArray(v)
-      ? v.some(jsFormatted)
-      : false;
-const coercesToString = new Set(["StrCoerce", "StrCoerceMin"]);
-
 const cases: Record<string, Record<string, unknown>> = {};
-let rerouted = 0;
 for (const [name, schema] of Object.entries(schemas)) {
   rand = rng(seed ^ hash(name)); // per-schema stream: adding a schema does not reshuffle the others
   const inputs: Record<string, unknown> = {};
   for (let i = 0; i < iterations; i++) {
     const gen = special[name] ?? (name.startsWith("Re") && chance(0.5) ? reAtoms : undefined);
     const input = gen ? gen() : near(schema);
-    if (coercesToString.has(name) && jsFormatted(input)) rerouted++;
-    else inputs[`#${String(i)}`] = input;
+    inputs[`#${String(i)}`] = input;
   }
   cases[name] = inputs;
 }
-console.log(`fuzz: ${String(rerouted)} exponent/2^53 inputs left to StrCoerceNumberFormat`);
 
 function hash(s: string): number {
   let h = 2166136261;
@@ -253,25 +243,6 @@ for (const [name, inputs] of Object.entries(parsed)) {
 }
 if (Object.keys(thrown).length > 0) console.warn("fuzz: Zod threw (inputs dropped):", thrown);
 
-// Documented gap (README: "integers above 2^53"): `int()` outputs beyond 2^53 are dropped, not compared.
-const unsafeInt = (v: unknown): boolean =>
-  typeof v === "number"
-    ? Number.isInteger(v) && Math.abs(v) > 2 ** 53
-    : typeof v === "object" && v !== null && Object.values(v).some(unsafeInt);
-const hasInt = (schema: ZodTypeAny): boolean => JSON.stringify(schema._def, (_k, v: unknown) => v) .includes('"kind":"int"');
-let gaps = 0;
-for (const [name, inputs] of Object.entries(parsed)) {
-  const schema = schemas[name];
-  if (!schema || !hasInt(schema)) continue;
-  for (const [label, input] of Object.entries(inputs)) {
-    const result = schema.safeParse(input);
-    if (result.success && unsafeInt(result.data)) {
-      delete inputs[label];
-      gaps++;
-    }
-  }
-}
-console.log(`fuzz: ${String(gaps)} int() outputs above 2^53 dropped (documented gap)`);
 const text_ = JSON.stringify(parsed);
 const dir = path.join(root, "tests", "fuzz");
 await mkdir(path.join(dir, "cases"), { recursive: true });

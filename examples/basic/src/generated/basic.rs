@@ -254,7 +254,7 @@ impl ListUsersQueryIncludeArchived {
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct ListUsersQuery {
     #[serde(rename = "limit")]
-    pub limit: f64,
+    pub limit: i64,
     #[serde(rename = "offset")]
     pub offset: f64,
     #[serde(rename = "role", skip_serializing_if = "Option::is_none")]
@@ -272,7 +272,7 @@ fn p_list_users_query_obj(ctx: &mut Ctx, v: Option<&Value>) -> Option<ListUsersQ
         {
             let d = serde_json::json!(20);
             let v: Option<&Value> = Some(v.unwrap_or(&d));
-            number(
+            int(
                 ctx,
                 v,
                 true,

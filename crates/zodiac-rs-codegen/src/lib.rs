@@ -251,6 +251,10 @@ struct Generator<'a> {
     types: BTreeMap<String, String>,
     /// Counter that tells apart two nodes with the same derived name.
     seq: usize,
+    /// How many `refine`/`transform`/`preprocess` wrap the node being generated: a hook sees what is below.
+    effect_depth: usize,
+    /// Shared definitions that some schema uses under an effect.
+    observed_defs: BTreeSet<String>,
     /// Generated function names, same purpose.
     fns: BTreeMap<String, String>,
 }
@@ -344,6 +348,8 @@ impl<'a> Generator<'a> {
             def_types: Map::new(),
             types: BTreeMap::new(),
             seq: 0,
+            effect_depth: 0,
+            observed_defs: BTreeSet::new(),
             fns: BTreeMap::new(),
         }
     }
@@ -383,6 +389,17 @@ impl<'a> Generator<'a> {
             .as_object()
             .cloned()
             .unwrap_or_default();
+        let mut observed = BTreeSet::new();
+        for node in self.defs.values().chain(
+            ir.get("schemas")
+                .and_then(Value::as_array)
+                .into_iter()
+                .flatten()
+                .filter_map(|s| s.get("node")),
+        ) {
+            find_observed(node, false, &self.defs, &mut observed);
+        }
+        self.observed_defs = observed;
         let mut defs: Vec<(String, Value)> = self.defs.clone().into_iter().collect();
         defs.sort_by(|a, b| a.0.cmp(&b.0));
         for (name, node) in &defs {
@@ -446,7 +463,11 @@ impl<'a> Generator<'a> {
         }
         let f = snake(name);
         self.claim_fn(&format!("p_{f}"), &format!("schema {name}"))?;
-        let out = self.node(node, name)?;
+        let extra = usize::from(self.observed_defs.contains(name));
+        self.effect_depth += extra;
+        let out = self.node(node, name);
+        self.effect_depth -= extra;
+        let out = out?;
         self.def_types
             .insert(name.into(), Value::String(out.ty.clone()));
         self.items.push(format!(
@@ -461,7 +482,7 @@ impl<'a> Generator<'a> {
         let t = str_of(n, "t", name)?;
         match t {
             "string" => self.string(n, name),
-            "number" => Self::number(n, name),
+            "number" => self.number(n, name),
             "boolean" => Ok(Out {
                 ty: "bool".into(),
                 expr: format!("boolean(ctx, v, {})", field(n, "coerce", name)?),
@@ -603,7 +624,7 @@ impl<'a> Generator<'a> {
         }
     }
 
-    fn number(n: &Value, name: &str) -> Res<Out> {
+    fn number(&self, n: &Value, name: &str) -> Res<Out> {
         let mut list = Vec::new();
         for c in arr_of(n, "checks", name)? {
             list.push(match str_of(c, "kind", name)? {
@@ -619,11 +640,14 @@ impl<'a> Generator<'a> {
                 k => return err(format!("{name}: number check `{k}` is not supported")),
             });
         }
-        // Always `f64`, even with `.int()`: Zod accepts any integer-valued number (1e20), which an `i64` cannot hold.
+        // `.int()` is `i64` only when its own bounds make every accepted value a safe integer and no hook can see
+        // a dirty value (a refine would see it truncated). Otherwise `f64`: Zod accepts 1e20 as an integer.
+        let int = self.effect_depth == 0 && bounded_int(arr_of(n, "checks", name)?);
         Ok(Out {
-            ty: "f64".into(),
+            ty: if int { "i64" } else { "f64" }.into(),
             expr: format!(
-                "number(ctx, v, {}, &[{}])",
+                "{}(ctx, v, {}, &[{}])",
+                if int { "int" } else { "number" },
                 field(n, "coerce", name)?,
                 list.join(", ")
             ),
@@ -842,7 +866,10 @@ impl<'a> Generator<'a> {
     }
 
     fn effects(&mut self, n: &Value, name: &str) -> Res<Out> {
-        let inner = self.node(field(n, "inner", name)?, name)?;
+        self.effect_depth += 1;
+        let inner = self.node(field(n, "inner", name)?, name);
+        self.effect_depth -= 1;
+        let inner = inner?;
         let hook = str_of(n, "hook", name)?;
         if !is_ident(hook) {
             return err(format!(
@@ -1001,6 +1028,47 @@ pub fn check_overrides(irs: &[Value], options: &Options) -> Res<()> {
         }
     }
     Ok(())
+}
+
+/// `.int()` with a min and a max (inclusive or not) that are both safe integers: every accepted value fits `i64`.
+fn bounded_int(checks: &[Value]) -> bool {
+    const SAFE: f64 = 9_007_199_254_740_991.0;
+    let has = |kind: &str| {
+        checks
+            .iter()
+            .any(|c| c["kind"] == kind && c["value"].as_f64().is_some_and(|v| v.abs() <= SAFE))
+    };
+    checks.iter().any(|c| c["kind"] == "int") && has("min") && has("max")
+}
+
+/// Marks the shared definitions reachable under an `effects` node (their values are visible to a hook).
+fn find_observed(
+    node: &Value,
+    observed: bool,
+    defs: &Map<String, Value>,
+    out: &mut BTreeSet<String>,
+) {
+    match node {
+        Value::Array(items) => items
+            .iter()
+            .for_each(|i| find_observed(i, observed, defs, out)),
+        Value::Object(map) => {
+            let t = map.get("t").and_then(Value::as_str);
+            if t == Some("ref") && observed {
+                if let Some(name) = map.get("name").and_then(Value::as_str) {
+                    if out.insert(name.to_string()) {
+                        if let Some(def) = defs.get(name) {
+                            find_observed(def, true, defs, out);
+                        }
+                    }
+                }
+            }
+            let inside = observed || t == Some("effects");
+            map.values()
+                .for_each(|v| find_observed(v, inside, defs, out));
+        }
+        _ => {}
+    }
 }
 
 fn str_list<'a>(v: &'a Value, name: &str, what: &str) -> Res<Vec<&'a str>> {
