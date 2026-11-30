@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@digitaltax/zodiac-rs": "workspace:*",
-    "zod": "^3.25.0"
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "tsx": "^4.19.0",
