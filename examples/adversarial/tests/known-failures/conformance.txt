@@ -1,0 +1,43 @@
+// Hand-written cases where Rust does not answer like Zod. Format: `<module.Schema.label> # what Zod does vs what Rust does`.
+// Each line is a finding against the library; delete it when the library is fixed (the test fails until you do).
+adversarial.ArrTransformDirty.one dirty item # Zod aborts a transform whose input is dirty (types.js: `if (!isValid(base)) return INVALID`), so the parent refine is skipped; Rust returns the dirty value and the refine runs
+adversarial.NumInt.1e20 # documented gap (integers above 2^53): Zod outputs 1e20, Rust saturates to i64::MAX
+adversarial.ObjProtoKeys.constructor number # Zod reads ctx.data[key], so an absent `constructor`/`toString` is the Object.prototype member ("received function"); Rust treats it as absent
+adversarial.ObjProtoKeys.empty # Zod reads ctx.data[key], so an absent `constructor`/`toString` is the Object.prototype member ("received function"); Rust treats it as absent
+adversarial.ObjProtoShape.only x # Zod reads ctx.data["__proto__"] (Object.prototype) when absent and never outputs a `__proto__` key; Rust treats it as a normal key
+adversarial.ObjProtoShape.proto string # Zod reads ctx.data["__proto__"] (Object.prototype) when absent and never outputs a `__proto__` key; Rust treats it as a normal key
+adversarial.ObjStrict.extras in reverse order # Zod lists unrecognized keys in JS property order (integer keys ascending, then insertion order); Rust lists them in serde_json BTreeMap (sorted) order
+adversarial.ObjStrict.integer-like keys # Zod lists unrecognized keys in JS property order (integer keys ascending, then insertion order); Rust lists them in serde_json BTreeMap (sorted) order
+adversarial.ObjTransformDirty.dirty field under transform # Zod aborts a transform whose input is dirty, so the object refine is skipped; Rust keeps the field dirty and runs the refine
+adversarial.ReAnchorA.A # JS without `u` reads `\A` as the letter A; Rust passes `\A` through as the start-of-text anchor
+adversarial.ReAnchorA.empty # JS without `u` reads `\A` as the letter A; Rust passes `\A` through as the start-of-text anchor
+adversarial.ReClassAmp.a # JS reads `[a&&b]` as the characters a, &, b; Rust reads `&&` as class intersection
+adversarial.ReClassAmp.ampersand # JS reads `[a&&b]` as the characters a, &, b; Rust reads `&&` as class intersection
+adversarial.ReClassAmp.b # JS reads `[a&&b]` as the characters a, &, b; Rust reads `&&` as class intersection
+adversarial.ReClassAmp.mixed # JS reads `[a&&b]` as the characters a, &, b; Rust reads `&&` as class intersection
+adversarial.ReClassDashDash.comma # JS reads `[+--]` as the range + to -; Rust reads `--` as class difference
+adversarial.ReClassDashDash.dash # JS reads `[+--]` as the range + to -; Rust reads `--` as class difference
+adversarial.ReClassTilde.tilde # JS reads `[a~~b]` as the characters a, ~, b; Rust reads `~~` as symmetric difference
+adversarial.ReDot.CR # JS `.` excludes \r, U+2028, U+2029 and, without `u`, matches one UTF-16 unit (an emoji is two); Rust `.` only excludes \n and matches a code point
+adversarial.ReDot.LSEP # JS `.` excludes \r, U+2028, U+2029 and, without `u`, matches one UTF-16 unit (an emoji is two); Rust `.` only excludes \n and matches a code point
+adversarial.ReDot.PSEP # JS `.` excludes \r, U+2028, U+2029 and, without `u`, matches one UTF-16 unit (an emoji is two); Rust `.` only excludes \n and matches a code point
+adversarial.ReDot.emoji (2 units) # JS `.` excludes \r, U+2028, U+2029 and, without `u`, matches one UTF-16 unit (an emoji is two); Rust `.` only excludes \n and matches a code point
+adversarial.ReDotMiddle.CR # JS `.` excludes \r, U+2028, U+2029 and, without `u`, matches one UTF-16 unit; Rust `.` only excludes \n
+adversarial.ReDotMiddle.LSEP # JS `.` excludes \r, U+2028, U+2029 and, without `u`, matches one UTF-16 unit; Rust `.` only excludes \n
+adversarial.ReDotMiddle.emoji # JS `.` excludes \r, U+2028, U+2029 and, without `u`, matches one UTF-16 unit; Rust `.` only excludes \n
+adversarial.ReDotU.CR # JS `.` (even with `u`) excludes \r, U+2028, U+2029; Rust `.` only excludes \n
+adversarial.ReDotU.LSEP # JS `.` (even with `u`) excludes \r, U+2028, U+2029; Rust `.` only excludes \n
+adversarial.ReIgnoreCase.kelvin # JS `/i` without `u` folds ASCII only (ſ and the Kelvin sign do not match [a-z]); Rust `(?i)` folds Unicode, even for an ASCII class
+adversarial.ReIgnoreCase.long s # JS `/i` without `u` folds ASCII only (ſ and the Kelvin sign do not match [a-z]); Rust `(?i)` folds Unicode, even for an ASCII class
+adversarial.ReIgnoreCaseWord.kelvin # JS `/\w/i` without `u` is ASCII only; Rust `(?i)[0-9A-Za-z_]` also matches ſ and the Kelvin sign
+adversarial.ReIgnoreCaseWord.long s # JS `/\w/i` without `u` is ASCII only; Rust `(?i)[0-9A-Za-z_]` also matches ſ and the Kelvin sign
+adversarial.ReNotBoundary.accented second # `\B` is not translated: JS uses ASCII word characters, Rust Unicode ones (é)
+adversarial.ReNotSpace.FEFF # `\S` is not translated: JS \s includes U+FEFF and excludes U+0085, Rust Unicode \s is the opposite
+adversarial.ReNotSpace.NEL U+0085 # `\S` is not translated: JS \s includes U+FEFF and excludes U+0085, Rust Unicode \s is the opposite
+adversarial.RePropNoU.letter # JS without `u` reads `\p{L}` as the text p{L}; Rust reads a Unicode property class
+adversarial.RePropNoU.literal p{L} # JS without `u` reads `\p{L}` as the text p{L}; Rust reads a Unicode property class
+adversarial.RePropNoU.ñ # JS without `u` reads `\p{L}` as the text p{L}; Rust reads a Unicode property class
+adversarial.ReSlash.NEL inside # `\S` is not translated: U+0085 is \S in JS but whitespace in Rust
+adversarial.ReUBrace.U+0002 # JS without `u` reads `\u{2}` as "uu"; Rust reads U+0002
+adversarial.ReUBrace.uu # JS without `u` reads `\u{2}` as "uu"; Rust reads U+0002
+adversarial.NumInt.x.5 between 2^51 and 2^52 # serde_json without `float_roundtrip` reads 4402173294220119.5 as 4402173294220119: Zod says "Expected integer, received float", Rust accepts

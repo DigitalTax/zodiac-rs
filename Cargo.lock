@@ -179,6 +179,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "zodiac-rs-example-adversarial"
+version = "0.0.0"
+dependencies = [
+ "regex",
+ "serde",
+ "serde_json",
+ "zodiac-rs",
+]
+
+[[package]]
 name = "zodiac-rs-example-basic"
 version = "0.0.0"
 dependencies = [

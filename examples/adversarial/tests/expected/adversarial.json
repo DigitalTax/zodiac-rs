@@ -1,0 +1,3107 @@
+{
+  "Str": {
+    "empty": {
+      "ok": ""
+    },
+    "text": {
+      "ok": "hola"
+    },
+    "number": {
+      "fieldErrors": {
+        "root": [
+          "Expected string, received number"
+        ]
+      }
+    },
+    "null": {
+      "fieldErrors": {
+        "root": [
+          "Expected string, received null"
+        ]
+      }
+    },
+    "array": {
+      "fieldErrors": {
+        "root": [
+          "Expected string, received array"
+        ]
+      }
+    },
+    "object": {
+      "fieldErrors": {
+        "root": [
+          "Expected string, received object"
+        ]
+      }
+    },
+    "boolean": {
+      "fieldErrors": {
+        "root": [
+          "Expected string, received boolean"
+        ]
+      }
+    },
+    "lone emoji": {
+      "ok": "😀"
+    }
+  },
+  "StrMinMax": {
+    "empty": {
+      "fieldErrors": {
+        "root": [
+          "String must contain at least 2 character(s)"
+        ]
+      }
+    },
+    "one": {
+      "fieldErrors": {
+        "root": [
+          "String must contain at least 2 character(s)"
+        ]
+      }
+    },
+    "two": {
+      "ok": "ab"
+    },
+    "five": {
+      "ok": "abcde"
+    },
+    "six": {
+      "fieldErrors": {
+        "root": [
+          "String must contain at most 5 character(s)"
+        ]
+      }
+    },
+    "emoji counts 2": {
+      "ok": "😀"
+    },
+    "two emoji = 4": {
+      "ok": "😀😀"
+    },
+    "three emoji = 6": {
+      "fieldErrors": {
+        "root": [
+          "String must contain at most 5 character(s)"
+        ]
+      }
+    },
+    "combining e + U+0301 = 2": {
+      "ok": "é"
+    },
+    "flag = 4": {
+      "ok": "🇪🇸"
+    },
+    "family ZWJ = 8": {
+      "fieldErrors": {
+        "root": [
+          "String must contain at most 5 character(s)"
+        ]
+      }
+    },
+    "astral CJK U+20000": {
+      "ok": "𠀀"
+    }
+  },
+  "StrLength": {
+    "three": {
+      "ok": "abc"
+    },
+    "two": {
+      "fieldErrors": {
+        "root": [
+          "exactly three"
+        ]
+      }
+    },
+    "four": {
+      "fieldErrors": {
+        "root": [
+          "exactly three"
+        ]
+      }
+    },
+    "emoji+1 = 3": {
+      "ok": "😀a"
+    },
+    "wrong type": {
+      "fieldErrors": {
+        "root": [
+          "Expected string, received number"
+        ]
+      }
+    }
+  },
+  "StrTrimMin": {
+    "only spaces": {
+      "fieldErrors": {
+        "root": [
+          "String must contain at least 1 character(s)"
+        ]
+      }
+    },
+    "empty": {
+      "fieldErrors": {
+        "root": [
+          "String must contain at least 1 character(s)"
+        ]
+      }
+    },
+    "padded": {
+      "ok": "x"
+    },
+    "only NBSP": {
+      "fieldErrors": {
+        "root": [
+          "String must contain at least 1 character(s)"
+        ]
+      }
+    },
+    "only FEFF": {
+      "fieldErrors": {
+        "root": [
+          "String must contain at least 1 character(s)"
+        ]
+      }
+    },
+    "only NEL U+0085": {
+      "ok": ""
+    },
+    "only LSEP": {
+      "fieldErrors": {
+        "root": [
+          "String must contain at least 1 character(s)"
+        ]
+      }
+    },
+    "only ideographic": {
+      "fieldErrors": {
+        "root": [
+          "String must contain at least 1 character(s)"
+        ]
+      }
+    },
+    "only tab": {
+      "fieldErrors": {
+        "root": [
+          "String must contain at least 1 character(s)"
+        ]
+      }
+    },
+    "only VT": {
+      "fieldErrors": {
+        "root": [
+          "String must contain at least 1 character(s)"
+        ]
+      }
+    },
+    "only MVS U+180E": {
+      "ok": "᠎"
+    },
+    "only ZWSP U+200B": {
+      "ok": "​"
+    },
+    "x wrapped in NBSP": {
+      "ok": "x"
+    },
+    "x wrapped in FEFF": {
+      "ok": "x"
+    },
+    "x wrapped in NEL U+0085": {
+      "ok": "x"
+    },
+    "x wrapped in LSEP": {
+      "ok": "x"
+    },
+    "x wrapped in ideographic": {
+      "ok": "x"
+    },
+    "x wrapped in tab": {
+      "ok": "x"
+    },
+    "x wrapped in VT": {
+      "ok": "x"
+    },
+    "x wrapped in MVS U+180E": {
+      "ok": "᠎x᠎"
+    },
+    "x wrapped in ZWSP U+200B": {
+      "ok": "​x​"
+    }
+  },
+  "StrMinThenTrim": {
+    "padded short": {
+      "ok": "a"
+    },
+    "short": {
+      "fieldErrors": {
+        "root": [
+          "String must contain at least 3 character(s)"
+        ]
+      }
+    },
+    "long padded": {
+      "ok": "abc"
+    },
+    "wrapped FEFF": {
+      "ok": "ab"
+    }
+  },
+  "StrTrimLength": {
+    "padded ok": {
+      "ok": "ab"
+    },
+    "NEL is kept": {
+      "fieldErrors": {
+        "root": [
+          "String must contain exactly 2 character(s)"
+        ]
+      }
+    },
+    "inner space": {
+      "fieldErrors": {
+        "root": [
+          "String must contain exactly 2 character(s)"
+        ]
+      }
+    }
+  },
+  "StrLower": {
+    "ascii": {
+      "ok": "hello"
+    },
+    "sharp s": {
+      "ok": "ß"
+    },
+    "dotted I": {
+      "ok": "i̇"
+    },
+    "final sigma": {
+      "ok": "οδος"
+    },
+    "sigma alone": {
+      "ok": "σ"
+    },
+    "greek word with sigma": {
+      "ok": "σας σας"
+    },
+    "turkish": {
+      "ok": "ii̇ıi"
+    },
+    "emoji": {
+      "ok": "😀a"
+    }
+  },
+  "StrUpper": {
+    "ascii": {
+      "ok": "HELLO"
+    },
+    "sharp s": {
+      "ok": "SS"
+    },
+    "ligature ﬁ": {
+      "ok": "FI"
+    },
+    "ŉ": {
+      "ok": "ʼN"
+    },
+    "greek": {
+      "ok": "ΆΈ"
+    },
+    "dotless i": {
+      "ok": "I"
+    }
+  },
+  "StrLowerMax": {
+    "dotted I is 2 units": {
+      "fieldErrors": {
+        "root": [
+          "String must contain at most 1 character(s)"
+        ]
+      }
+    },
+    "A": {
+      "ok": "a"
+    },
+    "AB": {
+      "fieldErrors": {
+        "root": [
+          "String must contain at most 1 character(s)"
+        ]
+      }
+    }
+  },
+  "StrEmail": {
+    "ok": {
+      "ok": "ana@digitaltax.es"
+    },
+    "plus": {
+      "ok": "a+b@digitaltax.es"
+    },
+    "apostrophe": {
+      "ok": "o'neil@digitaltax.es"
+    },
+    "leading dot": {
+      "fieldErrors": {
+        "root": [
+          "Invalid email"
+        ]
+      }
+    },
+    "double dot": {
+      "fieldErrors": {
+        "root": [
+          "Invalid email"
+        ]
+      }
+    },
+    "trailing dot local": {
+      "fieldErrors": {
+        "root": [
+          "Invalid email"
+        ]
+      }
+    },
+    "no tld": {
+      "fieldErrors": {
+        "root": [
+          "Invalid email"
+        ]
+      }
+    },
+    "one-letter tld": {
+      "fieldErrors": {
+        "root": [
+          "Invalid email"
+        ]
+      }
+    },
+    "hyphen first label": {
+      "fieldErrors": {
+        "root": [
+          "Invalid email"
+        ]
+      }
+    },
+    "uppercase": {
+      "ok": "ANA@DIGITALTAX.ES"
+    },
+    "long s": {
+      "fieldErrors": {
+        "root": [
+          "Invalid email"
+        ]
+      }
+    },
+    "kelvin": {
+      "fieldErrors": {
+        "root": [
+          "Invalid email"
+        ]
+      }
+    },
+    "unicode domain": {
+      "fieldErrors": {
+        "root": [
+          "Invalid email"
+        ]
+      }
+    },
+    "space": {
+      "fieldErrors": {
+        "root": [
+          "Invalid email"
+        ]
+      }
+    },
+    "newline end": {
+      "fieldErrors": {
+        "root": [
+          "Invalid email"
+        ]
+      }
+    },
+    "two at": {
+      "fieldErrors": {
+        "root": [
+          "Invalid email"
+        ]
+      }
+    },
+    "empty": {
+      "fieldErrors": {
+        "root": [
+          "Invalid email"
+        ]
+      }
+    },
+    "number": {
+      "fieldErrors": {
+        "root": [
+          "Expected string, received number"
+        ]
+      }
+    }
+  },
+  "StrEmailMsg": {
+    "padded ok": {
+      "ok": "ana@digitaltax.es"
+    },
+    "bad": {
+      "fieldErrors": {
+        "root": [
+          "bad email"
+        ]
+      }
+    }
+  },
+  "StrUuid": {
+    "ok": {
+      "ok": "123e4567-e89b-12d3-a456-426614174000"
+    },
+    "uppercase": {
+      "ok": "123E4567-E89B-12D3-A456-426614174000"
+    },
+    "nil": {
+      "ok": "00000000-0000-0000-0000-000000000000"
+    },
+    "no dashes": {
+      "fieldErrors": {
+        "root": [
+          "Invalid uuid"
+        ]
+      }
+    },
+    "braces": {
+      "fieldErrors": {
+        "root": [
+          "Invalid uuid"
+        ]
+      }
+    },
+    "g char": {
+      "fieldErrors": {
+        "root": [
+          "Invalid uuid"
+        ]
+      }
+    },
+    "trailing newline": {
+      "fieldErrors": {
+        "root": [
+          "Invalid uuid"
+        ]
+      }
+    },
+    "fullwidth digit": {
+      "fieldErrors": {
+        "root": [
+          "Invalid uuid"
+        ]
+      }
+    }
+  },
+  "StrStartsEnds": {
+    "ok": {
+      "ok": "abxyz"
+    },
+    "both fail": {
+      "fieldErrors": {
+        "root": [
+          "Invalid input: must start with \"ab\"",
+          "Invalid input: must end with \"yz\""
+        ]
+      }
+    },
+    "start only": {
+      "fieldErrors": {
+        "root": [
+          "Invalid input: must end with \"yz\""
+        ]
+      }
+    },
+    "empty": {
+      "fieldErrors": {
+        "root": [
+          "Invalid input: must start with \"ab\"",
+          "Invalid input: must end with \"yz\""
+        ]
+      }
+    }
+  },
+  "StrCustomMsgs": {
+    "all fail": {
+      "fieldErrors": {
+        "root": [
+          "min!",
+          "starts!",
+          "ends!"
+        ]
+      }
+    },
+    "ok": {
+      "ok": "xyz"
+    },
+    "too long": {
+      "fieldErrors": {
+        "root": [
+          "max!"
+        ]
+      }
+    },
+    "wrong type": {
+      "fieldErrors": {
+        "root": [
+          "Expected string, received number"
+        ]
+      }
+    },
+    "absent-like null": {
+      "fieldErrors": {
+        "root": [
+          "Expected string, received null"
+        ]
+      }
+    }
+  },
+  "StrCoerce": {
+    "number": {
+      "ok": "12"
+    },
+    "float": {
+      "ok": "1.5"
+    },
+    "negative zero": {
+      "ok": "0"
+    },
+    "big": {
+      "ok": "123456789012"
+    },
+    "true": {
+      "ok": "true"
+    },
+    "null": {
+      "ok": "null"
+    },
+    "array": {
+      "ok": "1,,x"
+    },
+    "nested arrays": {
+      "ok": "1,2,3,4,"
+    },
+    "empty array": {
+      "ok": ""
+    },
+    "object": {
+      "ok": "[object Object]"
+    },
+    "array with object": {
+      "ok": "[object Object]"
+    },
+    "0.1+0.2": {
+      "ok": "0.30000000000000004"
+    },
+    "1e20": {
+      "ok": "100000000000000000000"
+    },
+    "string": {
+      "ok": "already"
+    }
+  },
+  "StrCoerceMin": {
+    "two digits": {
+      "fieldErrors": {
+        "root": [
+          "String must contain at least 3 character(s)"
+        ]
+      }
+    },
+    "three digits": {
+      "ok": "123"
+    },
+    "null is 4": {
+      "ok": "null"
+    },
+    "false is 5": {
+      "ok": "false"
+    },
+    "[] is 0": {
+      "fieldErrors": {
+        "root": [
+          "String must contain at least 3 character(s)"
+        ]
+      }
+    }
+  },
+  "DtPlain": {
+    "Z": {
+      "ok": "2026-11-30T10:00:00Z"
+    },
+    "millis": {
+      "ok": "2026-11-30T10:00:00.123Z"
+    },
+    "no seconds": {
+      "ok": "2026-11-30T10:00Z"
+    },
+    "offset": {
+      "fieldErrors": {
+        "root": [
+          "Invalid datetime"
+        ]
+      }
+    },
+    "no Z": {
+      "fieldErrors": {
+        "root": [
+          "Invalid datetime"
+        ]
+      }
+    },
+    "leap day 2024": {
+      "ok": "2024-02-29T00:00:00Z"
+    },
+    "leap day 2025": {
+      "fieldErrors": {
+        "root": [
+          "Invalid datetime"
+        ]
+      }
+    },
+    "leap day 2000": {
+      "ok": "2000-02-29T00:00:00Z"
+    },
+    "leap day 1900": {
+      "fieldErrors": {
+        "root": [
+          "Invalid datetime"
+        ]
+      }
+    },
+    "Dec 31 to Jan 1": {
+      "ok": "2026-12-31T23:59:59.999999Z"
+    },
+    "hour 24": {
+      "fieldErrors": {
+        "root": [
+          "Invalid datetime"
+        ]
+      }
+    },
+    "second 60": {
+      "fieldErrors": {
+        "root": [
+          "Invalid datetime"
+        ]
+      }
+    },
+    "lowercase t": {
+      "fieldErrors": {
+        "root": [
+          "Invalid datetime"
+        ]
+      }
+    },
+    "space": {
+      "fieldErrors": {
+        "root": [
+          "Invalid datetime"
+        ]
+      }
+    },
+    "Apr 31": {
+      "fieldErrors": {
+        "root": [
+          "Invalid datetime"
+        ]
+      }
+    },
+    "year 0000": {
+      "ok": "0000-01-01T00:00:00Z"
+    },
+    "arabic digits": {
+      "fieldErrors": {
+        "root": [
+          "Invalid datetime"
+        ]
+      }
+    },
+    "date only": {
+      "fieldErrors": {
+        "root": [
+          "Invalid datetime"
+        ]
+      }
+    }
+  },
+  "DtOffset": {
+    "Z": {
+      "ok": "2026-11-30T10:00:00Z"
+    },
+    "+01:00": {
+      "ok": "2026-11-30T10:00:00+01:00"
+    },
+    "+0100": {
+      "ok": "2026-11-30T10:00:00+0100"
+    },
+    "+01": {
+      "fieldErrors": {
+        "root": [
+          "Invalid datetime"
+        ]
+      }
+    },
+    "-14:00": {
+      "ok": "2026-11-30T10:00:00-14:00"
+    },
+    "+99:99": {
+      "ok": "2026-11-30T10:00:00+99:99"
+    },
+    "no zone": {
+      "fieldErrors": {
+        "root": [
+          "Invalid datetime"
+        ]
+      }
+    }
+  },
+  "DtLocal": {
+    "no zone": {
+      "ok": "2026-11-30T10:00:00"
+    },
+    "Z": {
+      "ok": "2026-11-30T10:00:00Z"
+    },
+    "offset": {
+      "fieldErrors": {
+        "root": [
+          "Invalid datetime"
+        ]
+      }
+    },
+    "no seconds": {
+      "ok": "2026-11-30T10:00"
+    }
+  },
+  "DtLocalOffset": {
+    "no zone": {
+      "ok": "2026-11-30T10:00:00"
+    },
+    "offset": {
+      "ok": "2026-11-30T10:00:00-03:30"
+    }
+  },
+  "DtP0": {
+    "no fraction": {
+      "ok": "2026-11-30T10:00:00Z"
+    },
+    "fraction": {
+      "fieldErrors": {
+        "root": [
+          "Invalid datetime"
+        ]
+      }
+    },
+    "no seconds": {
+      "ok": "2026-11-30T10:00Z"
+    }
+  },
+  "DtP3": {
+    "three": {
+      "ok": "2026-11-30T10:00:00.123Z"
+    },
+    "two": {
+      "fieldErrors": {
+        "root": [
+          "bad dt"
+        ]
+      }
+    },
+    "four": {
+      "fieldErrors": {
+        "root": [
+          "bad dt"
+        ]
+      }
+    },
+    "none": {
+      "fieldErrors": {
+        "root": [
+          "bad dt"
+        ]
+      }
+    },
+    "no seconds": {
+      "fieldErrors": {
+        "root": [
+          "bad dt"
+        ]
+      }
+    }
+  },
+  "ReDigits": {
+    "ascii": {
+      "ok": "0123"
+    },
+    "arabic-indic": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "fullwidth": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "empty": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    }
+  },
+  "ReWord": {
+    "ascii": {
+      "ok": "a_Z9"
+    },
+    "accented": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "kelvin": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "hyphen": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    }
+  },
+  "ReSpace": {
+    "NBSP": {
+      "ok": " "
+    },
+    "FEFF": {
+      "ok": "﻿"
+    },
+    "NEL U+0085": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "LSEP": {
+      "ok": " "
+    },
+    "ideographic": {
+      "ok": "　"
+    },
+    "tab": {
+      "ok": "\t"
+    },
+    "VT": {
+      "ok": "\u000b"
+    },
+    "MVS U+180E": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "ZWSP U+200B": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "CR": {
+      "ok": "\r"
+    },
+    "LF": {
+      "ok": "\n"
+    },
+    "en quad": {
+      "ok": " "
+    },
+    "hair space": {
+      "ok": " "
+    }
+  },
+  "ReNotSpace": {
+    "NBSP": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "FEFF": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "NEL U+0085": {
+      "ok": ""
+    },
+    "LSEP": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "ideographic": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "tab": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "VT": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "MVS U+180E": {
+      "ok": "᠎"
+    },
+    "ZWSP U+200B": {
+      "ok": "​"
+    },
+    "letters": {
+      "ok": "ab"
+    }
+  },
+  "ReBoundary": {
+    "word": {
+      "ok": "a cat here"
+    },
+    "inside word": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "accented neighbour": {
+      "ok": "écat"
+    },
+    "underscore": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "start": {
+      "ok": "cat"
+    }
+  },
+  "ReNotBoundary": {
+    "ascii word": {
+      "ok": "ab"
+    },
+    "accented second": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "space": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "digit": {
+      "ok": "a1"
+    }
+  },
+  "ReDot": {
+    "ascii": {
+      "ok": "a"
+    },
+    "emoji (2 units)": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "CR": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "LF": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "LSEP": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "PSEP": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "NEL": {
+      "ok": ""
+    },
+    "combining": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    }
+  },
+  "ReDotU": {
+    "ascii": {
+      "ok": "a"
+    },
+    "emoji": {
+      "ok": "😀"
+    },
+    "CR": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "LSEP": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "LF": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    }
+  },
+  "ReDotMiddle": {
+    "x": {
+      "ok": "axb"
+    },
+    "CR": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "LF": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "LSEP": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "emoji": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    }
+  },
+  "ReIgnoreCase": {
+    "lower": {
+      "ok": "abc"
+    },
+    "upper": {
+      "ok": "ABC"
+    },
+    "long s": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "kelvin": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "dotted I": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "dotless i": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    }
+  },
+  "ReIgnoreCaseU": {
+    "upper": {
+      "ok": "ABC"
+    },
+    "long s": {
+      "ok": "ſ"
+    },
+    "kelvin": {
+      "ok": "K"
+    }
+  },
+  "ReIgnoreCaseWord": {
+    "ascii": {
+      "ok": "Ab_9"
+    },
+    "long s": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "kelvin": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    }
+  },
+  "ReClassAmp": {
+    "a": {
+      "ok": "a"
+    },
+    "ampersand": {
+      "ok": "&"
+    },
+    "b": {
+      "ok": "b"
+    },
+    "mixed": {
+      "ok": "a&b"
+    }
+  },
+  "ReClassTilde": {
+    "a": {
+      "ok": "a"
+    },
+    "tilde": {
+      "ok": "~"
+    },
+    "b": {
+      "ok": "b"
+    }
+  },
+  "ReClassDashDash": {
+    "plus": {
+      "ok": "+"
+    },
+    "comma": {
+      "ok": ","
+    },
+    "dash": {
+      "ok": "-"
+    },
+    "a": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    }
+  },
+  "ReClassDigitDash": {
+    "digit": {
+      "ok": "5"
+    },
+    "dash": {
+      "ok": "-"
+    },
+    "z": {
+      "ok": "z"
+    },
+    "letter m": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    }
+  },
+  "ReClassWordDash": {
+    "word": {
+      "ok": "a-b_c"
+    },
+    "dot": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    }
+  },
+  "RePropNoU": {
+    "letter": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "literal p{L}": {
+      "ok": "p{L}"
+    },
+    "ñ": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    }
+  },
+  "RePropU": {
+    "letters": {
+      "ok": "ñandú"
+    },
+    "digits": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "greek": {
+      "ok": "λόγος"
+    }
+  },
+  "ReAnchorA": {
+    "A": {
+      "ok": "A"
+    },
+    "empty": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "a": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    }
+  },
+  "ReUBrace": {
+    "uu": {
+      "ok": "uu"
+    },
+    "U+0002": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    }
+  },
+  "ReSlash": {
+    "url": {
+      "ok": "https://digitaltax.es/x"
+    },
+    "no slashes": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "NEL inside": {
+      "ok": "https://digitaltax.es/"
+    }
+  },
+  "ReDollar": {
+    "exact": {
+      "ok": "ab"
+    },
+    "trailing LF": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "trailing CR": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    }
+  },
+  "ReAlternation": {
+    "cats": {
+      "ok": "cats"
+    },
+    "dog": {
+      "ok": "dog"
+    },
+    "cow": {
+      "fieldErrors": {
+        "root": [
+          "pets only"
+        ]
+      }
+    }
+  },
+  "Num": {
+    "int": {
+      "ok": 5
+    },
+    "float": {
+      "ok": 1.5
+    },
+    "negative zero": {
+      "ok": 0
+    },
+    "max safe + 2": {
+      "ok": 9007199254740992
+    },
+    "1e21": {
+      "ok": 1e+21
+    },
+    "tiny": {
+      "ok": 5e-324
+    },
+    "string": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received string"
+        ]
+      }
+    },
+    "null": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received null"
+        ]
+      }
+    },
+    "boolean": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received boolean"
+        ]
+      }
+    },
+    "array": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received array"
+        ]
+      }
+    },
+    "object": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received object"
+        ]
+      }
+    }
+  },
+  "NumInt": {
+    "x.5 between 2^51 and 2^52": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "int": {
+      "ok": 5
+    },
+    "float": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "5.0": {
+      "ok": 5
+    },
+    "negative zero": {
+      "ok": 0
+    },
+    "2^53": {
+      "ok": 9007199254740992
+    },
+    "1e20": {
+      "ok": 100000000000000000000
+    },
+    "string": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received string"
+        ]
+      }
+    }
+  },
+  "NumGtLte": {
+    "100": {
+      "ok": 100
+    },
+    "zero": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than 0"
+        ]
+      }
+    },
+    "tiny positive": {
+      "ok": 5e-324
+    },
+    "100.0000001": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 100"
+        ]
+      }
+    },
+    "negative": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than 0"
+        ]
+      }
+    }
+  },
+  "NumGteLt": {
+    "-1.5": {
+      "ok": -1.5
+    },
+    "-1.6": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to -1.5"
+        ]
+      }
+    },
+    "2.5": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 2.5"
+        ]
+      }
+    },
+    "2.4999": {
+      "ok": 2.4999
+    }
+  },
+  "NumPositive": {
+    "0": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than 0"
+        ]
+      }
+    },
+    "1": {
+      "ok": 1
+    },
+    "-0": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than 0"
+        ]
+      }
+    }
+  },
+  "NumNegative": {
+    "0": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 0"
+        ]
+      }
+    },
+    "-0": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than 0"
+        ]
+      }
+    },
+    "-1": {
+      "ok": -1
+    }
+  },
+  "NumNonNegative": {
+    "0": {
+      "ok": 0
+    },
+    "-0": {
+      "ok": 0
+    },
+    "-1": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    }
+  },
+  "NumNonPositive": {
+    "0": {
+      "ok": 0
+    },
+    "1": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 0"
+        ]
+      }
+    }
+  },
+  "NumFinite": {
+    "1": {
+      "ok": 1
+    },
+    "big": {
+      "ok": 1.7976931348623157e+308
+    }
+  },
+  "NumMaxThenInt": {
+    "11": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10"
+        ]
+      }
+    },
+    "11.5 both": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 10",
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "9.5": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    }
+  },
+  "NumCustomMsg": {
+    "7": {
+      "ok": 7
+    },
+    "10": {
+      "fieldErrors": {
+        "root": [
+          "at most nine"
+        ]
+      }
+    },
+    "4.5 all three": {
+      "fieldErrors": {
+        "root": [
+          "whole numbers only",
+          "at least five"
+        ]
+      }
+    },
+    "string": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received string"
+        ]
+      }
+    }
+  },
+  "NumCoerce": {
+    "empty": {
+      "ok": 0
+    },
+    "spaces": {
+      "ok": 0
+    },
+    "padded": {
+      "ok": 12
+    },
+    "NBSP padded": {
+      "ok": 12
+    },
+    "NEL padded": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received nan"
+        ]
+      }
+    },
+    "hex": {
+      "ok": 31
+    },
+    "HEX": {
+      "ok": 31
+    },
+    "octal": {
+      "ok": 15
+    },
+    "binary": {
+      "ok": 5
+    },
+    "bad binary": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received nan"
+        ]
+      }
+    },
+    "signed hex": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received nan"
+        ]
+      }
+    },
+    "plus": {
+      "ok": 5
+    },
+    "exp": {
+      "ok": 1000
+    },
+    "1e309": {
+      "ok": null
+    },
+    "-1e309": {
+      "ok": null
+    },
+    "1e-400": {
+      "ok": 0
+    },
+    "Infinity": {
+      "ok": null
+    },
+    "+Infinity": {
+      "ok": null
+    },
+    "-Infinity": {
+      "ok": null
+    },
+    "infinity": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received nan"
+        ]
+      }
+    },
+    "inf": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received nan"
+        ]
+      }
+    },
+    "NaN": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received nan"
+        ]
+      }
+    },
+    ".5": {
+      "ok": 0.5
+    },
+    "5.": {
+      "ok": 5
+    },
+    ".": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received nan"
+        ]
+      }
+    },
+    "+.5": {
+      "ok": 0.5
+    },
+    "-0": {
+      "ok": 0
+    },
+    "1_000": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received nan"
+        ]
+      }
+    },
+    "1,5": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received nan"
+        ]
+      }
+    },
+    "abc": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received nan"
+        ]
+      }
+    },
+    "true": {
+      "ok": 1
+    },
+    "false": {
+      "ok": 0
+    },
+    "null": {
+      "ok": 0
+    },
+    "[]": {
+      "ok": 0
+    },
+    "[\"3\"]": {
+      "ok": 3
+    },
+    "[[\" 4 \"]]": {
+      "ok": 4
+    },
+    "[1,2]": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received nan"
+        ]
+      }
+    },
+    "[null]": {
+      "ok": 0
+    },
+    "{}": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received nan"
+        ]
+      }
+    },
+    "[true]": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received nan"
+        ]
+      }
+    },
+    "0x": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received nan"
+        ]
+      }
+    },
+    "00x1": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received nan"
+        ]
+      }
+    },
+    "1e": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received nan"
+        ]
+      }
+    },
+    "e5": {
+      "fieldErrors": {
+        "root": [
+          "Expected number, received nan"
+        ]
+      }
+    },
+    "number": {
+      "ok": 7.25
+    }
+  },
+  "NumCoerceInt": {
+    "string": {
+      "ok": 5
+    },
+    "float string": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "zero": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 1"
+        ]
+      }
+    },
+    "empty is 0": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 1"
+        ]
+      }
+    },
+    "big": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 100"
+        ]
+      }
+    },
+    "Infinity": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float",
+          "Number must be less than or equal to 100"
+        ]
+      }
+    },
+    "hex": {
+      "ok": 16
+    }
+  },
+  "NumCoerceFinite": {
+    "1": {
+      "ok": 1
+    },
+    "Infinity": {
+      "fieldErrors": {
+        "root": [
+          "Number must be finite"
+        ]
+      }
+    },
+    "-Infinity": {
+      "fieldErrors": {
+        "root": [
+          "Number must be finite"
+        ]
+      }
+    },
+    "1e309": {
+      "fieldErrors": {
+        "root": [
+          "Number must be finite"
+        ]
+      }
+    }
+  },
+  "NumFractionBound": {
+    "0.1": {
+      "ok": 0.1
+    },
+    "0.09": {
+      "fieldErrors": {
+        "root": [
+          "Number must be greater than or equal to 0.1"
+        ]
+      }
+    },
+    "0.1+0.2": {
+      "ok": 0.30000000000000004
+    },
+    "0.3": {
+      "ok": 0.3
+    },
+    "0.31": {
+      "fieldErrors": {
+        "root": [
+          "Number must be less than or equal to 0.30000000000000004"
+        ]
+      }
+    }
+  },
+  "Bool": {
+    "true": {
+      "ok": true
+    },
+    "false": {
+      "ok": false
+    },
+    "string": {
+      "fieldErrors": {
+        "root": [
+          "Expected boolean, received string"
+        ]
+      }
+    },
+    "number": {
+      "fieldErrors": {
+        "root": [
+          "Expected boolean, received number"
+        ]
+      }
+    },
+    "null": {
+      "fieldErrors": {
+        "root": [
+          "Expected boolean, received null"
+        ]
+      }
+    }
+  },
+  "BoolCoerce": {
+    "0": {
+      "ok": false
+    },
+    "1": {
+      "ok": true
+    },
+    "empty": {
+      "ok": false
+    },
+    "space": {
+      "ok": true
+    },
+    "false string": {
+      "ok": true
+    },
+    "0 string": {
+      "ok": true
+    },
+    "-0": {
+      "ok": false
+    },
+    "null": {
+      "ok": false
+    },
+    "[]": {
+      "ok": true
+    },
+    "{}": {
+      "ok": true
+    },
+    "false": {
+      "ok": false
+    }
+  },
+  "Enum": {
+    "ok": {
+      "ok": "sent"
+    },
+    "wrong": {
+      "fieldErrors": {
+        "root": [
+          "Invalid enum value. Expected 'draft' | 'sent' | 'paid', received 'SENT'"
+        ]
+      }
+    },
+    "number": {
+      "fieldErrors": {
+        "root": [
+          "Expected 'draft' | 'sent' | 'paid', received number"
+        ]
+      }
+    },
+    "null": {
+      "fieldErrors": {
+        "root": [
+          "Expected 'draft' | 'sent' | 'paid', received null"
+        ]
+      }
+    },
+    "empty": {
+      "fieldErrors": {
+        "root": [
+          "Invalid enum value. Expected 'draft' | 'sent' | 'paid', received ''"
+        ]
+      }
+    }
+  },
+  "EnumOdd": {
+    "empty": {
+      "ok": ""
+    },
+    "1abc": {
+      "ok": "1abc"
+    },
+    "with space": {
+      "ok": "with space"
+    },
+    "ñandú": {
+      "ok": "ñandú"
+    },
+    "UPPER": {
+      "ok": "UPPER"
+    },
+    "a'b": {
+      "ok": "a'b"
+    },
+    "upper lowercase": {
+      "fieldErrors": {
+        "root": [
+          "Invalid enum value. Expected '' | '1abc' | 'with space' | 'ñandú' | 'UPPER' | 'a'b', received 'upper'"
+        ]
+      }
+    },
+    "decomposed ñ": {
+      "fieldErrors": {
+        "root": [
+          "Invalid enum value. Expected '' | '1abc' | 'with space' | 'ñandú' | 'UPPER' | 'a'b', received 'ñandú'"
+        ]
+      }
+    }
+  },
+  "Union": {
+    "yes": {
+      "ok": "yes"
+    },
+    "no": {
+      "ok": "no"
+    },
+    "maybe": {
+      "fieldErrors": {
+        "root": [
+          "Invalid input"
+        ]
+      }
+    },
+    "number": {
+      "fieldErrors": {
+        "root": [
+          "Invalid input"
+        ]
+      }
+    },
+    "null": {
+      "fieldErrors": {
+        "root": [
+          "Invalid input"
+        ]
+      }
+    }
+  },
+  "UnionTransform": {
+    "on": {
+      "ok": true
+    },
+    "off": {
+      "ok": false
+    },
+    "ON": {
+      "fieldErrors": {
+        "root": [
+          "Invalid input"
+        ]
+      }
+    }
+  },
+  "ObjStrip": {
+    "ok": {
+      "ok": {
+        "a": "x"
+      }
+    },
+    "extra keys stripped": {
+      "ok": {
+        "a": "x",
+        "b": 2
+      }
+    },
+    "b wrong": {
+      "fieldErrors": {
+        "b": [
+          "Expected number, received string"
+        ]
+      }
+    },
+    "b null": {
+      "fieldErrors": {
+        "b": [
+          "Expected number, received null"
+        ]
+      }
+    },
+    "missing a": {
+      "fieldErrors": {
+        "a": [
+          "Required"
+        ]
+      }
+    },
+    "array": {
+      "fieldErrors": {
+        "root": [
+          "Expected object, received array"
+        ]
+      }
+    },
+    "null": {
+      "fieldErrors": {
+        "root": [
+          "Expected object, received null"
+        ]
+      }
+    },
+    "string": {
+      "fieldErrors": {
+        "root": [
+          "Expected object, received string"
+        ]
+      }
+    }
+  },
+  "ObjStrict": {
+    "ok": {
+      "ok": {
+        "a": "x"
+      }
+    },
+    "one extra": {
+      "fieldErrors": {
+        "root": [
+          "Unrecognized key(s) in object: 'b'"
+        ]
+      }
+    },
+    "extras in reverse order": {
+      "fieldErrors": {
+        "root": [
+          "Unrecognized key(s) in object: 'z', 'y'"
+        ]
+      }
+    },
+    "integer-like keys": {
+      "fieldErrors": {
+        "root": [
+          "Unrecognized key(s) in object: '9', '10', 'b'"
+        ]
+      }
+    },
+    "proto key": {
+      "fieldErrors": {
+        "root": [
+          "Unrecognized key(s) in object: '__proto__'"
+        ]
+      }
+    },
+    "dirty field + extra": {
+      "fieldErrors": {
+        "a": [
+          "Expected string, received number"
+        ],
+        "root": [
+          "Unrecognized key(s) in object: 'zz'"
+        ]
+      }
+    }
+  },
+  "ObjEmptyStrict": {
+    "empty": {
+      "ok": {}
+    },
+    "extra": {
+      "fieldErrors": {
+        "root": [
+          "Unrecognized key(s) in object: 'x'"
+        ]
+      }
+    },
+    "array": {
+      "fieldErrors": {
+        "root": [
+          "Expected object, received array"
+        ]
+      }
+    }
+  },
+  "ObjPresence": {
+    "all absent": {
+      "ok": {
+        "nul": null,
+        "def": "d",
+        "nulDef": null
+      }
+    },
+    "all null": {
+      "fieldErrors": {
+        "opt": [
+          "Expected string, received null"
+        ],
+        "def": [
+          "Expected string, received null"
+        ],
+        "defOpt": [
+          "Expected number, received null"
+        ]
+      }
+    },
+    "all values": {
+      "ok": {
+        "opt": "a",
+        "nul": "b",
+        "optNul": "c",
+        "nullish": "d",
+        "def": "e",
+        "nulDef": "f",
+        "defOpt": 2
+      }
+    },
+    "nul missing": {
+      "fieldErrors": {
+        "nul": [
+          "Required"
+        ]
+      }
+    },
+    "empty": {
+      "fieldErrors": {
+        "nul": [
+          "Required"
+        ]
+      }
+    }
+  },
+  "ObjProtoKeys": {
+    "empty": {
+      "fieldErrors": {
+        "constructor": [
+          "Expected string, received function"
+        ],
+        "toString": [
+          "Expected string, received function"
+        ]
+      }
+    },
+    "both strings": {
+      "ok": {
+        "constructor": "c",
+        "toString": "t"
+      }
+    },
+    "constructor number": {
+      "fieldErrors": {
+        "constructor": [
+          "Expected string, received number"
+        ],
+        "toString": [
+          "Expected string, received function"
+        ]
+      }
+    }
+  },
+  "ObjProtoShape": {
+    "only x": {
+      "fieldErrors": {
+        "__proto__": [
+          "Expected string, received object"
+        ]
+      }
+    },
+    "proto string": {
+      "ok": {
+        "x": 1
+      }
+    },
+    "proto number": {
+      "fieldErrors": {
+        "__proto__": [
+          "Expected string, received number"
+        ]
+      }
+    }
+  },
+  "ObjKeywords": {
+    "ok": {
+      "ok": {
+        "type": "t",
+        "match": 1,
+        "ref": true,
+        "kebab-key": "k",
+        "with space": 2
+      }
+    },
+    "all wrong": {
+      "fieldErrors": {
+        "type": [
+          "Expected string, received number"
+        ],
+        "match": [
+          "Expected number, received string"
+        ],
+        "ref": [
+          "Expected boolean, received string"
+        ],
+        "kebab-key": [
+          "Expected string, received null"
+        ],
+        "with space": [
+          "Expected number, received array"
+        ]
+      }
+    },
+    "empty": {
+      "fieldErrors": {
+        "type": [
+          "Required"
+        ],
+        "match": [
+          "Required"
+        ],
+        "ref": [
+          "Required"
+        ],
+        "kebab-key": [
+          "Required"
+        ],
+        "with space": [
+          "Required"
+        ]
+      }
+    }
+  },
+  "ObjNested": {
+    "ok": {
+      "ok": {
+        "user": {
+          "name": "Ana",
+          "tags": [
+            "a"
+          ]
+        },
+        "lines": [
+          {
+            "amount": 1
+          }
+        ]
+      }
+    },
+    "deep errors": {
+      "fieldErrors": {
+        "user.name": [
+          "String must contain at least 1 character(s)"
+        ],
+        "user.tags": [
+          "Array must contain at most 2 element(s)"
+        ],
+        "user.tags.2": [
+          "Expected string, received number"
+        ],
+        "lines.0.amount": [
+          "Number must be greater than 0"
+        ],
+        "lines.0.note": [
+          "Expected string, received number"
+        ],
+        "lines.1.amount": [
+          "Number must be greater than 0"
+        ],
+        "lines.2": [
+          "Expected object, received string"
+        ]
+      }
+    },
+    "empty lines": {
+      "fieldErrors": {
+        "lines": [
+          "Array must contain at least 1 element(s)"
+        ]
+      }
+    },
+    "missing all": {
+      "fieldErrors": {
+        "user": [
+          "Required"
+        ],
+        "lines": [
+          "Required"
+        ]
+      }
+    }
+  },
+  "ObjDefault": {
+    "empty": {
+      "ok": {
+        "settings": {
+          "a": 1,
+          "b": "x"
+        },
+        "list": [
+          1,
+          2
+        ]
+      }
+    },
+    "settings null": {
+      "fieldErrors": {
+        "settings": [
+          "Expected object, received null"
+        ]
+      }
+    },
+    "partial": {
+      "ok": {
+        "settings": {
+          "a": 1,
+          "b": "y"
+        },
+        "list": [
+          1,
+          2
+        ]
+      }
+    },
+    "list given": {
+      "ok": {
+        "settings": {
+          "a": 1,
+          "b": "x"
+        },
+        "list": []
+      }
+    }
+  },
+  "ArrBounds": {
+    "empty": {
+      "fieldErrors": {
+        "root": [
+          "Array must contain at least 2 element(s)"
+        ]
+      }
+    },
+    "one": {
+      "fieldErrors": {
+        "root": [
+          "Array must contain at least 2 element(s)"
+        ]
+      }
+    },
+    "two": {
+      "ok": [
+        1,
+        2
+      ]
+    },
+    "five": {
+      "fieldErrors": {
+        "root": [
+          "Array must contain at most 4 element(s)"
+        ]
+      }
+    },
+    "one bad": {
+      "fieldErrors": {
+        "0": [
+          "Expected number, received string"
+        ],
+        "root": [
+          "Array must contain at least 2 element(s)"
+        ]
+      }
+    },
+    "five with bad": {
+      "fieldErrors": {
+        "1": [
+          "Expected number, received string"
+        ],
+        "3": [
+          "Expected number, received null"
+        ],
+        "root": [
+          "Array must contain at most 4 element(s)"
+        ]
+      }
+    },
+    "not array": {
+      "fieldErrors": {
+        "root": [
+          "Expected array, received string"
+        ]
+      }
+    }
+  },
+  "ArrLength": {
+    "two ok": {
+      "ok": [
+        "ab",
+        "cd"
+      ]
+    },
+    "one short": {
+      "fieldErrors": {
+        "0": [
+          "String must contain at least 2 character(s)"
+        ],
+        "root": [
+          "Array must contain exactly 2 element(s)"
+        ]
+      }
+    },
+    "three": {
+      "fieldErrors": {
+        "root": [
+          "Array must contain exactly 2 element(s)"
+        ]
+      }
+    },
+    "empty": {
+      "fieldErrors": {
+        "root": [
+          "Array must contain exactly 2 element(s)"
+        ]
+      }
+    }
+  },
+  "ArrNonEmpty": {
+    "empty": {
+      "fieldErrors": {
+        "root": [
+          "need one"
+        ]
+      }
+    },
+    "ok": {
+      "ok": [
+        true
+      ]
+    },
+    "bad item": {
+      "fieldErrors": {
+        "0": [
+          "Expected boolean, received string"
+        ]
+      }
+    }
+  },
+  "ArrOfObjects": {
+    "ok": {
+      "ok": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "float": {
+      "fieldErrors": {
+        "0.x": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "aborted item": {
+      "fieldErrors": {
+        "1": [
+          "Expected object, received number"
+        ],
+        "2": [
+          "Expected object, received null"
+        ],
+        "0.x": [
+          "Expected number, received string"
+        ]
+      }
+    },
+    "empty": {
+      "ok": []
+    }
+  },
+  "ArrNested": {
+    "ok": {
+      "ok": [
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "too many inner": {
+      "fieldErrors": {
+        "0": [
+          "Array must contain at most 2 element(s)"
+        ]
+      }
+    },
+    "coerced bad": {
+      "fieldErrors": {
+        "0.0": [
+          "Expected number, received nan"
+        ],
+        "0.1": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "empty outer": {
+      "fieldErrors": {
+        "root": [
+          "Array must contain at least 1 element(s)"
+        ]
+      }
+    },
+    "inner not array": {
+      "fieldErrors": {
+        "0": [
+          "Expected array, received string"
+        ]
+      }
+    }
+  },
+  "TaggedA": {
+    "ok": {
+      "ok": {
+        "tag": "a"
+      }
+    },
+    "spaces": {
+      "fieldErrors": {
+        "tag": [
+          "no spaces"
+        ],
+        "tags.0": [
+          "no spaces"
+        ],
+        "tags.1": [
+          "String must contain at least 1 character(s)"
+        ]
+      }
+    },
+    "empty": {
+      "fieldErrors": {
+        "tag": [
+          "String must contain at least 1 character(s)"
+        ]
+      }
+    },
+    "missing": {
+      "fieldErrors": {
+        "tag": [
+          "Required"
+        ]
+      }
+    }
+  },
+  "TaggedB": {
+    "absent": {
+      "ok": {}
+    },
+    "bad": {
+      "fieldErrors": {
+        "primary": [
+          "no spaces"
+        ]
+      }
+    },
+    "blank": {
+      "fieldErrors": {
+        "primary": [
+          "String must contain at least 1 character(s)"
+        ]
+      }
+    }
+  },
+  "ObjRefineRuns": {
+    "valid: refine only": {
+      "fieldErrors": {
+        "b": [
+          "refine ran"
+        ]
+      }
+    },
+    "dirty: refine runs": {
+      "fieldErrors": {
+        "a": [
+          "String must contain at least 3 character(s)"
+        ],
+        "b": [
+          "refine ran"
+        ]
+      }
+    },
+    "aborted: no refine": {
+      "fieldErrors": {
+        "b": [
+          "Required"
+        ]
+      }
+    },
+    "aborted + dirty": {
+      "fieldErrors": {
+        "a": [
+          "String must contain at least 3 character(s)"
+        ],
+        "b": [
+          "Required"
+        ]
+      }
+    }
+  },
+  "ObjTransformDirty": {
+    "valid": {
+      "fieldErrors": {
+        "root": [
+          "refine ran"
+        ]
+      }
+    },
+    "dirty field under transform": {
+      "fieldErrors": {
+        "a": [
+          "String must contain at least 3 character(s)"
+        ]
+      }
+    },
+    "aborted field": {
+      "fieldErrors": {
+        "a": [
+          "Expected string, received number"
+        ]
+      }
+    }
+  },
+  "ArrTransformDirty": {
+    "valid": {
+      "fieldErrors": {
+        "root": [
+          "refine ran"
+        ]
+      }
+    },
+    "one dirty item": {
+      "fieldErrors": {
+        "0": [
+          "String must contain at least 2 character(s)"
+        ]
+      }
+    },
+    "aborted item": {
+      "fieldErrors": {
+        "0": [
+          "Expected string, received number"
+        ]
+      }
+    },
+    "empty": {
+      "fieldErrors": {
+        "root": [
+          "refine ran"
+        ]
+      }
+    }
+  },
+  "ArrAbortRefine": {
+    "valid": {
+      "fieldErrors": {
+        "root": [
+          "refine ran"
+        ]
+      }
+    },
+    "dirty item": {
+      "fieldErrors": {
+        "items.0": [
+          "Expected integer, received float"
+        ],
+        "root": [
+          "refine ran"
+        ]
+      }
+    },
+    "aborted item": {
+      "fieldErrors": {
+        "items.0": [
+          "Expected number, received string"
+        ]
+      }
+    }
+  },
+  "TransformChangeType": {
+    "ok": {
+      "ok": {
+        "len": 3
+      }
+    },
+    "emoji": {
+      "ok": {
+        "len": 2
+      }
+    },
+    "dirty": {
+      "fieldErrors": {
+        "len": [
+          "String must contain at least 2 character(s)"
+        ]
+      }
+    },
+    "aborted": {
+      "fieldErrors": {
+        "len": [
+          "Expected string, received number"
+        ]
+      }
+    }
+  },
+  "RefineChain": {
+    "ok": {
+      "ok": "yes"
+    },
+    "short": {
+      "fieldErrors": {
+        "root": [
+          "too short"
+        ]
+      }
+    },
+    "no": {
+      "fieldErrors": {
+        "root": [
+          "not no"
+        ]
+      }
+    },
+    "empty": {
+      "fieldErrors": {
+        "root": [
+          "too short"
+        ]
+      }
+    },
+    "wrong type": {
+      "fieldErrors": {
+        "root": [
+          "Expected string, received number"
+        ]
+      }
+    }
+  },
+  "SuperRefinePath": {
+    "ok": {
+      "ok": {
+        "from": 1,
+        "to": 2
+      }
+    },
+    "reversed": {
+      "fieldErrors": {
+        "from": [
+          "from after to"
+        ]
+      }
+    },
+    "too long": {
+      "fieldErrors": {
+        "root": [
+          "range too long"
+        ]
+      }
+    },
+    "missing": {
+      "fieldErrors": {
+        "to": [
+          "Required"
+        ]
+      }
+    }
+  },
+  "PreprocessSplit": {
+    "csv": {
+      "ok": [
+        "a",
+        "b"
+      ]
+    },
+    "empty piece": {
+      "fieldErrors": {
+        "1": [
+          "String must contain at least 1 character(s)"
+        ]
+      }
+    },
+    "too many": {
+      "fieldErrors": {
+        "root": [
+          "Array must contain at most 3 element(s)"
+        ]
+      }
+    },
+    "array": {
+      "ok": [
+        "x"
+      ]
+    },
+    "number": {
+      "fieldErrors": {
+        "root": [
+          "Expected array, received number"
+        ]
+      }
+    },
+    "empty string": {
+      "fieldErrors": {
+        "0": [
+          "String must contain at least 1 character(s)"
+        ]
+      }
+    }
+  },
+  "PreprocessAbsent": {
+    "absent": {
+      "ok": {
+        "a": "filled"
+      }
+    },
+    "given": {
+      "ok": {
+        "a": "x"
+      }
+    },
+    "null": {
+      "fieldErrors": {
+        "a": [
+          "Expected string, received null"
+        ]
+      }
+    }
+  },
+  "RefineOnOptional": {
+    "absent": {
+      "fieldErrors": {
+        "a": [
+          "required by refine"
+        ]
+      }
+    },
+    "given": {
+      "ok": {
+        "a": "x"
+      }
+    },
+    "null": {
+      "fieldErrors": {
+        "a": [
+          "Expected string, received null"
+        ]
+      }
+    }
+  },
+  "TransformAfterRefine": {
+    "ok": {
+      "ok": 3
+    },
+    "bad": {
+      "fieldErrors": {
+        "root": [
+          "bad"
+        ]
+      }
+    },
+    "long": {
+      "fieldErrors": {
+        "root": [
+          "long"
+        ]
+      }
+    },
+    "number": {
+      "fieldErrors": {
+        "root": [
+          "Expected string, received number"
+        ]
+      }
+    }
+  },
+  "ReCatastrophic": {
+    "short": {
+      "ok": "aaa"
+    },
+    "short bang": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    },
+    "empty": {
+      "fieldErrors": {
+        "root": [
+          "Invalid"
+        ]
+      }
+    }
+  },
+  "ArrDatetimes": {
+    "ok": {
+      "ok": [
+        "2026-11-30T10:00:00Z",
+        "2026-11-30T10:00:00+01:00"
+      ]
+    },
+    "one bad": {
+      "fieldErrors": {
+        "1": [
+          "Invalid datetime"
+        ]
+      }
+    },
+    "empty": {
+      "ok": []
+    }
+  }
+}

@@ -1,0 +1,16 @@
+[package]
+name = "zodiac-rs-example-adversarial"
+version = "0.0.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Adversarial suite: one Zod feature per schema, replayed against Zod (hand-written cases and seeded fuzzing)."
+
+[dependencies]
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+zodiac-rs = { path = "../../crates/zodiac-rs" }
+
+[lints]
+workspace = true

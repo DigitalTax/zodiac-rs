@@ -1,0 +1,18 @@
+{
+  "name": "zodiac-rs-example-adversarial",
+  "private": true,
+  "type": "module",
+  "license": "MIT OR Apache-2.0",
+  "scripts": {
+    "export": "tsx scripts/export.ts",
+    "fuzz": "tsx scripts/fuzz.ts"
+  },
+  "dependencies": {
+    "@digitaltax/zodiac-rs": "workspace:*",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

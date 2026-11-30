@@ -1,0 +1,2008 @@
+{
+  "irVersion": 1,
+  "module": "adversarial",
+  "defs": {
+    "Tag": {
+      "t": "effects",
+      "effect": "refinement",
+      "hook": "tag__refine_0",
+      "inner": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "trim"
+          },
+          {
+            "kind": "min",
+            "value": 1,
+            "message": null
+          }
+        ]
+      }
+    }
+  },
+  "schemas": [
+    {
+      "name": "ArrAbortRefine",
+      "node": {
+        "t": "effects",
+        "effect": "refinement",
+        "hook": "arr_abort_refine__refine_0",
+        "inner": {
+          "t": "object",
+          "unknownKeys": "strip",
+          "shape": [
+            {
+              "key": "items",
+              "node": {
+                "t": "array",
+                "item": {
+                  "t": "number",
+                  "coerce": false,
+                  "checks": [
+                    {
+                      "kind": "int",
+                      "message": null
+                    }
+                  ]
+                },
+                "min": null,
+                "max": null,
+                "exact": null
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "ArrBounds",
+      "node": {
+        "t": "array",
+        "item": {
+          "t": "number",
+          "coerce": false,
+          "checks": []
+        },
+        "min": {
+          "value": 2
+        },
+        "max": {
+          "value": 4
+        },
+        "exact": null
+      }
+    },
+    {
+      "name": "ArrDatetimes",
+      "node": {
+        "t": "array",
+        "item": {
+          "t": "string",
+          "coerce": false,
+          "checks": [
+            {
+              "kind": "datetime",
+              "offset": true,
+              "local": false,
+              "precision": null,
+              "message": null
+            }
+          ]
+        },
+        "min": null,
+        "max": null,
+        "exact": null
+      }
+    },
+    {
+      "name": "ArrLength",
+      "node": {
+        "t": "array",
+        "item": {
+          "t": "string",
+          "coerce": false,
+          "checks": [
+            {
+              "kind": "min",
+              "value": 2,
+              "message": null
+            }
+          ]
+        },
+        "min": null,
+        "max": null,
+        "exact": {
+          "value": 2
+        }
+      }
+    },
+    {
+      "name": "ArrNested",
+      "node": {
+        "t": "array",
+        "item": {
+          "t": "array",
+          "item": {
+            "t": "number",
+            "coerce": true,
+            "checks": [
+              {
+                "kind": "int",
+                "message": null
+              }
+            ]
+          },
+          "min": null,
+          "max": {
+            "value": 2
+          },
+          "exact": null
+        },
+        "min": {
+          "value": 1
+        },
+        "max": null,
+        "exact": null
+      }
+    },
+    {
+      "name": "ArrNonEmpty",
+      "node": {
+        "t": "array",
+        "item": {
+          "t": "boolean",
+          "coerce": false
+        },
+        "min": {
+          "value": 1,
+          "message": "need one"
+        },
+        "max": null,
+        "exact": null
+      }
+    },
+    {
+      "name": "ArrOfObjects",
+      "node": {
+        "t": "array",
+        "item": {
+          "t": "object",
+          "unknownKeys": "strip",
+          "shape": [
+            {
+              "key": "x",
+              "node": {
+                "t": "number",
+                "coerce": false,
+                "checks": [
+                  {
+                    "kind": "int",
+                    "message": null
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "min": null,
+        "max": null,
+        "exact": null
+      }
+    },
+    {
+      "name": "ArrTransformDirty",
+      "node": {
+        "t": "effects",
+        "effect": "refinement",
+        "hook": "arr_transform_dirty__refine_0",
+        "inner": {
+          "t": "array",
+          "item": {
+            "t": "effects",
+            "effect": "transform",
+            "hook": "arr_transform_dirty__item__transform_0",
+            "inner": {
+              "t": "string",
+              "coerce": false,
+              "checks": [
+                {
+                  "kind": "min",
+                  "value": 2,
+                  "message": null
+                }
+              ]
+            }
+          },
+          "min": null,
+          "max": null,
+          "exact": null
+        }
+      }
+    },
+    {
+      "name": "BoolCoerce",
+      "node": {
+        "t": "boolean",
+        "coerce": true
+      }
+    },
+    {
+      "name": "Bool",
+      "node": {
+        "t": "boolean",
+        "coerce": false
+      }
+    },
+    {
+      "name": "DtLocalOffset",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "datetime",
+            "offset": true,
+            "local": true,
+            "precision": null,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "DtLocal",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "datetime",
+            "offset": false,
+            "local": true,
+            "precision": null,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "DtOffset",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "datetime",
+            "offset": true,
+            "local": false,
+            "precision": null,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "DtP0",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "datetime",
+            "offset": false,
+            "local": false,
+            "precision": 0,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "DtP3",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "datetime",
+            "offset": false,
+            "local": false,
+            "precision": 3,
+            "message": "bad dt"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DtPlain",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "datetime",
+            "offset": false,
+            "local": false,
+            "precision": null,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "EnumOdd",
+      "node": {
+        "t": "enum",
+        "values": [
+          "",
+          "1abc",
+          "with space",
+          "ñandú",
+          "UPPER",
+          "a'b"
+        ]
+      }
+    },
+    {
+      "name": "Enum",
+      "node": {
+        "t": "enum",
+        "values": [
+          "draft",
+          "sent",
+          "paid"
+        ]
+      }
+    },
+    {
+      "name": "NumCoerceFinite",
+      "node": {
+        "t": "number",
+        "coerce": true,
+        "checks": [
+          {
+            "kind": "finite",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "NumCoerceInt",
+      "node": {
+        "t": "number",
+        "coerce": true,
+        "checks": [
+          {
+            "kind": "int",
+            "message": null
+          },
+          {
+            "kind": "min",
+            "value": 1,
+            "inclusive": true,
+            "message": null
+          },
+          {
+            "kind": "max",
+            "value": 100,
+            "inclusive": true,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "NumCoerceRadix",
+      "node": {
+        "t": "number",
+        "coerce": true,
+        "checks": []
+      }
+    },
+    {
+      "name": "NumCoerce",
+      "node": {
+        "t": "number",
+        "coerce": true,
+        "checks": []
+      }
+    },
+    {
+      "name": "NumCustomMsg",
+      "node": {
+        "t": "number",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "int",
+            "message": "whole numbers only"
+          },
+          {
+            "kind": "min",
+            "value": 5,
+            "inclusive": true,
+            "message": "at least five"
+          },
+          {
+            "kind": "max",
+            "value": 9,
+            "inclusive": true,
+            "message": "at most nine"
+          }
+        ]
+      }
+    },
+    {
+      "name": "NumFinite",
+      "node": {
+        "t": "number",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "finite",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "NumFractionBound",
+      "node": {
+        "t": "number",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "min",
+            "value": 0.1,
+            "inclusive": true,
+            "message": null
+          },
+          {
+            "kind": "max",
+            "value": 0.30000000000000004,
+            "inclusive": true,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "NumGtLte",
+      "node": {
+        "t": "number",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "min",
+            "value": 0,
+            "inclusive": false,
+            "message": null
+          },
+          {
+            "kind": "max",
+            "value": 100,
+            "inclusive": true,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "NumGteLt",
+      "node": {
+        "t": "number",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "min",
+            "value": -1.5,
+            "inclusive": true,
+            "message": null
+          },
+          {
+            "kind": "max",
+            "value": 2.5,
+            "inclusive": false,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "NumIntParse",
+      "node": {
+        "t": "number",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "int",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "NumInt",
+      "node": {
+        "t": "number",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "int",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "NumMaxThenInt",
+      "node": {
+        "t": "number",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "max",
+            "value": 10,
+            "inclusive": true,
+            "message": null
+          },
+          {
+            "kind": "int",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "NumNegative",
+      "node": {
+        "t": "number",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "max",
+            "value": 0,
+            "inclusive": false,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "NumNonNegative",
+      "node": {
+        "t": "number",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "min",
+            "value": 0,
+            "inclusive": true,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "NumNonPositive",
+      "node": {
+        "t": "number",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "max",
+            "value": 0,
+            "inclusive": true,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "NumPositive",
+      "node": {
+        "t": "number",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "min",
+            "value": 0,
+            "inclusive": false,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Num",
+      "node": {
+        "t": "number",
+        "coerce": false,
+        "checks": []
+      }
+    },
+    {
+      "name": "ObjDefault",
+      "node": {
+        "t": "object",
+        "unknownKeys": "strip",
+        "shape": [
+          {
+            "key": "settings",
+            "node": {
+              "t": "default",
+              "value": {},
+              "inner": {
+                "t": "object",
+                "unknownKeys": "strip",
+                "shape": [
+                  {
+                    "key": "a",
+                    "node": {
+                      "t": "default",
+                      "value": 1,
+                      "inner": {
+                        "t": "number",
+                        "coerce": false,
+                        "checks": []
+                      }
+                    }
+                  },
+                  {
+                    "key": "b",
+                    "node": {
+                      "t": "default",
+                      "value": "x",
+                      "inner": {
+                        "t": "string",
+                        "coerce": false,
+                        "checks": []
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "key": "list",
+            "node": {
+              "t": "default",
+              "value": [
+                1,
+                2
+              ],
+              "inner": {
+                "t": "array",
+                "item": {
+                  "t": "number",
+                  "coerce": false,
+                  "checks": []
+                },
+                "min": null,
+                "max": null,
+                "exact": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ObjEmptyStrict",
+      "node": {
+        "t": "object",
+        "unknownKeys": "strict",
+        "shape": []
+      }
+    },
+    {
+      "name": "ObjKeywords",
+      "node": {
+        "t": "object",
+        "unknownKeys": "strip",
+        "shape": [
+          {
+            "key": "type",
+            "node": {
+              "t": "string",
+              "coerce": false,
+              "checks": []
+            }
+          },
+          {
+            "key": "match",
+            "node": {
+              "t": "number",
+              "coerce": false,
+              "checks": []
+            }
+          },
+          {
+            "key": "ref",
+            "node": {
+              "t": "boolean",
+              "coerce": false
+            }
+          },
+          {
+            "key": "kebab-key",
+            "node": {
+              "t": "string",
+              "coerce": false,
+              "checks": []
+            }
+          },
+          {
+            "key": "with space",
+            "node": {
+              "t": "number",
+              "coerce": false,
+              "checks": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ObjNested",
+      "node": {
+        "t": "object",
+        "unknownKeys": "strip",
+        "shape": [
+          {
+            "key": "user",
+            "node": {
+              "t": "object",
+              "unknownKeys": "strip",
+              "shape": [
+                {
+                  "key": "name",
+                  "node": {
+                    "t": "string",
+                    "coerce": false,
+                    "checks": [
+                      {
+                        "kind": "min",
+                        "value": 1,
+                        "message": null
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "tags",
+                  "node": {
+                    "t": "array",
+                    "item": {
+                      "t": "string",
+                      "coerce": false,
+                      "checks": []
+                    },
+                    "min": null,
+                    "max": {
+                      "value": 2
+                    },
+                    "exact": null
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "key": "lines",
+            "node": {
+              "t": "array",
+              "item": {
+                "t": "object",
+                "unknownKeys": "strip",
+                "shape": [
+                  {
+                    "key": "amount",
+                    "node": {
+                      "t": "number",
+                      "coerce": false,
+                      "checks": [
+                        {
+                          "kind": "min",
+                          "value": 0,
+                          "inclusive": false,
+                          "message": null
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": "note",
+                    "node": {
+                      "t": "optional",
+                      "inner": {
+                        "t": "string",
+                        "coerce": false,
+                        "checks": []
+                      }
+                    }
+                  }
+                ]
+              },
+              "min": {
+                "value": 1
+              },
+              "max": null,
+              "exact": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ObjPresence",
+      "node": {
+        "t": "object",
+        "unknownKeys": "strip",
+        "shape": [
+          {
+            "key": "opt",
+            "node": {
+              "t": "optional",
+              "inner": {
+                "t": "string",
+                "coerce": false,
+                "checks": []
+              }
+            }
+          },
+          {
+            "key": "nul",
+            "node": {
+              "t": "nullable",
+              "inner": {
+                "t": "string",
+                "coerce": false,
+                "checks": []
+              }
+            }
+          },
+          {
+            "key": "optNul",
+            "node": {
+              "t": "nullable",
+              "inner": {
+                "t": "optional",
+                "inner": {
+                  "t": "string",
+                  "coerce": false,
+                  "checks": []
+                }
+              }
+            }
+          },
+          {
+            "key": "nullish",
+            "node": {
+              "t": "optional",
+              "inner": {
+                "t": "nullable",
+                "inner": {
+                  "t": "string",
+                  "coerce": false,
+                  "checks": []
+                }
+              }
+            }
+          },
+          {
+            "key": "def",
+            "node": {
+              "t": "default",
+              "value": "d",
+              "inner": {
+                "t": "string",
+                "coerce": false,
+                "checks": []
+              }
+            }
+          },
+          {
+            "key": "nulDef",
+            "node": {
+              "t": "default",
+              "value": null,
+              "inner": {
+                "t": "nullable",
+                "inner": {
+                  "t": "string",
+                  "coerce": false,
+                  "checks": []
+                }
+              }
+            }
+          },
+          {
+            "key": "defOpt",
+            "node": {
+              "t": "optional",
+              "inner": {
+                "t": "default",
+                "value": 1,
+                "inner": {
+                  "t": "number",
+                  "coerce": false,
+                  "checks": []
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ObjProtoKeys",
+      "node": {
+        "t": "object",
+        "unknownKeys": "strip",
+        "shape": [
+          {
+            "key": "constructor",
+            "node": {
+              "t": "optional",
+              "inner": {
+                "t": "string",
+                "coerce": false,
+                "checks": []
+              }
+            }
+          },
+          {
+            "key": "toString",
+            "node": {
+              "t": "optional",
+              "inner": {
+                "t": "string",
+                "coerce": false,
+                "checks": []
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ObjProtoShape",
+      "node": {
+        "t": "object",
+        "unknownKeys": "strip",
+        "shape": [
+          {
+            "key": "__proto__",
+            "node": {
+              "t": "optional",
+              "inner": {
+                "t": "string",
+                "coerce": false,
+                "checks": []
+              }
+            }
+          },
+          {
+            "key": "x",
+            "node": {
+              "t": "number",
+              "coerce": false,
+              "checks": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ObjRefineRuns",
+      "node": {
+        "t": "effects",
+        "effect": "refinement",
+        "hook": "obj_refine_runs__refine_0",
+        "inner": {
+          "t": "object",
+          "unknownKeys": "strip",
+          "shape": [
+            {
+              "key": "a",
+              "node": {
+                "t": "string",
+                "coerce": false,
+                "checks": [
+                  {
+                    "kind": "min",
+                    "value": 3,
+                    "message": null
+                  }
+                ]
+              }
+            },
+            {
+              "key": "b",
+              "node": {
+                "t": "number",
+                "coerce": false,
+                "checks": []
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "ObjStrict",
+      "node": {
+        "t": "object",
+        "unknownKeys": "strict",
+        "shape": [
+          {
+            "key": "a",
+            "node": {
+              "t": "optional",
+              "inner": {
+                "t": "string",
+                "coerce": false,
+                "checks": []
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ObjStrip",
+      "node": {
+        "t": "object",
+        "unknownKeys": "strip",
+        "shape": [
+          {
+            "key": "a",
+            "node": {
+              "t": "string",
+              "coerce": false,
+              "checks": []
+            }
+          },
+          {
+            "key": "b",
+            "node": {
+              "t": "optional",
+              "inner": {
+                "t": "number",
+                "coerce": false,
+                "checks": []
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ObjTransformDirty",
+      "node": {
+        "t": "effects",
+        "effect": "refinement",
+        "hook": "obj_transform_dirty__refine_0",
+        "inner": {
+          "t": "object",
+          "unknownKeys": "strip",
+          "shape": [
+            {
+              "key": "a",
+              "node": {
+                "t": "effects",
+                "effect": "transform",
+                "hook": "obj_transform_dirty__a__transform_0",
+                "inner": {
+                  "t": "string",
+                  "coerce": false,
+                  "checks": [
+                    {
+                      "kind": "min",
+                      "value": 3,
+                      "message": null
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "PreprocessAbsent",
+      "node": {
+        "t": "object",
+        "unknownKeys": "strip",
+        "shape": [
+          {
+            "key": "a",
+            "node": {
+              "t": "effects",
+              "effect": "preprocess",
+              "hook": "preprocess_absent__a__preprocess_0",
+              "inner": {
+                "t": "string",
+                "coerce": false,
+                "checks": []
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PreprocessSplit",
+      "node": {
+        "t": "effects",
+        "effect": "preprocess",
+        "hook": "preprocess_split__preprocess_0",
+        "inner": {
+          "t": "array",
+          "item": {
+            "t": "string",
+            "coerce": false,
+            "checks": [
+              {
+                "kind": "min",
+                "value": 1,
+                "message": null
+              }
+            ]
+          },
+          "min": null,
+          "max": {
+            "value": 3
+          },
+          "exact": null
+        }
+      }
+    },
+    {
+      "name": "ReAlternation",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "regex",
+            "source": "^(?:cat|dog)s?$",
+            "flags": "",
+            "message": "pets only"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReAnchorA",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "regex",
+            "source": "^\\A$",
+            "flags": "",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReBoundary",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "regex",
+            "source": "\\bcat\\b",
+            "flags": "",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReCatastrophic",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "regex",
+            "source": "^(a+)+$",
+            "flags": "",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReClassAmp",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "regex",
+            "source": "^[a&&b]+$",
+            "flags": "",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReClassDashDash",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "regex",
+            "source": "^[+--]$",
+            "flags": "",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReClassDigitDash",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "regex",
+            "source": "^[\\d-z]$",
+            "flags": "",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReClassTilde",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "regex",
+            "source": "^[a~~b]$",
+            "flags": "",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReClassWordDash",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "regex",
+            "source": "^[\\w-]+$",
+            "flags": "",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReDigits",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "regex",
+            "source": "^\\d+$",
+            "flags": "",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReDollar",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "regex",
+            "source": "^ab$",
+            "flags": "",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReDotMiddle",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "regex",
+            "source": "^a.b$",
+            "flags": "",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReDot",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "regex",
+            "source": "^.$",
+            "flags": "",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReDotU",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "regex",
+            "source": "^.$",
+            "flags": "u",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReIgnoreCase",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "regex",
+            "source": "^[a-z]+$",
+            "flags": "i",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReIgnoreCaseU",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "regex",
+            "source": "^[a-z]+$",
+            "flags": "iu",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReIgnoreCaseWord",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "regex",
+            "source": "^\\w+$",
+            "flags": "i",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReNotBoundary",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "regex",
+            "source": "^a\\B.$",
+            "flags": "",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReNotSpace",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "regex",
+            "source": "^\\S+$",
+            "flags": "",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "RePropNoU",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "regex",
+            "source": "^\\p{L}$",
+            "flags": "",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "RePropU",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "regex",
+            "source": "^\\p{L}+$",
+            "flags": "u",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReSlash",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "regex",
+            "source": "^https?:\\/\\/\\S+$",
+            "flags": "",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReSpace",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "regex",
+            "source": "^\\s+$",
+            "flags": "",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReUBrace",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "regex",
+            "source": "^\\u{2}$",
+            "flags": "",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReWord",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "regex",
+            "source": "^\\w+$",
+            "flags": "",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "RefineChain",
+      "node": {
+        "t": "effects",
+        "effect": "refinement",
+        "hook": "refine_chain__refine_1",
+        "inner": {
+          "t": "effects",
+          "effect": "refinement",
+          "hook": "refine_chain__refine_0",
+          "inner": {
+            "t": "string",
+            "coerce": false,
+            "checks": []
+          }
+        }
+      }
+    },
+    {
+      "name": "RefineOnOptional",
+      "node": {
+        "t": "object",
+        "unknownKeys": "strip",
+        "shape": [
+          {
+            "key": "a",
+            "node": {
+              "t": "effects",
+              "effect": "refinement",
+              "hook": "refine_on_optional__a__refine_0",
+              "inner": {
+                "t": "optional",
+                "inner": {
+                  "t": "string",
+                  "coerce": false,
+                  "checks": []
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "StrCoerceMin",
+      "node": {
+        "t": "string",
+        "coerce": true,
+        "checks": [
+          {
+            "kind": "min",
+            "value": 3,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "StrCoerceNumberFormat",
+      "node": {
+        "t": "string",
+        "coerce": true,
+        "checks": []
+      }
+    },
+    {
+      "name": "StrCoerce",
+      "node": {
+        "t": "string",
+        "coerce": true,
+        "checks": []
+      }
+    },
+    {
+      "name": "StrCustomMsgs",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "min",
+            "value": 2,
+            "message": "min!"
+          },
+          {
+            "kind": "max",
+            "value": 4,
+            "message": "max!"
+          },
+          {
+            "kind": "startsWith",
+            "value": "x",
+            "message": "starts!"
+          },
+          {
+            "kind": "endsWith",
+            "value": "z",
+            "message": "ends!"
+          }
+        ]
+      }
+    },
+    {
+      "name": "StrEmailMsg",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "trim"
+          },
+          {
+            "kind": "email",
+            "message": "bad email"
+          }
+        ]
+      }
+    },
+    {
+      "name": "StrEmail",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "email",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "StrLength",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "length",
+            "value": 3,
+            "message": "exactly three"
+          }
+        ]
+      }
+    },
+    {
+      "name": "StrLowerMax",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "toLowerCase"
+          },
+          {
+            "kind": "max",
+            "value": 1,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "StrLower",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "toLowerCase"
+          }
+        ]
+      }
+    },
+    {
+      "name": "StrMinMax",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "min",
+            "value": 2,
+            "message": null
+          },
+          {
+            "kind": "max",
+            "value": 5,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "StrMinThenTrim",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "min",
+            "value": 3,
+            "message": null
+          },
+          {
+            "kind": "trim"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Str",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": []
+      }
+    },
+    {
+      "name": "StrStartsEnds",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "startsWith",
+            "value": "ab",
+            "message": null
+          },
+          {
+            "kind": "endsWith",
+            "value": "yz",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "StrTrimLength",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "trim"
+          },
+          {
+            "kind": "length",
+            "value": 2,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "StrTrimMin",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "trim"
+          },
+          {
+            "kind": "min",
+            "value": 1,
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "StrUpper",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "toUpperCase"
+          }
+        ]
+      }
+    },
+    {
+      "name": "StrUuid",
+      "node": {
+        "t": "string",
+        "coerce": false,
+        "checks": [
+          {
+            "kind": "uuid",
+            "message": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "SuperRefinePath",
+      "node": {
+        "t": "effects",
+        "effect": "refinement",
+        "hook": "super_refine_path__refine_0",
+        "inner": {
+          "t": "object",
+          "unknownKeys": "strip",
+          "shape": [
+            {
+              "key": "from",
+              "node": {
+                "t": "number",
+                "coerce": false,
+                "checks": []
+              }
+            },
+            {
+              "key": "to",
+              "node": {
+                "t": "number",
+                "coerce": false,
+                "checks": []
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "TaggedA",
+      "node": {
+        "t": "object",
+        "unknownKeys": "strip",
+        "shape": [
+          {
+            "key": "tag",
+            "node": {
+              "t": "ref",
+              "name": "Tag"
+            }
+          },
+          {
+            "key": "tags",
+            "node": {
+              "t": "optional",
+              "inner": {
+                "t": "array",
+                "item": {
+                  "t": "ref",
+                  "name": "Tag"
+                },
+                "min": null,
+                "max": null,
+                "exact": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "TaggedB",
+      "node": {
+        "t": "object",
+        "unknownKeys": "strip",
+        "shape": [
+          {
+            "key": "primary",
+            "node": {
+              "t": "optional",
+              "inner": {
+                "t": "ref",
+                "name": "Tag"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "TransformAfterRefine",
+      "node": {
+        "t": "effects",
+        "effect": "refinement",
+        "hook": "transform_after_refine__refine_1",
+        "inner": {
+          "t": "effects",
+          "effect": "transform",
+          "hook": "transform_after_refine__transform_0",
+          "inner": {
+            "t": "effects",
+            "effect": "refinement",
+            "hook": "transform_after_refine__refine_0",
+            "inner": {
+              "t": "string",
+              "coerce": false,
+              "checks": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "TransformChangeType",
+      "node": {
+        "t": "object",
+        "unknownKeys": "strip",
+        "shape": [
+          {
+            "key": "len",
+            "node": {
+              "t": "effects",
+              "effect": "transform",
+              "hook": "transform_change_type__len__transform_0",
+              "inner": {
+                "t": "string",
+                "coerce": false,
+                "checks": [
+                  {
+                    "kind": "min",
+                    "value": 2,
+                    "message": null
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Union",
+      "node": {
+        "t": "union",
+        "options": [
+          {
+            "t": "literal",
+            "value": "yes"
+          },
+          {
+            "t": "literal",
+            "value": "no"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UnionTransform",
+      "node": {
+        "t": "effects",
+        "effect": "transform",
+        "hook": "union_transform__transform_0",
+        "inner": {
+          "t": "union",
+          "options": [
+            {
+              "t": "literal",
+              "value": "on"
+            },
+            {
+              "t": "literal",
+              "value": "off"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

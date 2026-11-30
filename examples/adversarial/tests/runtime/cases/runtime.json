@@ -1,0 +1,28 @@
+{
+  "UnionDirty": {
+    "first option valid": "abcdef",
+    "second option valid only": "a@b.co",
+    "both dirty: first wins": "ab",
+    "both dirty: empty": "",
+    "wrong type": 5,
+    "null": null,
+    "array": ["abcdef"]
+  },
+  "UnionMixed": {
+    "int": 3,
+    "float: first dirty": 1.5,
+    "short string": "ab",
+    "long string: second dirty": "abc",
+    "boolean": true,
+    "null": null
+  },
+  "UnionInObject": {
+    "string ok": { "v": "abc" },
+    "string dirty": { "v": "a" },
+    "number ok": { "v": 1 },
+    "number dirty": { "v": 2 },
+    "absent": {},
+    "null": { "v": null },
+    "not an object": "v"
+  }
+}

@@ -1,0 +1,1036 @@
+{
+  "Str": {
+    "empty": "",
+    "text": "hola",
+    "number": 1,
+    "null": null,
+    "array": [
+      "a"
+    ],
+    "object": {},
+    "boolean": false,
+    "lone emoji": "😀"
+  },
+  "StrMinMax": {
+    "empty": "",
+    "one": "a",
+    "two": "ab",
+    "five": "abcde",
+    "six": "abcdef",
+    "emoji counts 2": "😀",
+    "two emoji = 4": "😀😀",
+    "three emoji = 6": "😀😀😀",
+    "combining e + U+0301 = 2": "é",
+    "flag = 4": "🇪🇸",
+    "family ZWJ = 8": "👨‍👩‍👧",
+    "astral CJK U+20000": "𠀀"
+  },
+  "StrLength": {
+    "three": "abc",
+    "two": "ab",
+    "four": "abcd",
+    "emoji+1 = 3": "😀a",
+    "wrong type": 3
+  },
+  "StrTrimMin": {
+    "only spaces": "   ",
+    "empty": "",
+    "padded": "  x  ",
+    "only NBSP": " ",
+    "only FEFF": "﻿",
+    "only NEL U+0085": "",
+    "only LSEP": " ",
+    "only ideographic": "　",
+    "only tab": "\t",
+    "only VT": "\u000b",
+    "only MVS U+180E": "᠎",
+    "only ZWSP U+200B": "​",
+    "x wrapped in NBSP": " x ",
+    "x wrapped in FEFF": "﻿x﻿",
+    "x wrapped in NEL U+0085": "x",
+    "x wrapped in LSEP": " x ",
+    "x wrapped in ideographic": "　x　",
+    "x wrapped in tab": "\tx\t",
+    "x wrapped in VT": "\u000bx\u000b",
+    "x wrapped in MVS U+180E": "᠎x᠎",
+    "x wrapped in ZWSP U+200B": "​x​"
+  },
+  "StrMinThenTrim": {
+    "padded short": "  a",
+    "short": "ab",
+    "long padded": " abc ",
+    "wrapped FEFF": "﻿ab﻿"
+  },
+  "StrTrimLength": {
+    "padded ok": "  ab  ",
+    "NEL is kept": "ab",
+    "inner space": "a b"
+  },
+  "StrLower": {
+    "ascii": "HeLLo",
+    "sharp s": "ß",
+    "dotted I": "İ",
+    "final sigma": "ΟΔΟΣ",
+    "sigma alone": "Σ",
+    "greek word with sigma": "ΣΑΣ ΣΑΣ",
+    "turkish": "IİıI",
+    "emoji": "😀A"
+  },
+  "StrUpper": {
+    "ascii": "hello",
+    "sharp s": "ß",
+    "ligature ﬁ": "ﬁ",
+    "ŉ": "ŉ",
+    "greek": "άέ",
+    "dotless i": "ı"
+  },
+  "StrLowerMax": {
+    "dotted I is 2 units": "İ",
+    "A": "A",
+    "AB": "AB"
+  },
+  "StrEmail": {
+    "ok": "ana@digitaltax.es",
+    "plus": "a+b@digitaltax.es",
+    "apostrophe": "o'neil@digitaltax.es",
+    "leading dot": ".a@digitaltax.es",
+    "double dot": "a..b@digitaltax.es",
+    "trailing dot local": "a.@digitaltax.es",
+    "no tld": "a@digitaltax",
+    "one-letter tld": "a@digitaltax.e",
+    "hyphen first label": "a@-digitaltax.es",
+    "uppercase": "ANA@DIGITALTAX.ES",
+    "long s": "ſ@digitaltax.es",
+    "kelvin": "K@digitaltax.es",
+    "unicode domain": "a@dígitaltax.es",
+    "space": "a b@digitaltax.es",
+    "newline end": "a@digitaltax.es\n",
+    "two at": "a@b@digitaltax.es",
+    "empty": "",
+    "number": 1
+  },
+  "StrEmailMsg": {
+    "padded ok": "  ana@digitaltax.es ",
+    "bad": "nope"
+  },
+  "StrUuid": {
+    "ok": "123e4567-e89b-12d3-a456-426614174000",
+    "uppercase": "123E4567-E89B-12D3-A456-426614174000",
+    "nil": "00000000-0000-0000-0000-000000000000",
+    "no dashes": "123e4567e89b12d3a456426614174000",
+    "braces": "{123e4567-e89b-12d3-a456-426614174000}",
+    "g char": "123e4567-e89b-12d3-a456-42661417400g",
+    "trailing newline": "123e4567-e89b-12d3-a456-426614174000\n",
+    "fullwidth digit": "１23e4567-e89b-12d3-a456-426614174000"
+  },
+  "StrStartsEnds": {
+    "ok": "abxyz",
+    "both fail": "zzz",
+    "start only": "abc",
+    "empty": ""
+  },
+  "StrCustomMsgs": {
+    "all fail": "a",
+    "ok": "xyz",
+    "too long": "xaaaaz",
+    "wrong type": 1,
+    "absent-like null": null
+  },
+  "StrCoerce": {
+    "number": 12,
+    "float": 1.5,
+    "negative zero": 0,
+    "big": 123456789012,
+    "true": true,
+    "null": null,
+    "array": [
+      1,
+      null,
+      "x"
+    ],
+    "nested arrays": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        [
+          4,
+          null
+        ]
+      ]
+    ],
+    "empty array": [],
+    "object": {
+      "a": 1
+    },
+    "array with object": [
+      {}
+    ],
+    "0.1+0.2": 0.30000000000000004,
+    "1e20": 100000000000000000000,
+    "string": "already"
+  },
+  "StrCoerceMin": {
+    "two digits": 12,
+    "three digits": 123,
+    "null is 4": null,
+    "false is 5": false,
+    "[] is 0": []
+  },
+  "DtPlain": {
+    "Z": "2026-11-30T10:00:00Z",
+    "millis": "2026-11-30T10:00:00.123Z",
+    "no seconds": "2026-11-30T10:00Z",
+    "offset": "2026-11-30T10:00:00+01:00",
+    "no Z": "2026-11-30T10:00:00",
+    "leap day 2024": "2024-02-29T00:00:00Z",
+    "leap day 2025": "2025-02-29T00:00:00Z",
+    "leap day 2000": "2000-02-29T00:00:00Z",
+    "leap day 1900": "1900-02-29T00:00:00Z",
+    "Dec 31 to Jan 1": "2026-12-31T23:59:59.999999Z",
+    "hour 24": "2026-11-30T24:00:00Z",
+    "second 60": "2026-11-30T23:59:60Z",
+    "lowercase t": "2026-11-30t10:00:00Z",
+    "space": "2026-11-30 10:00:00Z",
+    "Apr 31": "2026-04-31T10:00:00Z",
+    "year 0000": "0000-01-01T00:00:00Z",
+    "arabic digits": "٢٠٢٦-11-30T10:00:00Z",
+    "date only": "2026-11-30"
+  },
+  "DtOffset": {
+    "Z": "2026-11-30T10:00:00Z",
+    "+01:00": "2026-11-30T10:00:00+01:00",
+    "+0100": "2026-11-30T10:00:00+0100",
+    "+01": "2026-11-30T10:00:00+01",
+    "-14:00": "2026-11-30T10:00:00-14:00",
+    "+99:99": "2026-11-30T10:00:00+99:99",
+    "no zone": "2026-11-30T10:00:00"
+  },
+  "DtLocal": {
+    "no zone": "2026-11-30T10:00:00",
+    "Z": "2026-11-30T10:00:00Z",
+    "offset": "2026-11-30T10:00:00+01:00",
+    "no seconds": "2026-11-30T10:00"
+  },
+  "DtLocalOffset": {
+    "no zone": "2026-11-30T10:00:00",
+    "offset": "2026-11-30T10:00:00-03:30"
+  },
+  "DtP0": {
+    "no fraction": "2026-11-30T10:00:00Z",
+    "fraction": "2026-11-30T10:00:00.1Z",
+    "no seconds": "2026-11-30T10:00Z"
+  },
+  "DtP3": {
+    "three": "2026-11-30T10:00:00.123Z",
+    "two": "2026-11-30T10:00:00.12Z",
+    "four": "2026-11-30T10:00:00.1234Z",
+    "none": "2026-11-30T10:00:00Z",
+    "no seconds": "2026-11-30T10:00Z"
+  },
+  "ReDigits": {
+    "ascii": "0123",
+    "arabic-indic": "٠١٢",
+    "fullwidth": "１２",
+    "empty": ""
+  },
+  "ReWord": {
+    "ascii": "a_Z9",
+    "accented": "café",
+    "kelvin": "K",
+    "hyphen": "a-b"
+  },
+  "ReSpace": {
+    "NBSP": " ",
+    "FEFF": "﻿",
+    "NEL U+0085": "",
+    "LSEP": " ",
+    "ideographic": "　",
+    "tab": "\t",
+    "VT": "\u000b",
+    "MVS U+180E": "᠎",
+    "ZWSP U+200B": "​",
+    "CR": "\r",
+    "LF": "\n",
+    "en quad": " ",
+    "hair space": " "
+  },
+  "ReNotSpace": {
+    "NBSP": " ",
+    "FEFF": "﻿",
+    "NEL U+0085": "",
+    "LSEP": " ",
+    "ideographic": "　",
+    "tab": "\t",
+    "VT": "\u000b",
+    "MVS U+180E": "᠎",
+    "ZWSP U+200B": "​",
+    "letters": "ab"
+  },
+  "ReBoundary": {
+    "word": "a cat here",
+    "inside word": "concatenate",
+    "accented neighbour": "écat",
+    "underscore": "_cat_",
+    "start": "cat"
+  },
+  "ReNotBoundary": {
+    "ascii word": "ab",
+    "accented second": "aé",
+    "space": "a ",
+    "digit": "a1"
+  },
+  "ReDot": {
+    "ascii": "a",
+    "emoji (2 units)": "😀",
+    "CR": "\r",
+    "LF": "\n",
+    "LSEP": " ",
+    "PSEP": " ",
+    "NEL": "",
+    "combining": "é"
+  },
+  "ReDotU": {
+    "ascii": "a",
+    "emoji": "😀",
+    "CR": "\r",
+    "LSEP": " ",
+    "LF": "\n"
+  },
+  "ReDotMiddle": {
+    "x": "axb",
+    "CR": "a\rb",
+    "LF": "a\nb",
+    "LSEP": "a b",
+    "emoji": "a😀b"
+  },
+  "ReIgnoreCase": {
+    "lower": "abc",
+    "upper": "ABC",
+    "long s": "ſ",
+    "kelvin": "K",
+    "dotted I": "İ",
+    "dotless i": "ı"
+  },
+  "ReIgnoreCaseU": {
+    "upper": "ABC",
+    "long s": "ſ",
+    "kelvin": "K"
+  },
+  "ReIgnoreCaseWord": {
+    "ascii": "Ab_9",
+    "long s": "ſ",
+    "kelvin": "K"
+  },
+  "ReClassAmp": {
+    "a": "a",
+    "ampersand": "&",
+    "b": "b",
+    "mixed": "a&b"
+  },
+  "ReClassTilde": {
+    "a": "a",
+    "tilde": "~",
+    "b": "b"
+  },
+  "ReClassDashDash": {
+    "plus": "+",
+    "comma": ",",
+    "dash": "-",
+    "a": "a"
+  },
+  "ReClassDigitDash": {
+    "digit": "5",
+    "dash": "-",
+    "z": "z",
+    "letter m": "m"
+  },
+  "ReClassWordDash": {
+    "word": "a-b_c",
+    "dot": "a.b"
+  },
+  "RePropNoU": {
+    "letter": "a",
+    "literal p{L}": "p{L}",
+    "ñ": "ñ"
+  },
+  "RePropU": {
+    "letters": "ñandú",
+    "digits": "12",
+    "greek": "λόγος"
+  },
+  "ReAnchorA": {
+    "A": "A",
+    "empty": "",
+    "a": "a"
+  },
+  "ReUBrace": {
+    "uu": "uu",
+    "U+0002": "\u0002"
+  },
+  "ReSlash": {
+    "url": "https://digitaltax.es/x",
+    "no slashes": "https:digitaltax.es",
+    "NEL inside": "https://digitaltax.es/"
+  },
+  "ReDollar": {
+    "exact": "ab",
+    "trailing LF": "ab\n",
+    "trailing CR": "ab\r"
+  },
+  "ReAlternation": {
+    "cats": "cats",
+    "dog": "dog",
+    "cow": "cow"
+  },
+  "Num": {
+    "int": 5,
+    "float": 1.5,
+    "negative zero": 0,
+    "max safe + 2": 9007199254740992,
+    "1e21": 1e+21,
+    "tiny": 5e-324,
+    "string": "5",
+    "null": null,
+    "boolean": true,
+    "array": [
+      5
+    ],
+    "object": {}
+  },
+  "NumInt": {
+    "x.5 between 2^51 and 2^52": 4402173294220119.5,
+    "int": 5,
+    "float": 5.5,
+    "5.0": 5,
+    "negative zero": 0,
+    "2^53": 9007199254740992,
+    "1e20": 100000000000000000000,
+    "string": "5"
+  },
+  "NumGtLte": {
+    "100": 100,
+    "zero": 0,
+    "tiny positive": 5e-324,
+    "100.0000001": 100.0000001,
+    "negative": -1
+  },
+  "NumGteLt": {
+    "-1.5": -1.5,
+    "-1.6": -1.6,
+    "2.5": 2.5,
+    "2.4999": 2.4999
+  },
+  "NumPositive": {
+    "0": 0,
+    "1": 1,
+    "-0": 0
+  },
+  "NumNegative": {
+    "0": 0,
+    "-0": 0,
+    "-1": -1
+  },
+  "NumNonNegative": {
+    "0": 0,
+    "-0": 0,
+    "-1": -1
+  },
+  "NumNonPositive": {
+    "0": 0,
+    "1": 1
+  },
+  "NumFinite": {
+    "1": 1,
+    "big": 1.7976931348623157e+308
+  },
+  "NumMaxThenInt": {
+    "11": 11,
+    "11.5 both": 11.5,
+    "9.5": 9.5
+  },
+  "NumCustomMsg": {
+    "7": 7,
+    "10": 10,
+    "4.5 all three": 4.5,
+    "string": "7"
+  },
+  "NumCoerce": {
+    "empty": "",
+    "spaces": "   ",
+    "padded": " 12 ",
+    "NBSP padded": " 12 ",
+    "NEL padded": "12",
+    "hex": "0x1F",
+    "HEX": "0X1f",
+    "octal": "0o17",
+    "binary": "0b101",
+    "bad binary": "0b2",
+    "signed hex": "-0x10",
+    "plus": "+5",
+    "exp": "1e3",
+    "1e309": "1e309",
+    "-1e309": "-1e309",
+    "1e-400": "1e-400",
+    "Infinity": "Infinity",
+    "+Infinity": "+Infinity",
+    "-Infinity": "-Infinity",
+    "infinity": "infinity",
+    "inf": "inf",
+    "NaN": "NaN",
+    ".5": ".5",
+    "5.": "5.",
+    ".": ".",
+    "+.5": "+.5",
+    "-0": "-0",
+    "1_000": "1_000",
+    "1,5": "1,5",
+    "abc": "abc",
+    "true": true,
+    "false": false,
+    "null": null,
+    "[]": [],
+    "[\"3\"]": [
+      "3"
+    ],
+    "[[\" 4 \"]]": [
+      [
+        " 4 "
+      ]
+    ],
+    "[1,2]": [
+      1,
+      2
+    ],
+    "[null]": [
+      null
+    ],
+    "{}": {},
+    "[true]": [
+      true
+    ],
+    "0x": "0x",
+    "00x1": "00x1",
+    "1e": "1e",
+    "e5": "e5",
+    "number": 7.25
+  },
+  "NumCoerceInt": {
+    "string": "5",
+    "float string": "5.5",
+    "zero": "0",
+    "empty is 0": "",
+    "big": "101",
+    "Infinity": "Infinity",
+    "hex": "0x10"
+  },
+  "NumCoerceFinite": {
+    "1": "1",
+    "Infinity": "Infinity",
+    "-Infinity": "-Infinity",
+    "1e309": "1e309"
+  },
+  "NumFractionBound": {
+    "0.1": 0.1,
+    "0.09": 0.09,
+    "0.1+0.2": 0.30000000000000004,
+    "0.3": 0.3,
+    "0.31": 0.31
+  },
+  "Bool": {
+    "true": true,
+    "false": false,
+    "string": "true",
+    "number": 1,
+    "null": null
+  },
+  "BoolCoerce": {
+    "0": 0,
+    "1": 1,
+    "empty": "",
+    "space": " ",
+    "false string": "false",
+    "0 string": "0",
+    "-0": 0,
+    "null": null,
+    "[]": [],
+    "{}": {},
+    "false": false
+  },
+  "Enum": {
+    "ok": "sent",
+    "wrong": "SENT",
+    "number": 1,
+    "null": null,
+    "empty": ""
+  },
+  "EnumOdd": {
+    "empty": "",
+    "1abc": "1abc",
+    "with space": "with space",
+    "ñandú": "ñandú",
+    "UPPER": "UPPER",
+    "a'b": "a'b",
+    "upper lowercase": "upper",
+    "decomposed ñ": "ñandú"
+  },
+  "Union": {
+    "yes": "yes",
+    "no": "no",
+    "maybe": "maybe",
+    "number": 1,
+    "null": null
+  },
+  "UnionTransform": {
+    "on": "on",
+    "off": "off",
+    "ON": "ON"
+  },
+  "ObjStrip": {
+    "ok": {
+      "a": "x"
+    },
+    "extra keys stripped": {
+      "a": "x",
+      "z": 1,
+      "b": 2
+    },
+    "b wrong": {
+      "a": "x",
+      "b": "2"
+    },
+    "b null": {
+      "a": "x",
+      "b": null
+    },
+    "missing a": {},
+    "array": [],
+    "null": null,
+    "string": "x"
+  },
+  "ObjStrict": {
+    "ok": {
+      "a": "x"
+    },
+    "one extra": {
+      "a": "x",
+      "b": 1
+    },
+    "extras in reverse order": {
+      "z": 1,
+      "y": 2,
+      "a": "x"
+    },
+    "integer-like keys": {
+      "9": 2,
+      "10": 1,
+      "b": 3
+    },
+    "proto key": {
+      "__proto__": 1
+    },
+    "dirty field + extra": {
+      "a": 1,
+      "zz": 1
+    }
+  },
+  "ObjEmptyStrict": {
+    "empty": {},
+    "extra": {
+      "x": 1
+    },
+    "array": []
+  },
+  "ObjPresence": {
+    "all absent": {
+      "nul": null
+    },
+    "all null": {
+      "opt": null,
+      "nul": null,
+      "optNul": null,
+      "nullish": null,
+      "def": null,
+      "nulDef": null,
+      "defOpt": null
+    },
+    "all values": {
+      "opt": "a",
+      "nul": "b",
+      "optNul": "c",
+      "nullish": "d",
+      "def": "e",
+      "nulDef": "f",
+      "defOpt": 2
+    },
+    "nul missing": {},
+    "empty": {}
+  },
+  "ObjProtoKeys": {
+    "empty": {},
+    "both strings": {
+      "constructor": "c",
+      "toString": "t"
+    },
+    "constructor number": {
+      "constructor": 1
+    }
+  },
+  "ObjProtoShape": {
+    "only x": {
+      "x": 1
+    },
+    "proto string": {
+      "__proto__": "p",
+      "x": 1
+    },
+    "proto number": {
+      "__proto__": 5,
+      "x": 1
+    }
+  },
+  "ObjKeywords": {
+    "ok": {
+      "type": "t",
+      "match": 1,
+      "ref": true,
+      "kebab-key": "k",
+      "with space": 2
+    },
+    "all wrong": {
+      "type": 1,
+      "match": "1",
+      "ref": "true",
+      "kebab-key": null,
+      "with space": []
+    },
+    "empty": {}
+  },
+  "ObjNested": {
+    "ok": {
+      "user": {
+        "name": "Ana",
+        "tags": [
+          "a"
+        ]
+      },
+      "lines": [
+        {
+          "amount": 1
+        }
+      ]
+    },
+    "deep errors": {
+      "user": {
+        "name": "",
+        "tags": [
+          "a",
+          "b",
+          3
+        ]
+      },
+      "lines": [
+        {
+          "amount": 0,
+          "note": 1
+        },
+        {
+          "amount": -1
+        },
+        "x"
+      ]
+    },
+    "empty lines": {
+      "user": {
+        "name": "a",
+        "tags": []
+      },
+      "lines": []
+    },
+    "missing all": {}
+  },
+  "ObjDefault": {
+    "empty": {},
+    "settings null": {
+      "settings": null
+    },
+    "partial": {
+      "settings": {
+        "b": "y"
+      }
+    },
+    "list given": {
+      "list": []
+    }
+  },
+  "ArrBounds": {
+    "empty": [],
+    "one": [
+      1
+    ],
+    "two": [
+      1,
+      2
+    ],
+    "five": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "one bad": [
+      "x"
+    ],
+    "five with bad": [
+      1,
+      "x",
+      3,
+      null,
+      5
+    ],
+    "not array": "1,2"
+  },
+  "ArrLength": {
+    "two ok": [
+      "ab",
+      "cd"
+    ],
+    "one short": [
+      "a"
+    ],
+    "three": [
+      "ab",
+      "cd",
+      "ef"
+    ],
+    "empty": []
+  },
+  "ArrNonEmpty": {
+    "empty": [],
+    "ok": [
+      true
+    ],
+    "bad item": [
+      "true"
+    ]
+  },
+  "ArrOfObjects": {
+    "ok": [
+      {
+        "x": 1
+      }
+    ],
+    "float": [
+      {
+        "x": 1.5
+      }
+    ],
+    "aborted item": [
+      {
+        "x": "1"
+      },
+      3,
+      null
+    ],
+    "empty": []
+  },
+  "ArrNested": {
+    "ok": [
+      [
+        "1",
+        2
+      ]
+    ],
+    "too many inner": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "coerced bad": [
+      [
+        "a",
+        "1.5"
+      ]
+    ],
+    "empty outer": [],
+    "inner not array": [
+      "1"
+    ]
+  },
+  "TaggedA": {
+    "ok": {
+      "tag": " a "
+    },
+    "spaces": {
+      "tag": "a b",
+      "tags": [
+        "c d",
+        " ",
+        "ok"
+      ]
+    },
+    "empty": {
+      "tag": ""
+    },
+    "missing": {}
+  },
+  "TaggedB": {
+    "absent": {},
+    "bad": {
+      "primary": "x y"
+    },
+    "blank": {
+      "primary": "  "
+    }
+  },
+  "ObjRefineRuns": {
+    "valid: refine only": {
+      "a": "abc",
+      "b": 1
+    },
+    "dirty: refine runs": {
+      "a": "x",
+      "b": 1
+    },
+    "aborted: no refine": {
+      "a": "abc"
+    },
+    "aborted + dirty": {
+      "a": "x"
+    }
+  },
+  "ObjTransformDirty": {
+    "valid": {
+      "a": "abc"
+    },
+    "dirty field under transform": {
+      "a": "x"
+    },
+    "aborted field": {
+      "a": 1
+    }
+  },
+  "ArrTransformDirty": {
+    "valid": [
+      "ab"
+    ],
+    "one dirty item": [
+      "a",
+      "bc"
+    ],
+    "aborted item": [
+      1
+    ],
+    "empty": []
+  },
+  "ArrAbortRefine": {
+    "valid": {
+      "items": [
+        1
+      ]
+    },
+    "dirty item": {
+      "items": [
+        1.5
+      ]
+    },
+    "aborted item": {
+      "items": [
+        "1"
+      ]
+    }
+  },
+  "TransformChangeType": {
+    "ok": {
+      "len": "abc"
+    },
+    "emoji": {
+      "len": "😀"
+    },
+    "dirty": {
+      "len": "a"
+    },
+    "aborted": {
+      "len": 1
+    }
+  },
+  "RefineChain": {
+    "ok": "yes",
+    "short": "n",
+    "no": "no",
+    "empty": "",
+    "wrong type": 1
+  },
+  "SuperRefinePath": {
+    "ok": {
+      "from": 1,
+      "to": 2
+    },
+    "reversed": {
+      "from": 5,
+      "to": 1
+    },
+    "too long": {
+      "from": 0,
+      "to": 11
+    },
+    "missing": {
+      "from": 1
+    }
+  },
+  "PreprocessSplit": {
+    "csv": "a,b",
+    "empty piece": "a,,b",
+    "too many": "a,b,c,d",
+    "array": [
+      "x"
+    ],
+    "number": 5,
+    "empty string": ""
+  },
+  "PreprocessAbsent": {
+    "absent": {},
+    "given": {
+      "a": "x"
+    },
+    "null": {
+      "a": null
+    }
+  },
+  "RefineOnOptional": {
+    "absent": {},
+    "given": {
+      "a": "x"
+    },
+    "null": {
+      "a": null
+    }
+  },
+  "TransformAfterRefine": {
+    "ok": "abc",
+    "bad": "bad",
+    "long": "abcdef",
+    "number": 3
+  },
+  "ReCatastrophic": {
+    "short": "aaa",
+    "short bang": "aaaaaaaaaaaaaaaaaaaa!",
+    "empty": ""
+  },
+  "ArrDatetimes": {
+    "ok": [
+      "2026-11-30T10:00:00Z",
+      "2026-11-30T10:00:00+01:00"
+    ],
+    "one bad": [
+      "2026-11-30T10:00:00Z",
+      "2026-02-30T10:00:00Z"
+    ],
+    "empty": []
+  }
+}

@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/zodiac-rs", "crates/zodiac-rs-codegen", "examples/basic"]
+members = ["crates/zodiac-rs", "crates/zodiac-rs-codegen", "examples/basic", "examples/adversarial"]
 
 [workspace.package]
 version = "0.1.0"

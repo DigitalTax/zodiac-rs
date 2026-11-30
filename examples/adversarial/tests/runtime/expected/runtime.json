@@ -1,0 +1,128 @@
+{
+  "UnionDirty": {
+    "first option valid": {
+      "ok": "abcdef"
+    },
+    "second option valid only": {
+      "ok": "a@b.co"
+    },
+    "both dirty: first wins": {
+      "fieldErrors": {
+        "root": [
+          "String must contain at least 5 character(s)"
+        ]
+      }
+    },
+    "both dirty: empty": {
+      "fieldErrors": {
+        "root": [
+          "String must contain at least 5 character(s)"
+        ]
+      }
+    },
+    "wrong type": {
+      "fieldErrors": {
+        "root": [
+          "Invalid input"
+        ]
+      }
+    },
+    "null": {
+      "fieldErrors": {
+        "root": [
+          "Invalid input"
+        ]
+      }
+    },
+    "array": {
+      "fieldErrors": {
+        "root": [
+          "Invalid input"
+        ]
+      }
+    }
+  },
+  "UnionMixed": {
+    "int": {
+      "ok": 3
+    },
+    "float: first dirty": {
+      "fieldErrors": {
+        "root": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "short string": {
+      "ok": "ab"
+    },
+    "long string: second dirty": {
+      "fieldErrors": {
+        "root": [
+          "String must contain at most 2 character(s)"
+        ]
+      }
+    },
+    "boolean": {
+      "fieldErrors": {
+        "root": [
+          "Invalid input"
+        ]
+      }
+    },
+    "null": {
+      "fieldErrors": {
+        "root": [
+          "Invalid input"
+        ]
+      }
+    }
+  },
+  "UnionInObject": {
+    "string ok": {
+      "ok": {
+        "v": "abc"
+      }
+    },
+    "string dirty": {
+      "fieldErrors": {
+        "v": [
+          "String must contain at least 3 character(s)"
+        ]
+      }
+    },
+    "number ok": {
+      "ok": {
+        "v": 1
+      }
+    },
+    "number dirty": {
+      "fieldErrors": {
+        "v": [
+          "Number must be less than or equal to 1"
+        ]
+      }
+    },
+    "absent": {
+      "fieldErrors": {
+        "v": [
+          "Invalid input"
+        ]
+      }
+    },
+    "null": {
+      "fieldErrors": {
+        "v": [
+          "Invalid input"
+        ]
+      }
+    },
+    "not an object": {
+      "fieldErrors": {
+        "root": [
+          "Expected object, received string"
+        ]
+      }
+    }
+  }
+}
