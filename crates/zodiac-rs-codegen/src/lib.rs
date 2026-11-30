@@ -12,7 +12,10 @@
     reason = "the generator is one match per IR node type"
 )]
 
+mod jsregex;
+
 use serde_json::{Map, Value};
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
 use std::io::Write as _;
 use std::path::Path;
@@ -77,6 +80,67 @@ fn num_of(v: &Value, key: &str, ctx: &str) -> Res<f64> {
 
 // ---- naming -----------------------------------------------------------------------------------------------
 
+/// The own property names of `Object.prototype`: an absent key with one of these names reads as a function.
+const PROTOTYPE_MEMBERS: [&str; 12] = [
+    "constructor",
+    "__defineGetter__",
+    "__defineSetter__",
+    "hasOwnProperty",
+    "__lookupGetter__",
+    "__lookupSetter__",
+    "isPrototypeOf",
+    "propertyIsEnumerable",
+    "toString",
+    "valueOf",
+    "__proto__",
+    "toLocaleString",
+];
+
+const KEYWORDS: [&str; 53] = [
+    "abstract", "as", "async", "await", "become", "box", "break", "const", "continue", "crate",
+    "do", "dyn", "else", "enum", "extern", "false", "final", "fn", "for", "gen", "if", "impl",
+    "in", "let", "loop", "macro", "match", "mod", "move", "mut", "override", "priv", "pub", "ref",
+    "return", "self", "Self", "static", "struct", "super", "trait", "true", "try", "type",
+    "typeof", "unsafe", "unsized", "use", "virtual", "where", "while", "yield", "union",
+];
+
+/// Names the generated code itself relies on: a schema called like them would shadow or clash with them.
+const RESERVED_TYPES: [&str; 33] = [
+    "Ctx",
+    "Errors",
+    "Issue",
+    "Seg",
+    "Nullish",
+    "JsDate",
+    "StrCheck",
+    "NumCheck",
+    "ArrayChecks",
+    "Parser",
+    "Value",
+    "Regex",
+    "Serialize",
+    "LazyLock",
+    "String",
+    "Vec",
+    "Option",
+    "Some",
+    "None",
+    "Result",
+    "Ok",
+    "Err",
+    "Box",
+    "Default",
+    "Clone",
+    "Copy",
+    "Debug",
+    "PartialEq",
+    "Eq",
+    "Hash",
+    "Send",
+    "Sync",
+    "Self",
+];
+
 fn pascal(s: &str) -> String {
     let mut out = String::new();
     let mut upper = true;
@@ -94,6 +158,9 @@ fn pascal(s: &str) -> String {
     }
     if out.is_empty() || out.starts_with(|c: char| c.is_ascii_digit()) {
         out.insert(0, 'V');
+    }
+    if out == "Self" {
+        out.push('_');
     }
     out
 }
@@ -119,17 +186,42 @@ fn snake(s: &str) -> String {
     out
 }
 
-const KEYWORDS: [&str; 12] = [
-    "type", "match", "ref", "mod", "move", "fn", "impl", "loop", "self", "static", "use", "where",
-];
-
-fn field_ident(key: &str) -> String {
-    let s = snake(key);
-    if KEYWORDS.contains(&s.as_str()) {
-        format!("r#{s}")
-    } else {
-        s
+/// A valid, unused field name for `key`: ASCII only, not a keyword, unique within its struct.
+fn field_ident(key: &str, used: &mut BTreeSet<String>) -> String {
+    let mut base = snake(key);
+    if !base.chars().any(|c| c.is_ascii_alphanumeric()) {
+        base = "field".into();
+    } else if base.starts_with(|c: char| c.is_ascii_digit()) {
+        base.insert_str(0, "f_");
     }
+    let mut candidate = base.clone();
+    let mut n = 2;
+    while used.contains(&candidate) {
+        candidate = format!("{base}_{n}");
+        n += 1;
+    }
+    used.insert(candidate.clone());
+    if ["self", "super", "crate"].contains(&candidate.as_str()) {
+        format!("{candidate}_")
+    } else if KEYWORDS.contains(&candidate.as_str()) {
+        format!("r#{candidate}")
+    } else {
+        candidate
+    }
+}
+
+/// `true` for a plain Rust identifier that is not a keyword (used for module and hook names).
+fn is_ident(s: &str) -> bool {
+    !s.is_empty()
+        && !s.starts_with(|c: char| c.is_ascii_digit())
+        && s.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
+        && s != "_"
+        && !KEYWORDS.contains(&s)
+}
+
+/// Debug-escapes text so it is safe inside a `///` comment (no raw newlines or control characters).
+fn doc(s: &str) -> String {
+    s.escape_debug().to_string()
 }
 
 fn opt_msg(v: &Value) -> String {
@@ -137,51 +229,6 @@ fn opt_msg(v: &Value) -> String {
         Some(s) => format!("Some({s:?})"),
         None => "None".into(),
     }
-}
-
-/// A JS regular expression to a Rust one with the same meaning: in JS `\d`, `\w`, `\s` and `\b` are ASCII.
-fn js_regex(source: &str, flags: &str) -> Res<String> {
-    let mut out = String::new();
-    for f in flags.chars() {
-        if !"iu".contains(f) {
-            return err(format!(
-                "regex /{source}/{flags}: flag `{f}` is not supported"
-            ));
-        }
-    }
-    if flags.contains('i') {
-        // shortcut: Rust's (?i) folds Unicode case, JS without `u` only ASCII. Fine while classes are ASCII.
-        out.push_str("(?i)");
-    }
-    let mut chars = source.chars();
-    while let Some(c) = chars.next() {
-        if c != '\\' {
-            out.push(c);
-            continue;
-        }
-        match chars.next() {
-            Some('d') => out.push_str("[0-9]"),
-            Some('D') => out.push_str("[^0-9]"),
-            Some('w') => out.push_str("[0-9A-Za-z_]"),
-            Some('W') => out.push_str("[^0-9A-Za-z_]"),
-            Some('s') => out.push_str(
-                r"[\t\n\v\f\r \u{a0}\u{1680}\u{2000}-\u{200a}\u{2028}\u{2029}\u{202f}\u{205f}\u{3000}\u{feff}]",
-            ),
-            Some('b') => out.push_str(r"(?-u:\b)"),
-            Some(other) => {
-                out.push('\\');
-                out.push(other);
-            }
-            None => out.push('\\'),
-        }
-    }
-    // Fail at generation time, not when the generated crate first runs.
-    regex::Regex::new(&out).map_err(|e| {
-        Error(format!(
-            "regex /{source}/{flags} has no Rust equivalent: {e}"
-        ))
-    })?;
-    Ok(out)
 }
 
 /// What a node produces: its Rust type, an `Option<type>` expression (with `ctx` and `v` in scope) and when
@@ -200,6 +247,12 @@ struct Generator<'a> {
     hooks: Vec<String>,
     defs: Map<String, Value>,
     def_types: Map<String, Value>,
+    /// Generated type names -> where they come from, to refuse two things with one name.
+    types: BTreeMap<String, String>,
+    /// Counter that tells apart two nodes with the same derived name.
+    seq: usize,
+    /// Generated function names, same purpose.
+    fns: BTreeMap<String, String>,
 }
 
 /// Generates the files for a set of IR documents.
@@ -221,6 +274,14 @@ pub fn generate(irs: &[Value], options: &Options) -> Res<Vec<(String, String)>> 
             ));
         }
         let module = str_of(ir, "module", "IR")?.to_string();
+        if !is_ident(&module) || module != snake(&module) {
+            return err(format!(
+                "IR: module name `{module}` must be a lowercase Rust identifier (letters, digits, `_`; not a keyword)"
+            ));
+        }
+        if modules.contains(&module) {
+            return err(format!("IR: two modules are named `{module}`"));
+        }
         let code = Generator::new(&module, options).module(ir, &options.hooks_path)?;
         files.push((format!("{module}.rs"), code));
         modules.push(module);
@@ -281,6 +342,38 @@ impl<'a> Generator<'a> {
             hooks: vec![],
             defs: Map::new(),
             def_types: Map::new(),
+            types: BTreeMap::new(),
+            seq: 0,
+            fns: BTreeMap::new(),
+        }
+    }
+
+    /// A label for one node: its derived name plus a sequence number, so equal names still differ.
+    fn origin(&mut self, name: &str) -> String {
+        self.seq += 1;
+        format!("`{name}` (node {})", self.seq)
+    }
+
+    fn claim_type(&mut self, ty: &str, origin: &str) -> Res<()> {
+        if RESERVED_TYPES.contains(&ty) {
+            return err(format!(
+                "{origin}: the generated type name `{ty}` is reserved; rename the schema"
+            ));
+        }
+        match self.types.insert(ty.to_string(), origin.to_string()) {
+            Some(first) if first != origin => err(format!(
+                "{origin}: the generated type name `{ty}` is already used by {first}; rename one of them"
+            )),
+            _ => Ok(()),
+        }
+    }
+
+    fn claim_fn(&mut self, f: &str, origin: &str) -> Res<()> {
+        match self.fns.insert(f.to_string(), origin.to_string()) {
+            Some(first) if first != origin => err(format!(
+                "{origin}: the generated function `{f}` is already used by {first}; rename one of them"
+            )),
+            _ => Ok(()),
         }
     }
 
@@ -290,7 +383,8 @@ impl<'a> Generator<'a> {
             .as_object()
             .cloned()
             .unwrap_or_default();
-        let defs: Vec<(String, Value)> = self.defs.clone().into_iter().collect();
+        let mut defs: Vec<(String, Value)> = self.defs.clone().into_iter().collect();
+        defs.sort_by(|a, b| a.0.cmp(&b.0));
         for (name, node) in &defs {
             self.def(name, node)?;
         }
@@ -298,8 +392,17 @@ impl<'a> Generator<'a> {
         let mut dispatch = String::new();
         for s in arr_of(ir, "schemas", &ctx)? {
             let name = str_of(s, "name", &ctx)?;
-            let ty = self.def(name, field(s, "node", name)?)?;
+            let node = field(s, "node", name)?;
+            if let Some(def) = self.defs.get(name) {
+                if def != node {
+                    return err(format!(
+                        "{name}: a shared definition has the same name but another schema"
+                    ));
+                }
+            }
+            let ty = self.def(name, node)?;
             let f = snake(name);
+            self.claim_fn(&format!("parse_{f}"), &format!("schema {name}"))?;
             let _ = writeln!(
                 publics,
                 "/// Validates a `{name}` like `{name}.safeParse` in Node.\npub fn parse_{f}(input: &Value) -> Result<{ty}, Errors> {{\n    let mut ctx = Ctx::new();\n    let out = p_{f}(&mut ctx, Some(input));\n    ctx.finish(out)\n}}\n"
@@ -341,10 +444,11 @@ impl<'a> Generator<'a> {
         if let Some(ty) = self.def_types.get(name).and_then(Value::as_str) {
             return Ok(ty.to_string());
         }
+        let f = snake(name);
+        self.claim_fn(&format!("p_{f}"), &format!("schema {name}"))?;
         let out = self.node(node, name)?;
         self.def_types
             .insert(name.into(), Value::String(out.ty.clone()));
-        let f = snake(name);
         self.items.push(format!(
             "fn p_{f}(ctx: &mut Ctx, v: Option<&Value>) -> Option<{ty}> {{\n    {expr}\n}}\n",
             ty = out.ty,
@@ -408,19 +512,23 @@ impl<'a> Generator<'a> {
             "object" => self.object(n, name),
             "array" => {
                 let item = self.node(field(n, "item", name)?, &format!("{name}Item"))?;
-                let check = |c: Option<&Value>| match c {
-                    Some(c @ Value::Object(_)) => {
-                        format!("Some(({}, {}))", c["value"], opt_msg(&c["message"]))
+                let check = |key: &str| -> Res<String> {
+                    match n.get(key) {
+                        Some(c @ Value::Object(_)) => Ok(format!(
+                            "Some(({:?}, {}))",
+                            num_of(c, "value", name)?,
+                            opt_msg(&c["message"])
+                        )),
+                        _ => Ok("None".into()),
                     }
-                    _ => "None".into(),
                 };
                 Ok(Out {
                     ty: format!("Vec<{}>", item.ty),
                     expr: format!(
                         "array(ctx, v, &ArrayChecks {{ min: {}, max: {}, exact: {} }}, |ctx: &mut Ctx, v: Option<&Value>| {{ {} }})",
-                        check(n.get("min")),
-                        check(n.get("max")),
-                        check(n.get("exact")),
+                        check("min")?,
+                        check("max")?,
+                        check("exact")?,
                         item.expr
                     ),
                     skip: None,
@@ -496,10 +604,8 @@ impl<'a> Generator<'a> {
     }
 
     fn number(n: &Value, name: &str) -> Res<Out> {
-        let checks = arr_of(n, "checks", name)?;
-        let is_int = checks.iter().any(|c| c["kind"] == "int");
         let mut list = Vec::new();
-        for c in checks {
+        for c in arr_of(n, "checks", name)? {
             list.push(match str_of(c, "kind", name)? {
                 "int" => format!("NumCheck::Int({})", opt_msg(&c["message"])),
                 "finite" => format!("NumCheck::Finite({})", opt_msg(&c["message"])),
@@ -513,11 +619,11 @@ impl<'a> Generator<'a> {
                 k => return err(format!("{name}: number check `{k}` is not supported")),
             });
         }
+        // Always `f64`, even with `.int()`: Zod accepts any integer-valued number (1e20), which an `i64` cannot hold.
         Ok(Out {
-            ty: if is_int { "i64" } else { "f64" }.into(),
+            ty: "f64".into(),
             expr: format!(
-                "{}(ctx, v, {}, &[{}])",
-                if is_int { "int" } else { "number" },
+                "number(ctx, v, {}, &[{}])",
                 field(n, "coerce", name)?,
                 list.join(", ")
             ),
@@ -530,19 +636,27 @@ impl<'a> Generator<'a> {
         for c in arr_of(n, "checks", name)? {
             let msg = opt_msg(&c["message"]);
             list.push(match str_of(c, "kind", name)? {
-                "min" => format!("StrCheck::Min({}, {msg})", field(c, "value", name)?),
-                "max" => format!("StrCheck::Max({}, {msg})", field(c, "value", name)?),
-                "length" => format!("StrCheck::Length({}, {msg})", field(c, "value", name)?),
+                k @ ("min" | "max" | "length") => {
+                    let value = num_of(c, "value", name)?;
+                    match length_check(k, value, c.get("message").and_then(Value::as_str), "String", "character") {
+                        Some(check) => check,
+                        None => continue,
+                    }
+                }
                 "email" => format!("StrCheck::Email({msg})"),
                 "uuid" => format!("StrCheck::Uuid({msg})"),
                 "regex" => {
                     let id = self.statics.len();
                     let (source, flags) = (str_of(c, "source", name)?, str_of(c, "flags", name)?);
-                    let re = js_regex(source, flags)?;
+                    let t = jsregex::translate(source, flags)
+                        .map_err(|e| Error(format!("{name}: regex /{source}/{flags} is not supported: {e}")))?;
                     self.statics.push(format!(
-                        "/// /{source}/{flags}\n#[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating\nstatic RE_{id}: LazyLock<Regex> = LazyLock::new(|| Regex::new({re:?}).expect(\"pattern validated at generation time\"));\n"
+                        "/// /{}/{flags}\n#[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating\nstatic RE_{id}: LazyLock<Regex> = LazyLock::new(|| Regex::new({:?}).expect(\"pattern validated at generation time\"));\n",
+                        doc(source),
+                        t.pattern
                     ));
-                    format!("StrCheck::Regex(&RE_{id}, {msg})")
+                    let variant = if t.utf16 { "RegexUtf16" } else { "Regex" };
+                    format!("StrCheck::{variant}(&RE_{id}, {msg})")
                 }
                 "datetime" => format!(
                     "StrCheck::Datetime {{ offset: {}, local: {}, precision: {}, message: {msg} }}",
@@ -571,6 +685,8 @@ impl<'a> Generator<'a> {
 
     fn enum_type(&mut self, name: &str, values: &[&str]) -> Res<String> {
         let ty = pascal(name);
+        let origin = self.origin(name);
+        self.claim_type(&ty, &origin)?;
         let variants: Vec<String> = values.iter().map(|v| pascal(v)).collect();
         for (i, v) in variants.iter().enumerate() {
             if variants[..i].contains(v) {
@@ -600,26 +716,46 @@ impl<'a> Generator<'a> {
 
     fn object(&mut self, n: &Value, name: &str) -> Res<Out> {
         let ty = pascal(name);
+        let origin = self.origin(name);
+        self.claim_type(&ty, &origin)?;
+        let obj_fn = format!("p_{}_obj", snake(name));
+        self.claim_fn(&obj_fn, &origin)?;
         let mut fields = String::new();
         let mut parse = format!(
-            "fn p_{}_obj(ctx: &mut Ctx, v: Option<&Value>) -> Option<{ty}> {{\n    let m = object(ctx, v)?;\n",
-            snake(name)
+            "fn {obj_fn}(ctx: &mut Ctx, v: Option<&Value>) -> Option<{ty}> {{\n    let m = object(ctx, v)?;\n"
         );
         let mut build = Vec::new();
         let mut keys = Vec::new();
+        let mut used = BTreeSet::new();
         for (i, f) in arr_of(n, "shape", name)?.iter().enumerate() {
             let key = str_of(f, "key", name)?;
-            let out = self.node(field(f, "node", name)?, &format!("{name}{}", pascal(key)))?;
-            let ident = field_ident(key);
+            let node = field(f, "node", name)?;
+            let out = self.node(node, &format!("{name}{}", pascal(key)))?;
+            let ident = field_ident(key, &mut used);
             let _ = write!(fields, "    #[serde(rename = {key:?}");
-            if let Some(skip) = out.skip {
+            if key == "__proto__" {
+                // Zod never writes an own `__proto__` key to its output.
+                fields.push_str(", skip_serializing");
+            } else if let Some(skip) = out.skip {
                 let _ = write!(fields, ", skip_serializing_if = {skip:?}");
             }
             let _ = writeln!(fields, ")]\n    pub {ident}: {},", out.ty);
+            // Zod reads `data[key]`: an absent key named like an `Object.prototype` member is a function
+            // (or, for `__proto__`, an object), not `undefined`.
+            let absent = if PROTOTYPE_MEMBERS.contains(&key) {
+                let received = if key == "__proto__" {
+                    "object"
+                } else {
+                    "function"
+                };
+                let proto = self.proto_expr(node, received, &format!("{name}.{key}"))?;
+                format!("if v.is_none() {{ {proto} }} else {{ {} }}", out.expr)
+            } else {
+                out.expr.clone()
+            };
             let _ = writeln!(
                 parse,
-                "    let f{i} = ctx.key({key:?}, |ctx| {{ let v = m.get({key:?}); {} }});",
-                out.expr
+                "    let f{i} = ctx.key({key:?}, |ctx| {{ let v = m.get({key:?}); {absent} }});"
             );
             build.push(format!("{ident}: f{i}?"));
             keys.push(key);
@@ -633,19 +769,86 @@ impl<'a> Generator<'a> {
         }
         let _ = writeln!(parse, "    Some({ty} {{ {} }})\n}}", build.join(", "));
         self.items.push(format!(
-            "/// `{name}`, generated from the Zod schema.\n#[derive(Debug, Clone, PartialEq, Serialize)]\npub struct {ty} {{\n{fields}}}\n"
+            "/// `{}`, generated from the Zod schema.\n#[derive(Debug, Clone, PartialEq, Serialize)]\npub struct {ty} {{\n{fields}}}\n",
+            doc(name)
         ));
         self.items.push(parse);
         Ok(Out {
-            expr: format!("p_{}_obj(ctx, v)", snake(name)),
+            expr: format!("{obj_fn}(ctx, v)"),
             ty,
             skip: None,
+        })
+    }
+
+    /// What Zod does with `Object.prototype.<key>` (a function; `received` says which) where the schema expects
+    /// the field: an `Option<T>` expression that records the same issue, or an error if it cannot be reproduced.
+    fn proto_expr(&self, node: &Value, received: &str, at: &str) -> Res<String> {
+        let t = str_of(node, "t", at)?;
+        let coerce = node.get("coerce") == Some(&Value::Bool(true));
+        let invalid = |expected: &str| {
+            format!(
+                "{{ ctx.issue({:?}); None }}",
+                format!("Expected {expected}, received {received}")
+            )
+        };
+        Ok(match t {
+            "string" if coerce => {
+                return err(format!(
+                    "{at}: `z.coerce.string()` on a key named like an Object.prototype member cannot be reproduced"
+                ));
+            }
+            "boolean" if coerce => {
+                return err(format!(
+                    "{at}: `z.coerce.boolean()` on a key named like an Object.prototype member cannot be reproduced"
+                ));
+            }
+            "number" if coerce => "{ ctx.issue(\"Expected number, received nan\"); None }".into(),
+            "string" => invalid("string"),
+            "number" => invalid("number"),
+            "boolean" => invalid("boolean"),
+            "object" => invalid("object"),
+            "array" => invalid("array"),
+            "enum" => {
+                let values = str_list(field(node, "values", at)?, at, "enum values")?;
+                let joined = values
+                    .iter()
+                    .map(|v| format!("'{v}'"))
+                    .collect::<Vec<_>>()
+                    .join(" | ");
+                invalid(&joined)
+            }
+            "union" => "{ ctx.issue(\"Invalid input\"); None }".into(),
+            "optional" | "nullable" | "default" => {
+                self.proto_expr(field(node, "inner", at)?, received, at)?
+            }
+            "effects" => match str_of(node, "effect", at)? {
+                "preprocess" => {
+                    return err(format!(
+                        "{at}: a preprocess on a key named like an Object.prototype member cannot be reproduced"
+                    ));
+                }
+                _ => self.proto_expr(field(node, "inner", at)?, received, at)?,
+            },
+            "ref" => {
+                let target = str_of(node, "name", at)?;
+                let def = self
+                    .defs
+                    .get(target)
+                    .ok_or_else(|| Error(format!("{at}: ref `{target}` has no definition")))?;
+                self.proto_expr(def, received, at)?
+            }
+            other => return err(format!("{at}: node type `{other}` is not supported")),
         })
     }
 
     fn effects(&mut self, n: &Value, name: &str) -> Res<Out> {
         let inner = self.node(field(n, "inner", name)?, name)?;
         let hook = str_of(n, "hook", name)?;
+        if !is_ident(hook) {
+            return err(format!(
+                "{name}: the hook name `{hook}` is not a valid Rust identifier"
+            ));
+        }
         match str_of(n, "effect", name)? {
             "refinement" => {
                 self.hooks.push(format!(
@@ -669,15 +872,19 @@ impl<'a> Generator<'a> {
                     .map(str::to_string);
                 let same = out_ty.is_none();
                 let ty = out_ty.unwrap_or_else(|| inner.ty.clone());
+                if self.overrides.get(hook).is_some_and(|o| !o.is_string()) {
+                    return err(format!(
+                        "{name}: the override for `{hook}` must be a string with a Rust type"
+                    ));
+                }
                 self.hooks.push(format!(
                     "pub fn {hook}(value: {}, ctx: &mut Ctx) -> {ty}",
                     inner.ty
                 ));
-                // Zod does not transform a "dirty" value: it returns it as is (if the type changes, it aborts).
-                let dirty = if same { "Some(r)" } else { "None" };
+                // Zod aborts a transform whose input is dirty (`if (!isValid(base)) return INVALID`).
                 Ok(Out {
                     expr: format!(
-                        "{{ let before = ctx.count(); let r = ({})?; if ctx.count() != before {{ {dirty} }} else {{ Some(hooks::{hook}(r, ctx)) }} }}",
+                        "{{ let before = ctx.count(); let r = ({})?; if ctx.count() != before {{ None }} else {{ Some(hooks::{hook}(r, ctx)) }} }}",
                         inner.expr
                     ),
                     ty,
@@ -690,7 +897,7 @@ impl<'a> Generator<'a> {
                 ));
                 Ok(Out {
                     expr: format!(
-                        "{{ let pre = hooks::{hook}(v.cloned(), ctx); let v = pre.as_ref(); {} }}",
+                        "{{ let pre = zodiac_rs::js::Owned::new(hooks::{hook}(v.map(zodiac_rs::js::clone_value), ctx)); let v = pre.as_ref(); {} }}",
                         inner.expr
                     ),
                     ty: inner.ty,
@@ -700,6 +907,100 @@ impl<'a> Generator<'a> {
             other => err(format!("{name}: effect `{other}` is not supported")),
         }
     }
+}
+
+/// A string length check as a `StrCheck` expression. Zod compares the length with the bound as numbers, so the
+/// bound may be negative or fractional; `StrCheck` holds `usize`, so those are rewritten into the equivalent
+/// check (a custom message carries the default text with the original bound). `None` means it can never fail.
+fn length_check(
+    kind: &str,
+    value: f64,
+    message: Option<&str>,
+    subject: &str,
+    unit: &str,
+) -> Option<String> {
+    let shown = zodiac_rs::js::format_number(value);
+    let text = |rel: &str| format!("{subject} must contain {rel} {shown} {unit}(s)");
+    let msg = |rel: &str, exact: bool| match message {
+        Some(m) => format!("Some({m:?})"),
+        None if exact => "None".into(),
+        None => format!("Some({:?})", text(rel)),
+    };
+    let integral = value.fract() == 0.0 && (0.0..1e15).contains(&value);
+    // `len < value`, `len > value`, `len != value` for a `usize` len.
+    match kind {
+        "min" if value <= 0.0 => None,
+        "min" if value >= 1e15 => Some(format!(
+            "StrCheck::Min(usize::MAX, {})",
+            msg("at least", false)
+        )),
+        "max" if value >= 1e15 => None,
+        "min" => Some(format!(
+            "StrCheck::Min({}, {})",
+            value.ceil(),
+            msg("at least", integral)
+        )),
+        "max" if value < 0.0 => Some(format!(
+            "StrCheck::Min(usize::MAX, {})",
+            msg("at most", false)
+        )),
+        "max" => Some(format!(
+            "StrCheck::Max({}, {})",
+            value.floor(),
+            msg("at most", integral)
+        )),
+        _ if integral => Some(format!(
+            "StrCheck::Length({value}, {})",
+            msg("exactly", true)
+        )),
+        _ => Some(format!(
+            "StrCheck::Min(usize::MAX, {})",
+            msg("exactly", false)
+        )),
+    }
+}
+
+/// The hook names of every `transform` in the IR documents.
+fn transform_hooks(node: &Value, out: &mut BTreeSet<String>) {
+    match node {
+        Value::Array(items) => items.iter().for_each(|i| transform_hooks(i, out)),
+        Value::Object(map) => {
+            if map.get("t").and_then(Value::as_str) == Some("effects")
+                && map.get("effect").and_then(Value::as_str) == Some("transform")
+            {
+                if let Some(h) = map.get("hook").and_then(Value::as_str) {
+                    out.insert(h.to_string());
+                }
+            }
+            map.values().for_each(|v| transform_hooks(v, out));
+        }
+        _ => {}
+    }
+}
+
+/// Checks the overrides against the IR: every key must name a `transform` hook and every value must be a
+/// string with a Rust type. [`generate`] ignores unknown overrides; the CLI calls this first.
+///
+/// # Errors
+/// Names the first override that matches no transform (usually a typo) or is not a string.
+pub fn check_overrides(irs: &[Value], options: &Options) -> Res<()> {
+    let mut hooks = BTreeSet::new();
+    for ir in irs {
+        transform_hooks(ir, &mut hooks);
+    }
+    for (key, value) in &options.overrides {
+        if !hooks.contains(key) {
+            return err(format!(
+                "overrides: `{key}` is not the name of a transform hook in the IR"
+            ));
+        }
+        if !value.is_string() {
+            return err(format!(
+                "overrides: the value for `{key}` must be a string with a Rust type"
+            ));
+        }
+    }
+    Ok(())
 }
 
 fn str_list<'a>(v: &'a Value, name: &str, what: &str) -> Res<Vec<&'a str>> {
@@ -718,14 +1019,47 @@ mod tests {
     use super::*;
 
     #[test]
-    fn regex_ascii_like_js() {
+    fn length_bounds_follow_zod_semantics() {
+        assert_eq!(length_check("min", -1.0, None, "String", "character"), None);
         assert_eq!(
-            js_regex(r"^[A-Z0-9]{1,10}$", "u").unwrap(),
-            r"^[A-Z0-9]{1,10}$"
+            length_check("min", 2.5, None, "String", "character").as_deref(),
+            Some("StrCheck::Min(3, Some(\"String must contain at least 2.5 character(s)\"))")
         );
-        assert_eq!(js_regex(r"^\d+\.\d$", "").unwrap(), r"^[0-9]+\.[0-9]$");
-        assert_eq!(js_regex(r"\\d", "").unwrap(), r"\\d");
-        assert!(js_regex("a", "g").is_err());
-        assert!(js_regex("(?=a)", "").is_err());
+        assert_eq!(
+            length_check("max", 2.5, None, "String", "character").as_deref(),
+            Some("StrCheck::Max(2, Some(\"String must contain at most 2.5 character(s)\"))")
+        );
+        assert_eq!(
+            length_check("max", 3.0, None, "String", "character").as_deref(),
+            Some("StrCheck::Max(3, None)")
+        );
+    }
+
+    #[test]
+    fn identifiers_are_valid_and_unique() {
+        let mut used = BTreeSet::new();
+        let names: Vec<String> = [
+            "self", "for", "", "1st", "_", "日本", "ñ", "a-b", "a_b", "fooBar", "foo_bar", "type",
+        ]
+        .iter()
+        .map(|k| field_ident(k, &mut used))
+        .collect();
+        assert_eq!(
+            names,
+            [
+                "self_",
+                "r#for",
+                "field",
+                "f_1st",
+                "field_2",
+                "field_3",
+                "field_4",
+                "a_b",
+                "a_b_2",
+                "foo_bar",
+                "foo_bar_2",
+                "r#type"
+            ]
+        );
     }
 }

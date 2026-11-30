@@ -2,7 +2,7 @@
 use serde_json::{Map, Value};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
-use zodiac_rs_codegen::{Error, Options, format_rust, generate};
+use zodiac_rs_codegen::{Error, Options, check_overrides, format_rust, generate};
 
 const USAGE: &str = "usage: zodiac-rs-codegen --ir <dir> --out <dir> --hooks-path <rust path, e.g. crate::hooks> [--overrides <json>] [--check]";
 
@@ -51,7 +51,15 @@ fn read_json(path: &Path) -> Result<Value, Error> {
 fn run() -> Result<(), Error> {
     let args = parse_args()?;
     let overrides: Map<String, Value> = match &args.overrides {
-        Some(p) => read_json(p)?.as_object().cloned().unwrap_or_default(),
+        Some(p) => match read_json(p)? {
+            Value::Object(m) => m,
+            _ => {
+                return Err(Error(format!(
+                    "{}: the overrides file must be a JSON object",
+                    p.display()
+                )));
+            }
+        },
         None => Map::new(),
     };
     let mut ir_files: Vec<PathBuf> = std::fs::read_dir(&args.ir)
@@ -73,6 +81,7 @@ fn run() -> Result<(), Error> {
         hooks_path: args.hooks_path,
         overrides,
     };
+    check_overrides(&irs, &options)?;
     let files = generate(&irs, &options)?;
     std::fs::create_dir_all(&args.out)
         .map_err(|e| Error(format!("{}: {e}", args.out.display())))?;
