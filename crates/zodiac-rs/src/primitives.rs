@@ -2,7 +2,8 @@
 use crate::{Ctx, js};
 use regex::Regex;
 use serde_json::{Map, Value};
-use std::sync::LazyLock;
+use std::collections::HashMap;
+use std::sync::{Arc, LazyLock, Mutex, PoisonError};
 
 /// Zod's `util.joinValues`: `'a' | 'b'`.
 fn join_values(values: &[&str], separator: &str) -> String {
@@ -44,8 +45,11 @@ pub enum StrCheck {
     Email(Option<&'static str>),
     /// `.uuid()`.
     Uuid(Option<&'static str>),
-    /// `.regex(re)`.
+    /// `.regex(re)` on a pattern translated for code points (a JS regex with the `u` flag).
     Regex(&'static LazyLock<Regex>, Option<&'static str>),
+    /// `.regex(re)` on a pattern translated for UTF-16 code units (a JS regex without the `u` flag): the
+    /// text is matched with each surrogate mapped to its own character, see [`js::utf16_units`].
+    RegexUtf16(&'static LazyLock<Regex>, Option<&'static str>),
     /// `.datetime({ offset, local, precision })`.
     Datetime {
         /// Accept `+HH:MM` offsets as well as `Z`.
@@ -93,7 +97,7 @@ fn is_email(s: &str) -> bool {
 }
 
 /// Zod 3.25's `datetimeRegex`, leap years included. `None` only if `precision` is so large the regex cannot be built.
-fn datetime_regex(offset: bool, local: bool, precision: Option<u32>) -> Option<Regex> {
+fn build_datetime_regex(offset: bool, local: bool, precision: Option<u32>) -> Option<Regex> {
     let date = r"((\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-((0[13578]|1[02])-(0[1-9]|[12]\d|3[01])|(0[469]|11)-(0[1-9]|[12]\d|30)|(02)-(0[1-9]|1\d|2[0-8])))";
     let seconds = match precision {
         Some(0) => r"[0-5]\d".to_string(),
@@ -112,6 +116,19 @@ fn datetime_regex(offset: bool, local: bool, precision: Option<u32>) -> Option<R
     }
     // (?-u): \d is 0-9 only, as in JS.
     Regex::new(&format!(r"(?-u)^{date}T{time}({})$", opts.join("|"))).ok()
+}
+
+type DatetimeKey = (bool, bool, Option<u32>);
+
+/// The datetime regex for these options, built once per combination and shared.
+fn datetime_regex(offset: bool, local: bool, precision: Option<u32>) -> Option<Arc<Regex>> {
+    static CACHE: LazyLock<Mutex<HashMap<DatetimeKey, Option<Arc<Regex>>>>> =
+        LazyLock::new(|| Mutex::new(HashMap::new()));
+    let mut cache = CACHE.lock().unwrap_or_else(PoisonError::into_inner);
+    cache
+        .entry((offset, local, precision))
+        .or_insert_with(|| build_datetime_regex(offset, local, precision).map(Arc::new))
+        .clone()
 }
 
 /// `z.string()` with its checks. `coerce` is `z.coerce.string()` (JS `String(value)`).
@@ -159,6 +176,9 @@ pub fn string(
                 ctx.issue(message(*m, || "Invalid uuid".into()));
             }
             StrCheck::Regex(re, m) if !re.is_match(&s) => {
+                ctx.issue(message(*m, || "Invalid".into()));
+            }
+            StrCheck::RegexUtf16(re, m) if !re.is_match(&js::utf16_units(&s)) => {
                 ctx.issue(message(*m, || "Invalid".into()));
             }
             StrCheck::Datetime {
@@ -363,13 +383,19 @@ pub fn object<'a>(ctx: &mut Ctx, v: Option<&'a Value>) -> Option<&'a Map<String,
     }
 }
 
-/// `.strict()`: unknown keys are a non-fatal issue on the object itself.
+/// `.strict()`: unknown keys are a non-fatal issue on the object itself. They are listed in JS own-property
+/// order: integer-like keys ascending first, then the rest in insertion order.
 pub fn strict(ctx: &mut Ctx, m: &Map<String, Value>, known: &[&str]) {
-    let extra: Vec<&str> = m
-        .keys()
-        .map(String::as_str)
-        .filter(|k| !known.contains(k))
-        .collect();
+    let mut integers: Vec<(u32, &str)> = Vec::new();
+    let mut others: Vec<&str> = Vec::new();
+    for k in m.keys().map(String::as_str).filter(|k| !known.contains(k)) {
+        match js::array_index(k) {
+            Some(i) => integers.push((i, k)),
+            None => others.push(k),
+        }
+    }
+    integers.sort_unstable();
+    let extra: Vec<&str> = integers.into_iter().map(|(_, k)| k).chain(others).collect();
     if !extra.is_empty() {
         ctx.issue(format!(
             "Unrecognized key(s) in object: {}",
@@ -378,15 +404,16 @@ pub fn strict(ctx: &mut Ctx, m: &Map<String, Value>, known: &[&str]) {
     }
 }
 
-/// Length checks of `z.array()`: `(bound, custom message)`.
+/// Length checks of `z.array()`: `(bound, custom message)`. The bound is a number as in Zod (it may be
+/// negative or fractional).
 #[derive(Debug, Default)]
 pub struct ArrayChecks {
     /// `.min(n)`.
-    pub min: Option<(usize, Option<&'static str>)>,
+    pub min: Option<(f64, Option<&'static str>)>,
     /// `.max(n)`.
-    pub max: Option<(usize, Option<&'static str>)>,
+    pub max: Option<(f64, Option<&'static str>)>,
     /// `.length(n)`.
-    pub exact: Option<(usize, Option<&'static str>)>,
+    pub exact: Option<(f64, Option<&'static str>)>,
 }
 
 /// `z.array(item)` with its length checks. Every element is validated (to report all issues);
@@ -401,22 +428,30 @@ pub fn array<T>(
         invalid_type(ctx, "array", v);
         return None;
     };
-    let n = items.len();
-    if let Some((exact, m)) = checks.exact {
-        if n != exact {
-            ctx.issue(message(m, || {
-                format!("Array must contain exactly {exact} element(s)")
-            }));
-        }
+    #[allow(clippy::cast_precision_loss, reason = "a length never reaches 2^53")]
+    let n = items.len() as f64;
+    if let Some((exact, m)) = checks.exact.filter(|(exact, _)| n != *exact) {
+        ctx.issue(message(m, || {
+            format!(
+                "Array must contain exactly {} element(s)",
+                js::format_number(exact)
+            )
+        }));
     }
     if let Some((min, m)) = checks.min.filter(|(min, _)| n < *min) {
         ctx.issue(message(m, || {
-            format!("Array must contain at least {min} element(s)")
+            format!(
+                "Array must contain at least {} element(s)",
+                js::format_number(min)
+            )
         }));
     }
     if let Some((max, m)) = checks.max.filter(|(max, _)| n > *max) {
         ctx.issue(message(m, || {
-            format!("Array must contain at most {max} element(s)")
+            format!(
+                "Array must contain at most {} element(s)",
+                js::format_number(max)
+            )
         }));
     }
     let parsed: Vec<Option<T>> = items
