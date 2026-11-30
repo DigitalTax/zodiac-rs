@@ -70,15 +70,15 @@ printed on every run, a new divergence fails, and a listed one that starts passi
 
 ## Releasing
 
-Releases are automated with [release-plz](https://release-plz.dev):
+Releases are automated with [release-plz](https://release-plz.dev) in `.github/workflows/release-plz.yml`:
 
 1. Every merge to `main` opens or updates a **release PR** with the next version (from the Conventional Commits since
    the last tag: `fix` → patch, `feat` → minor while we are on 0.x, `!`/`BREAKING CHANGE` → minor on 0.x) and the
    CHANGELOG.
 2. Merging the release PR tags `vX.Y.Z`, creates the GitHub release and publishes `zodiac-rs` and `zodiac-rs-codegen`
-   to crates.io (both always share one version).
-3. The GitHub release publishes `@digitaltax/zodiac-rs` to npm with the same version.
+   to crates.io (both always share one version) and `@digitaltax/zodiac-rs` to npm with the same version.
 
-Repository secrets: `CARGO_REGISTRY_TOKEN` (crates.io), `NPM_TOKEN` (npm, automation token) and `RELEASE_PLZ_TOKEN`
-(a GitHub App or fine-grained token with contents and pull-requests write, so release PRs run CI). Without them the
-corresponding step is skipped.
+crates.io uses **trusted publishing**: the crates only accept releases from that workflow running in the `release`
+environment (restricted to `main`), with a short-lived OIDC token; no crates.io token is stored. Repository secrets:
+`NPM_TOKEN` (npm automation token; npm is skipped without it) and, optionally, `RELEASE_PLZ_TOKEN` (a GitHub App or
+fine-grained token with contents and pull-requests write, so release PRs run CI).
