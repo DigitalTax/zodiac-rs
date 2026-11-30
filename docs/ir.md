@@ -17,10 +17,10 @@ Messages are `string | null`: `null` means Zod's default message.
 | `t` | Fields | Rust |
 | --- | --- | --- |
 | `string` | `coerce: bool`, `checks: StringCheck[]` | `String` |
-| `number` | `coerce: bool`, `checks: NumberCheck[]` | `i64` if there is an `int` check, else `f64` |
+| `number` | `coerce: bool`, `checks: NumberCheck[]` | `f64` (also with `int`: Zod accepts `1e20` as an integer) |
 | `boolean` | `coerce: bool` | `bool` |
 | `enum` | `values: string[]` | enum |
-| `literal` | `value` | only valid inside a `union` |
+| `literal` | `value` (string) | only inside a `union`; a standalone `z.literal` is rejected by the exporter |
 | `union` | `options: literal[]` (strings) | enum |
 | `object` | `unknownKeys: "strip" \| "strict"`, `shape: { key, node }[]` | struct |
 | `array` | `item`, `min`, `max`, `exact` (each `{ value, message } \| undefined`) | `Vec<T>` |
@@ -35,8 +35,11 @@ Messages are `string | null`: `null` means Zod's default message.
 
 **NumberCheck** `kind`: `int`/`finite` (`message`), `min`/`max` (`value`, `inclusive`, `message`).
 
-Regexes are translated at generation time: `\d \w \s \b` become their ASCII/JS meaning, and a pattern the Rust
-`regex` crate cannot compile (look-around, backreferences) fails generation.
+Regexes are translated at generation time by a JS-to-Rust translator; see [regex.md](regex.md). A pattern whose
+meaning cannot be reproduced exactly fails generation.
+
+Length bounds (`min`/`max`/`length`) are numbers, as in Zod: they may be negative or fractional, and the generator
+rewrites them into an equivalent check. Bounds and defaults must be finite JSON (the exporter refuses `NaN`).
 
 Generated code per object: `p_<name>_obj` parses fields in shape order, the object aborts if any field aborts,
 `strict` adds an `Unrecognized key(s) in object: 'a', 'b'` issue on the object. Each schema gets

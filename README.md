@@ -61,16 +61,36 @@ module (`hooks::<module>`) to the crate.
 
 - Same data out, same `fieldErrors` keys (`a.0.b`, `root`) and same messages, in the same order, as
   `schema.safeParse` with Zod 3.25's `v3/locales/en.js`.
-- Dirty vs aborted: an object refine runs on a dirty object but not an aborted one; transforms are skipped
-  for dirty values; unions pick first valid, then first dirty, then `"Invalid input"`.
+- Dirty vs aborted: an object refine runs on a dirty object but not an aborted one; a transform whose input is
+  dirty aborts (Zod returns `INVALID`), so refines of its parents do not run; unions pick first valid, then first
+  dirty, then `"Invalid input"`.
 - Absent is not `null`: `.optional().nullable()` becomes `Nullish<T>` (`Absent`, `Null`, `Value`).
 - JS coercion: `Number()`, `String()` and `Boolean()` semantics (`""` is `0`, `"0x10"` is `16`, `"false"` is
   `true`, `["3"]` is `3`).
 - UTF-16 lengths (an emoji counts 2) and JS `trim` (strips U+FEFF, keeps U+0085).
+- Numbers: `Number("0x...")` is rounded once from the exact value, `String(n)` and messages follow ECMAScript
+  `Number::toString` (`1e+21`, `1e-7`, integers above 2^53), JSON is read with `float_roundtrip`.
+- Own-property semantics: unrecognized keys are listed in JS order (integer-like keys ascending, then insertion
+  order) and an absent key named like an `Object.prototype` member (`constructor`, `toString`, ...) reads as a
+  function, as in Zod (`__proto__` is never written to the output).
+- Regexes: a real JS-to-Rust translator (see [docs/regex.md](docs/regex.md)); a pattern whose meaning cannot be
+  reproduced exactly is rejected at generation time with its path, never approximated.
 - Proven by a conformance test on recorded Zod output, not by assumption: you run it on your own schemas.
+- No input aborts the process: nested arrays are walked iteratively (`String([[[...]]])`, preprocess copies).
 
-Known gaps: JS exponent notation in messages (numbers `>= 1e21` or `< 1e-6`), integers above 2^53, and
-`(?i)` regexes with non-ASCII classes (Rust folds Unicode case, JS without `u` does not).
+### Known differences
+
+- Number outputs: a schema with `.int()` yields `f64`, not `i64`, because Zod accepts `1e20` as an integer.
+- The generated crate needs `serde_json` with the `preserve_order` and `float_roundtrip` features (the
+  `zodiac-rs` crate enables them, and Cargo unifies features).
+- `\p{...}` (with `u`) is limited to general categories and uses the Unicode tables of the Rust `regex` crate,
+  which can differ from the Node version you run Zod on for recently assigned characters.
+- Unicode case conversion in `toLowerCase`/`toUpperCase` is Rust's, not V8's (same Unicode data, different
+  releases can differ).
+- `superRefine` hooks cannot be `fatal` (they cannot abort the parse); `z.default(() => value)` functions are
+  evaluated once, at export time; custom error maps are rejected, never exported.
+- Hook functions see JSON values (`serde_json::Value`), not JS values: a `preprocess` on a key named like an
+  `Object.prototype` member is rejected because Zod would hand it a function.
 
 ## Supported Zod features
 
@@ -78,7 +98,7 @@ Known gaps: JS exponent notation in messages (numbers `>= 1e21` or `< 1e-6`), in
 | --- | --- |
 | `z.string()` and `z.coerce.string()` | yes |
 | string `min` `max` `length` `email` `uuid` `regex` `datetime` `startsWith` `endsWith` `trim` `toLowerCase` `toUpperCase` | yes, with custom messages |
-| `z.number()` and `z.coerce.number()` | yes; `int()` yields `i64`, otherwise `f64` |
+| `z.number()` and `z.coerce.number()` | yes, always `f64` (also with `int()`) |
 | number `int` `min` `max` `gt` `gte` `lt` `lte` `positive` `negative` `nonnegative` `nonpositive` `finite` | yes |
 | `z.boolean()` and `z.coerce.boolean()` | yes |
 | `z.enum([...])` | yes (Rust enum) |
@@ -96,8 +116,10 @@ The exporter fails with the schema path instead of exporting something wrong:
 `z.discriminatedUnion`, unions of anything but string literals, a standalone `z.literal`, `z.date`,
 `z.record`, `z.map`, `z.set`, `z.tuple`, `z.intersection`, `z.lazy` (recursive schemas), `z.nativeEnum`,
 `z.bigint`, `z.any`/`z.unknown`, `z.pipe`, `.brand`, `.catch`, `.readonly`, `.passthrough()`, `.catchall()`,
+custom error messages on the schema (`required_error`, `invalid_type_error`, `message`, `errorMap`, `strict(msg)`),
+non-finite `default`/bounds (`NaN`, `Infinity`), `superRefine` with `fatal`,
 `z.string()` checks not listed above (`url`, `cuid`, `ip`, `includes`, ...), `number().multipleOf()`,
-custom error maps and non-English locales. Zod 4 is out of scope.
+non-English locales. Zod 4 is out of scope. Messages given to a check (`.min(1, "msg")`) and to `refine` are fine.
 
 ## Hooks
 
@@ -110,14 +132,15 @@ inner ones first). The generated file lists the exact signatures it needs at the
 pub fn date_range__refine_0(value: &DateRange, ctx: &mut Ctx) {
     if value.from > value.to { ctx.issue_at(&["to"], "to must not be before from"); }
 }
-// transform: skipped for dirty values. If it changes the type, say so in the overrides file
+// transform: aborts when its input is dirty (Zod returns INVALID). If it changes the type, say so in the overrides file
 pub fn list__include__transform_0(value: IncludeEnum, ctx: &mut Ctx) -> bool { value == IncludeEnum::True }
 // preprocess: gets the raw JSON (None = absent) and returns what the schema should see
 pub fn user__nickname__preprocess_0(value: Option<Value>, ctx: &mut Ctx) -> Option<Value> { value }
 ```
 
 The overrides file (`--overrides`) maps a hook name to the Rust type its transform returns:
-`{ "list__include__transform_0": "bool" }`. Without an entry the type does not change. Hook names contain
+`{ "list__include__transform_0": "bool" }`. Without an entry the type does not change. The CLI refuses an
+override that names no transform hook (usually a typo) or a file that is not a JSON object. Hook names contain
 `__`, so add `#![allow(non_snake_case)]` to the hooks module.
 
 ## IR

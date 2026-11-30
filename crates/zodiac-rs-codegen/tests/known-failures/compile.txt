@@ -1,20 +1,2 @@
 // IR the generator accepts but whose Rust does not compile. Contract: generation fails with the schema path,
 // or the code compiles. Format: `codegen.<case> # what happens`. Each line is a finding against the codegen.
-codegen.object keys that are Rust keywords # field_ident only escapes 12 keywords (not `for`, `as`, `async`, `struct`...) and writes `r#self`, which is not a valid raw identifier
-codegen.object key `for` # `pub for: String` is emitted; rustfmt rejects it
-codegen.object key `self` # `pub r#self: String` is emitted; `self`, `super`, `crate`, `Self` cannot be raw identifiers
-codegen.object key that is empty # z.object({ "": ... }) gives `pub : String`
-codegen.object key that starts with a digit # z.object({ "1st": ... }) gives `pub 1st: String`
-codegen.object key `_` # z.object({ _: ... }) gives `pub _: String`
-codegen.object keys only non-ASCII # "日本" and "ñ" both become the field `_`
-codegen.object keys a-b and a_b # both become the field `a_b` (duplicate field)
-codegen.object keys fooBar and foo_bar # both become the field `foo_bar` (duplicate field)
-codegen.nested objects whose type names collide (b_c and bC) # both nested objects become struct `SBC` and fn `p_sbc_obj`
-codegen.nested object type collides with another schema # User.address becomes `UserAddress`, the same name as the schema UserAddress
-codegen.schemas named user and User # both give `p_user` and `parse_user`
-codegen.module named like a keyword # module "type" gives `pub mod type;`
-codegen.module name with a dash # module "my-api" gives `pub mod my-api;`
-codegen.two modules with the same name # two IR files with module "m" give `pub mod m;` twice
-codegen.string min(-1) (Zod accepts it) # z.string().min(-1) gives `StrCheck::Min(-1, ..)` on a usize
-codegen.string max(2.5) (Zod accepts it) # z.string().max(2.5) gives `StrCheck::Max(2.5, ..)` on a usize
-codegen.array min(-1) # z.array(x).min(-1) gives `Some((-1, None))` on a usize

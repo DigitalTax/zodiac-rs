@@ -1,23 +1,2 @@
 // Schemas whose fuzzed inputs (default seed and iterations) differ between Rust and Zod.
 // Format: `adversarial.<Schema> # what Zod does vs what Rust does`. Each line is a finding against the library.
-adversarial.ArrTransformDirty # Zod aborts a transform with a dirty input, so the array refine is skipped; Rust runs it ("refine ran")
-adversarial.ObjTransformDirty # Zod aborts a transform with a dirty input, so the object refine is skipped; Rust runs it ("refine ran")
-adversarial.NumCoerceRadix # Number("0x20000000000001F") rounds the exact value once in JS; Rust folds digit by digit and rounds at every step (1.0059918682460427e21 vs ...29e21)
-adversarial.StrCoerceNumberFormat # String() of numbers >= 1e21, < 1e-6 or integers above 2^53: JS writes "1e+21" / "288230376168550000", Rust writes every digit
-adversarial.StrCoerce # String(-1921607225667685.2) is "...685.2" in JS, "...685.3" in Rust (ties between shortest forms); and serde_json without `float_roundtrip` reads "11.563809821382165" one ULP off
-adversarial.StrCoerceMin # serde_json without `float_roundtrip` reads "11.563809821382165" one ULP off, so String() gives "11.563809821382163"
-adversarial.ObjStrict # unrecognized keys are listed in JS property order by Zod, in sorted (BTreeMap) order by Rust
-adversarial.ObjEmptyStrict # unrecognized keys are listed in JS property order by Zod, in sorted (BTreeMap) order by Rust
-adversarial.ObjProtoKeys # an absent `constructor`/`toString` is the Object.prototype member for Zod ("received function"); absent for Rust
-adversarial.ObjProtoShape # an absent `__proto__` is Object.prototype for Zod ("received object") and is never output; Rust treats it as a plain key
-adversarial.ReAnchorA # /^\A$/ without `u`: JS matches "A", Rust treats \A as an anchor
-adversarial.ReClassAmp # /[a&&b]/: JS matches a, & and b; Rust intersects
-adversarial.ReDot # JS `.` without `u` matches one UTF-16 unit and never \r, U+2028, U+2029; Rust `.` matches any code point but \n
-adversarial.ReNotSpace # \S untranslated: U+FEFF is whitespace in JS, not in Rust; U+0085 the other way round
-adversarial.RePropNoU # /\p{L}/ without `u` is the text "p{L}" in JS, a Unicode class in Rust
-adversarial.ReClassDashDash # /[+--]/: JS matches the range + to - (so ","); Rust reads `--` as class difference
-adversarial.ReClassTilde # /[a~~b]/: JS matches "~"; Rust reads `~~` as symmetric difference
-adversarial.ReIgnoreCase # /[a-z]/i without `u`: JS folds ASCII only, Rust (?i) also matches ſ and the Kelvin sign
-adversarial.ReIgnoreCaseWord # /\w/i without `u`: JS folds ASCII only, Rust (?i) also matches ſ and the Kelvin sign
-adversarial.ReNotBoundary # \B untranslated: JS word characters are ASCII, Rust's are Unicode ("aΣ")
-adversarial.NumIntParse # serde_json without `float_roundtrip` reads 4376191312592897.5 as 4376191312592897, so Rust accepts what Zod rejects ("Expected integer, received float")

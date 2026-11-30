@@ -22,10 +22,11 @@ use serde_json::Value;
 use std::sync::LazyLock;
 use zodiac_rs::*;
 
-/// /^\d{5}$/
+/// /^\\d{5}$/
 #[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating
-static RE_0: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new("^[0-9]{5}$").expect("pattern validated at generation time"));
+static RE_0: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new("\\A[\\x{30}-\\x{39}]{5}\\z").expect("pattern validated at generation time")
+});
 /// `Address`, generated from the Zod schema.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct Address {
@@ -58,7 +59,7 @@ fn p_address_obj(ctx: &mut Ctx, v: Option<&Value>) -> Option<Address> {
             ctx,
             v,
             false,
-            &[StrCheck::Regex(&RE_0, Some("Invalid postal code"))],
+            &[StrCheck::RegexUtf16(&RE_0, Some("Invalid postal code"))],
         )
     });
     strict(ctx, m, &["street", "city", "postalCode"]);
@@ -171,7 +172,10 @@ fn p_create_user_obj(ctx: &mut Ctx, v: Option<&Value>) -> Option<CreateUser> {
         match v {
             None => Some(None),
             Some(_) => ({
-                let pre = hooks::create_user__nickname__preprocess_0(v.cloned(), ctx);
+                let pre = zodiac_rs::js::Owned::new(hooks::create_user__nickname__preprocess_0(
+                    v.map(zodiac_rs::js::clone_value),
+                    ctx,
+                ));
                 let v = pre.as_ref();
                 string(ctx, v, false, &[StrCheck::Min(1, None)])
             })
@@ -184,8 +188,8 @@ fn p_create_user_obj(ctx: &mut Ctx, v: Option<&Value>) -> Option<CreateUser> {
             ctx,
             v,
             &ArrayChecks {
-                min: Some((1, None)),
-                max: Some((3, None)),
+                min: Some((1.0, None)),
+                max: Some((3.0, None)),
                 exact: None,
             },
             |ctx: &mut Ctx, v: Option<&Value>| {
@@ -250,9 +254,9 @@ impl ListUsersQueryIncludeArchived {
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct ListUsersQuery {
     #[serde(rename = "limit")]
-    pub limit: i64,
+    pub limit: f64,
     #[serde(rename = "offset")]
-    pub offset: i64,
+    pub offset: f64,
     #[serde(rename = "role", skip_serializing_if = "Option::is_none")]
     pub role: Option<Role>,
     #[serde(rename = "includeArchived", skip_serializing_if = "Option::is_none")]
@@ -268,7 +272,7 @@ fn p_list_users_query_obj(ctx: &mut Ctx, v: Option<&Value>) -> Option<ListUsersQ
         {
             let d = serde_json::json!(20);
             let v: Option<&Value> = Some(v.unwrap_or(&d));
-            int(
+            number(
                 ctx,
                 v,
                 true,
@@ -293,7 +297,7 @@ fn p_list_users_query_obj(ctx: &mut Ctx, v: Option<&Value>) -> Option<ListUsersQ
         {
             let d = serde_json::json!(0);
             let v: Option<&Value> = Some(v.unwrap_or(&d));
-            int(
+            number(
                 ctx,
                 v,
                 true,

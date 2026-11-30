@@ -46,10 +46,7 @@
                       "message": null
                     }
                   ]
-                },
-                "min": null,
-                "max": null,
-                "exact": null
+                }
               }
             }
           ]
@@ -66,12 +63,13 @@
           "checks": []
         },
         "min": {
-          "value": 2
+          "value": 2,
+          "message": null
         },
         "max": {
-          "value": 4
-        },
-        "exact": null
+          "value": 4,
+          "message": null
+        }
       }
     },
     {
@@ -90,10 +88,7 @@
               "message": null
             }
           ]
-        },
-        "min": null,
-        "max": null,
-        "exact": null
+        }
       }
     },
     {
@@ -111,10 +106,9 @@
             }
           ]
         },
-        "min": null,
-        "max": null,
         "exact": {
-          "value": 2
+          "value": 2,
+          "message": null
         }
       }
     },
@@ -134,17 +128,15 @@
               }
             ]
           },
-          "min": null,
           "max": {
-            "value": 2
-          },
-          "exact": null
+            "value": 2,
+            "message": null
+          }
         },
         "min": {
-          "value": 1
-        },
-        "max": null,
-        "exact": null
+          "value": 1,
+          "message": null
+        }
       }
     },
     {
@@ -158,9 +150,7 @@
         "min": {
           "value": 1,
           "message": "need one"
-        },
-        "max": null,
-        "exact": null
+        }
       }
     },
     {
@@ -185,10 +175,7 @@
               }
             }
           ]
-        },
-        "min": null,
-        "max": null,
-        "exact": null
+        }
       }
     },
     {
@@ -214,10 +201,7 @@
                 }
               ]
             }
-          },
-          "min": null,
-          "max": null,
-          "exact": null
+          }
         }
       }
     },
@@ -681,10 +665,7 @@
                   "t": "number",
                   "coerce": false,
                   "checks": []
-                },
-                "min": null,
-                "max": null,
-                "exact": null
+                }
               }
             }
           }
@@ -782,11 +763,10 @@
                       "coerce": false,
                       "checks": []
                     },
-                    "min": null,
                     "max": {
-                      "value": 2
-                    },
-                    "exact": null
+                      "value": 2,
+                      "message": null
+                    }
                   }
                 }
               ]
@@ -829,10 +809,9 @@
                 ]
               },
               "min": {
-                "value": 1
-              },
-              "max": null,
-              "exact": null
+                "value": 1,
+                "message": null
+              }
             }
           }
         ]
@@ -1156,11 +1135,10 @@
               }
             ]
           },
-          "min": null,
           "max": {
-            "value": 3
-          },
-          "exact": null
+            "value": 3,
+            "message": null
+          }
         }
       }
     },
@@ -1887,10 +1865,7 @@
                 "item": {
                   "t": "ref",
                   "name": "Tag"
-                },
-                "min": null,
-                "max": null,
-                "exact": null
+                }
               }
             }
           }

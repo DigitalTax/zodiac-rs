@@ -257,12 +257,13 @@
                 ]
               },
               "min": {
-                "value": 1
+                "value": 1,
+                "message": null
               },
               "max": {
-                "value": 3
-              },
-              "exact": null
+                "value": 3,
+                "message": null
+              }
             }
           },
           {

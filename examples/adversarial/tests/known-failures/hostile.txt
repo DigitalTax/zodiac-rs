@@ -1,7 +1,2 @@
 // Deeply nested values (100k levels, built in memory; serde_json's parser stops at 128) on a 2 MiB thread.
 // Format: `deep.<case> # what happens`. Each line is a finding: the process aborts instead of returning.
-deep.StrCoerce # js::to_string recurses into nested arrays: stack overflow aborts the process
-deep.NumCoerce # js::to_number goes through js::to_string for arrays: stack overflow aborts the process
-deep.ArrNested items # z.coerce.number() items: same js::to_string recursion, stack overflow
-deep.PreprocessSplit # the generated preprocess call clones the raw input (`v.cloned()`), recursively: stack overflow
-deep.PreprocessAbsent field # the generated preprocess call clones the raw input (`v.cloned()`), recursively: stack overflow

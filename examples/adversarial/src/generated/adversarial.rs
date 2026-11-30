@@ -38,109 +38,135 @@ use zodiac_rs::*;
 
 /// /^(?:cat|dog)s?$/
 #[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating
-static RE_0: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new("^(?:cat|dog)s?$").expect("pattern validated at generation time"));
-/// /^\A$/
+static RE_0: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new("\\A(?:[\\x{63}][\\x{61}][\\x{74}]|[\\x{64}][\\x{6F}][\\x{67}])[\\x{73}]?\\z")
+        .expect("pattern validated at generation time")
+});
+/// /^\\A$/
 #[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating
 static RE_1: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new("^\\A$").expect("pattern validated at generation time"));
-/// /\bcat\b/
+    LazyLock::new(|| Regex::new("\\A[\\x{41}]\\z").expect("pattern validated at generation time"));
+/// /\\bcat\\b/
 #[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating
 static RE_2: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new("(?-u:\\b)cat(?-u:\\b)").expect("pattern validated at generation time")
+    Regex::new("(?-u:\\b)[\\x{63}][\\x{61}][\\x{74}](?-u:\\b)")
+        .expect("pattern validated at generation time")
 });
 /// /^(a+)+$/
 #[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating
-static RE_3: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new("^(a+)+$").expect("pattern validated at generation time"));
+static RE_3: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new("\\A(?:[\\x{61}]+)+\\z").expect("pattern validated at generation time")
+});
 /// /^[a&&b]+$/
 #[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating
-static RE_4: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new("^[a&&b]+$").expect("pattern validated at generation time"));
+static RE_4: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new("\\A[\\x{26}\\x{61}-\\x{62}]+\\z").expect("pattern validated at generation time")
+});
 /// /^[+--]$/
 #[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating
-static RE_5: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new("^[+--]$").expect("pattern validated at generation time"));
-/// /^[\d-z]$/
+static RE_5: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new("\\A[\\x{2B}-\\x{2D}]\\z").expect("pattern validated at generation time")
+});
+/// /^[\\d-z]$/
 #[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating
-static RE_6: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new("^[[0-9]-z]$").expect("pattern validated at generation time"));
+static RE_6: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new("\\A[\\x{2D}\\x{30}-\\x{39}\\x{7A}]\\z")
+        .expect("pattern validated at generation time")
+});
 /// /^[a~~b]$/
 #[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating
-static RE_7: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new("^[a~~b]$").expect("pattern validated at generation time"));
-/// /^[\w-]+$/
+static RE_7: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new("\\A[\\x{61}-\\x{62}\\x{7E}]\\z").expect("pattern validated at generation time")
+});
+/// /^[\\w-]+$/
 #[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating
 static RE_8: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new("^[[0-9A-Za-z_]-]+$").expect("pattern validated at generation time")
+    Regex::new("\\A[\\x{2D}\\x{30}-\\x{39}\\x{41}-\\x{5A}\\x{5F}\\x{61}-\\x{7A}]+\\z")
+        .expect("pattern validated at generation time")
 });
-/// /^\d+$/
+/// /^\\d+$/
 #[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating
-static RE_9: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new("^[0-9]+$").expect("pattern validated at generation time"));
+static RE_9: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new("\\A[\\x{30}-\\x{39}]+\\z").expect("pattern validated at generation time")
+});
 /// /^ab$/
 #[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating
-static RE_10: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new("^ab$").expect("pattern validated at generation time"));
+static RE_10: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new("\\A[\\x{61}][\\x{62}]\\z").expect("pattern validated at generation time")
+});
 /// /^a.b$/
 #[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating
-static RE_11: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new("^a.b$").expect("pattern validated at generation time"));
+static RE_11: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new("\\A[\\x{61}][\\x{0}-\\x{9}\\x{B}-\\x{C}\\x{E}-\\x{2027}\\x{202A}-\\x{D7FF}\\x{F0000}-\\x{F07FF}\\x{E000}-\\x{FFFF}][\\x{62}]\\z").expect("pattern validated at generation time")
+});
 /// /^.$/
 #[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating
-static RE_12: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new("^.$").expect("pattern validated at generation time"));
+static RE_12: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new("\\A[\\x{0}-\\x{9}\\x{B}-\\x{C}\\x{E}-\\x{2027}\\x{202A}-\\x{D7FF}\\x{F0000}-\\x{F07FF}\\x{E000}-\\x{FFFF}]\\z").expect("pattern validated at generation time")
+});
 /// /^.$/u
 #[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating
-static RE_13: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new("^.$").expect("pattern validated at generation time"));
+static RE_13: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new("\\A[\\x{0}-\\x{9}\\x{B}-\\x{C}\\x{E}-\\x{2027}\\x{202A}-\\x{D7FF}\\x{E000}-\\x{10FFFF}]\\z").expect("pattern validated at generation time")
+});
 /// /^[a-z]+$/i
 #[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating
-static RE_14: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new("(?i)^[a-z]+$").expect("pattern validated at generation time"));
+static RE_14: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new("\\A[\\x{41}-\\x{5A}\\x{61}-\\x{7A}]+\\z")
+        .expect("pattern validated at generation time")
+});
 /// /^[a-z]+$/iu
 #[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating
-static RE_15: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new("(?i)^[a-z]+$").expect("pattern validated at generation time"));
-/// /^\w+$/i
+static RE_15: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new("(?i)\\A[\\x{61}-\\x{7A}]+\\z").expect("pattern validated at generation time")
+});
+/// /^\\w+$/i
 #[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating
 static RE_16: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new("(?i)^[0-9A-Za-z_]+$").expect("pattern validated at generation time")
+    Regex::new("\\A[\\x{30}-\\x{39}\\x{41}-\\x{5A}\\x{5F}\\x{61}-\\x{7A}]+\\z")
+        .expect("pattern validated at generation time")
 });
-/// /^a\B.$/
+/// /^a\\B.$/
 #[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating
-static RE_17: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new("^a\\B.$").expect("pattern validated at generation time"));
-/// /^\S+$/
+static RE_17: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new("\\A[\\x{61}](?-u:\\B)[\\x{0}-\\x{9}\\x{B}-\\x{C}\\x{E}-\\x{2027}\\x{202A}-\\x{D7FF}\\x{F0000}-\\x{F07FF}\\x{E000}-\\x{FFFF}]\\z").expect("pattern validated at generation time")
+});
+/// /^\\S+$/
 #[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating
-static RE_18: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new("^\\S+$").expect("pattern validated at generation time"));
-/// /^\p{L}$/
+static RE_18: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new("\\A[\\x{0}-\\x{8}\\x{E}-\\x{1F}\\x{21}-\\x{9F}\\x{A1}-\\x{167F}\\x{1681}-\\x{1FFF}\\x{200B}-\\x{2027}\\x{202A}-\\x{202E}\\x{2030}-\\x{205E}\\x{2060}-\\x{2FFF}\\x{3001}-\\x{D7FF}\\x{F0000}-\\x{F07FF}\\x{E000}-\\x{FEFE}\\x{FF00}-\\x{FFFF}]+\\z").expect("pattern validated at generation time")
+});
+/// /^\\p{L}$/
 #[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating
-static RE_19: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new("^\\p{L}$").expect("pattern validated at generation time"));
-/// /^\p{L}+$/u
+static RE_19: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new("\\A[\\x{70}][\\x{7B}][\\x{4C}][\\x{7D}]\\z")
+        .expect("pattern validated at generation time")
+});
+/// /^\\p{L}+$/u
 #[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating
 static RE_20: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new("^\\p{L}+$").expect("pattern validated at generation time"));
-/// /^https?:\/\/\S+$/
+    LazyLock::new(|| Regex::new("\\A\\p{L}+\\z").expect("pattern validated at generation time"));
+/// /^https?:\\/\\/\\S+$/
 #[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating
 static RE_21: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new("^https?:\\/\\/\\S+$").expect("pattern validated at generation time")
+    Regex::new("\\A[\\x{68}][\\x{74}][\\x{74}][\\x{70}][\\x{73}]?[\\x{3A}][\\x{2F}][\\x{2F}][\\x{0}-\\x{8}\\x{E}-\\x{1F}\\x{21}-\\x{9F}\\x{A1}-\\x{167F}\\x{1681}-\\x{1FFF}\\x{200B}-\\x{2027}\\x{202A}-\\x{202E}\\x{2030}-\\x{205E}\\x{2060}-\\x{2FFF}\\x{3001}-\\x{D7FF}\\x{F0000}-\\x{F07FF}\\x{E000}-\\x{FEFE}\\x{FF00}-\\x{FFFF}]+\\z").expect("pattern validated at generation time")
 });
-/// /^\s+$/
+/// /^\\s+$/
 #[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating
 static RE_22: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new("^[\\t\\n\\v\\f\\r \\u{a0}\\u{1680}\\u{2000}-\\u{200a}\\u{2028}\\u{2029}\\u{202f}\\u{205f}\\u{3000}\\u{feff}]+$").expect("pattern validated at generation time")
+    Regex::new("\\A[\\x{9}-\\x{D}\\x{20}\\x{A0}\\x{1680}\\x{2000}-\\x{200A}\\x{2028}-\\x{2029}\\x{202F}\\x{205F}\\x{3000}\\x{FEFF}]+\\z").expect("pattern validated at generation time")
 });
-/// /^\u{2}$/
+/// /^\\u{2}$/
 #[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating
-static RE_23: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new("^\\u{2}$").expect("pattern validated at generation time"));
-/// /^\w+$/
+static RE_23: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new("\\A[\\x{75}]{2}\\z").expect("pattern validated at generation time")
+});
+/// /^\\w+$/
 #[allow(clippy::expect_used)] // validated by zodiac-rs-codegen when generating
-static RE_24: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new("^[0-9A-Za-z_]+$").expect("pattern validated at generation time"));
+static RE_24: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new("\\A[\\x{30}-\\x{39}\\x{41}-\\x{5A}\\x{5F}\\x{61}-\\x{7A}]+\\z")
+        .expect("pattern validated at generation time")
+});
 fn p_tag(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
     {
         let r = (string(ctx, v, false, &[StrCheck::Trim, StrCheck::Min(1, None)]))?;
@@ -153,7 +179,7 @@ fn p_tag(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct ArrAbortRefine {
     #[serde(rename = "items")]
-    pub items: Vec<i64>,
+    pub items: Vec<f64>,
 }
 
 fn p_arr_abort_refine_obj(ctx: &mut Ctx, v: Option<&Value>) -> Option<ArrAbortRefine> {
@@ -168,7 +194,7 @@ fn p_arr_abort_refine_obj(ctx: &mut Ctx, v: Option<&Value>) -> Option<ArrAbortRe
                 max: None,
                 exact: None,
             },
-            |ctx: &mut Ctx, v: Option<&Value>| int(ctx, v, false, &[NumCheck::Int(None)]),
+            |ctx: &mut Ctx, v: Option<&Value>| number(ctx, v, false, &[NumCheck::Int(None)]),
         )
     });
     Some(ArrAbortRefine { items: f0? })
@@ -187,8 +213,8 @@ fn p_arr_bounds(ctx: &mut Ctx, v: Option<&Value>) -> Option<Vec<f64>> {
         ctx,
         v,
         &ArrayChecks {
-            min: Some((2, None)),
-            max: Some((4, None)),
+            min: Some((2.0, None)),
+            max: Some((4.0, None)),
             exact: None,
         },
         |ctx: &mut Ctx, v: Option<&Value>| number(ctx, v, false, &[]),
@@ -227,18 +253,18 @@ fn p_arr_length(ctx: &mut Ctx, v: Option<&Value>) -> Option<Vec<String>> {
         &ArrayChecks {
             min: None,
             max: None,
-            exact: Some((2, None)),
+            exact: Some((2.0, None)),
         },
         |ctx: &mut Ctx, v: Option<&Value>| string(ctx, v, false, &[StrCheck::Min(2, None)]),
     )
 }
 
-fn p_arr_nested(ctx: &mut Ctx, v: Option<&Value>) -> Option<Vec<Vec<i64>>> {
+fn p_arr_nested(ctx: &mut Ctx, v: Option<&Value>) -> Option<Vec<Vec<f64>>> {
     array(
         ctx,
         v,
         &ArrayChecks {
-            min: Some((1, None)),
+            min: Some((1.0, None)),
             max: None,
             exact: None,
         },
@@ -248,10 +274,10 @@ fn p_arr_nested(ctx: &mut Ctx, v: Option<&Value>) -> Option<Vec<Vec<i64>>> {
                 v,
                 &ArrayChecks {
                     min: None,
-                    max: Some((2, None)),
+                    max: Some((2.0, None)),
                     exact: None,
                 },
-                |ctx: &mut Ctx, v: Option<&Value>| int(ctx, v, true, &[NumCheck::Int(None)]),
+                |ctx: &mut Ctx, v: Option<&Value>| number(ctx, v, true, &[NumCheck::Int(None)]),
             )
         },
     )
@@ -262,7 +288,7 @@ fn p_arr_non_empty(ctx: &mut Ctx, v: Option<&Value>) -> Option<Vec<bool>> {
         ctx,
         v,
         &ArrayChecks {
-            min: Some((1, Some("need one"))),
+            min: Some((1.0, Some("need one"))),
             max: None,
             exact: None,
         },
@@ -274,14 +300,14 @@ fn p_arr_non_empty(ctx: &mut Ctx, v: Option<&Value>) -> Option<Vec<bool>> {
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct ArrOfObjectsItem {
     #[serde(rename = "x")]
-    pub x: i64,
+    pub x: f64,
 }
 
 fn p_arr_of_objects_item_obj(ctx: &mut Ctx, v: Option<&Value>) -> Option<ArrOfObjectsItem> {
     let m = object(ctx, v)?;
     let f0 = ctx.key("x", |ctx| {
         let v = m.get("x");
-        int(ctx, v, false, &[NumCheck::Int(None)])
+        number(ctx, v, false, &[NumCheck::Int(None)])
     });
     Some(ArrOfObjectsItem { x: f0? })
 }
@@ -313,7 +339,7 @@ fn p_arr_transform_dirty(ctx: &mut Ctx, v: Option<&Value>) -> Option<Vec<String>
                 let before = ctx.count();
                 let r = (string(ctx, v, false, &[StrCheck::Min(2, None)]))?;
                 if ctx.count() != before {
-                    Some(r)
+                    None
                 } else {
                     Some(hooks::arr_transform_dirty__item__transform_0(r, ctx))
                 }
@@ -489,8 +515,8 @@ fn p_num_coerce_finite(ctx: &mut Ctx, v: Option<&Value>) -> Option<f64> {
     number(ctx, v, true, &[NumCheck::Finite(None)])
 }
 
-fn p_num_coerce_int(ctx: &mut Ctx, v: Option<&Value>) -> Option<i64> {
-    int(
+fn p_num_coerce_int(ctx: &mut Ctx, v: Option<&Value>) -> Option<f64> {
+    number(
         ctx,
         v,
         true,
@@ -518,8 +544,8 @@ fn p_num_coerce(ctx: &mut Ctx, v: Option<&Value>) -> Option<f64> {
     number(ctx, v, true, &[])
 }
 
-fn p_num_custom_msg(ctx: &mut Ctx, v: Option<&Value>) -> Option<i64> {
-    int(
+fn p_num_custom_msg(ctx: &mut Ctx, v: Option<&Value>) -> Option<f64> {
+    number(
         ctx,
         v,
         false,
@@ -603,16 +629,16 @@ fn p_num_gte_lt(ctx: &mut Ctx, v: Option<&Value>) -> Option<f64> {
     )
 }
 
-fn p_num_int_parse(ctx: &mut Ctx, v: Option<&Value>) -> Option<i64> {
-    int(ctx, v, false, &[NumCheck::Int(None)])
+fn p_num_int_parse(ctx: &mut Ctx, v: Option<&Value>) -> Option<f64> {
+    number(ctx, v, false, &[NumCheck::Int(None)])
 }
 
-fn p_num_int(ctx: &mut Ctx, v: Option<&Value>) -> Option<i64> {
-    int(ctx, v, false, &[NumCheck::Int(None)])
+fn p_num_int(ctx: &mut Ctx, v: Option<&Value>) -> Option<f64> {
+    number(ctx, v, false, &[NumCheck::Int(None)])
 }
 
-fn p_num_max_then_int(ctx: &mut Ctx, v: Option<&Value>) -> Option<i64> {
-    int(
+fn p_num_max_then_int(ctx: &mut Ctx, v: Option<&Value>) -> Option<f64> {
+    number(
         ctx,
         v,
         false,
@@ -845,7 +871,7 @@ fn p_obj_nested_user_obj(ctx: &mut Ctx, v: Option<&Value>) -> Option<ObjNestedUs
             v,
             &ArrayChecks {
                 min: None,
-                max: Some((2, None)),
+                max: Some((2.0, None)),
                 exact: None,
             },
             |ctx: &mut Ctx, v: Option<&Value>| string(ctx, v, false, &[]),
@@ -915,7 +941,7 @@ fn p_obj_nested_obj(ctx: &mut Ctx, v: Option<&Value>) -> Option<ObjNested> {
             ctx,
             v,
             &ArrayChecks {
-                min: Some((1, None)),
+                min: Some((1.0, None)),
                 max: None,
                 exact: None,
             },
@@ -1042,16 +1068,30 @@ fn p_obj_proto_keys_obj(ctx: &mut Ctx, v: Option<&Value>) -> Option<ObjProtoKeys
     let m = object(ctx, v)?;
     let f0 = ctx.key("constructor", |ctx| {
         let v = m.get("constructor");
-        match v {
-            None => Some(None),
-            Some(_) => (string(ctx, v, false, &[])).map(Some),
+        if v.is_none() {
+            {
+                ctx.issue("Expected string, received function");
+                None
+            }
+        } else {
+            match v {
+                None => Some(None),
+                Some(_) => (string(ctx, v, false, &[])).map(Some),
+            }
         }
     });
     let f1 = ctx.key("toString", |ctx| {
         let v = m.get("toString");
-        match v {
-            None => Some(None),
-            Some(_) => (string(ctx, v, false, &[])).map(Some),
+        if v.is_none() {
+            {
+                ctx.issue("Expected string, received function");
+                None
+            }
+        } else {
+            match v {
+                None => Some(None),
+                Some(_) => (string(ctx, v, false, &[])).map(Some),
+            }
         }
     });
     Some(ObjProtoKeys {
@@ -1067,7 +1107,7 @@ fn p_obj_proto_keys(ctx: &mut Ctx, v: Option<&Value>) -> Option<ObjProtoKeys> {
 /// `ObjProtoShape`, generated from the Zod schema.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct ObjProtoShape {
-    #[serde(rename = "__proto__", skip_serializing_if = "Option::is_none")]
+    #[serde(rename = "__proto__", skip_serializing)]
     pub __proto__: Option<String>,
     #[serde(rename = "x")]
     pub x: f64,
@@ -1077,9 +1117,16 @@ fn p_obj_proto_shape_obj(ctx: &mut Ctx, v: Option<&Value>) -> Option<ObjProtoSha
     let m = object(ctx, v)?;
     let f0 = ctx.key("__proto__", |ctx| {
         let v = m.get("__proto__");
-        match v {
-            None => Some(None),
-            Some(_) => (string(ctx, v, false, &[])).map(Some),
+        if v.is_none() {
+            {
+                ctx.issue("Expected string, received object");
+                None
+            }
+        } else {
+            match v {
+                None => Some(None),
+                Some(_) => (string(ctx, v, false, &[])).map(Some),
+            }
         }
     });
     let f1 = ctx.key("x", |ctx| {
@@ -1194,7 +1241,7 @@ fn p_obj_transform_dirty_obj(ctx: &mut Ctx, v: Option<&Value>) -> Option<ObjTran
             let before = ctx.count();
             let r = (string(ctx, v, false, &[StrCheck::Min(3, None)]))?;
             if ctx.count() != before {
-                Some(r)
+                None
             } else {
                 Some(hooks::obj_transform_dirty__a__transform_0(r, ctx))
             }
@@ -1223,7 +1270,10 @@ fn p_preprocess_absent_obj(ctx: &mut Ctx, v: Option<&Value>) -> Option<Preproces
     let f0 = ctx.key("a", |ctx| {
         let v = m.get("a");
         {
-            let pre = hooks::preprocess_absent__a__preprocess_0(v.cloned(), ctx);
+            let pre = zodiac_rs::js::Owned::new(hooks::preprocess_absent__a__preprocess_0(
+                v.map(zodiac_rs::js::clone_value),
+                ctx,
+            ));
             let v = pre.as_ref();
             string(ctx, v, false, &[])
         }
@@ -1237,14 +1287,17 @@ fn p_preprocess_absent(ctx: &mut Ctx, v: Option<&Value>) -> Option<PreprocessAbs
 
 fn p_preprocess_split(ctx: &mut Ctx, v: Option<&Value>) -> Option<Vec<String>> {
     {
-        let pre = hooks::preprocess_split__preprocess_0(v.cloned(), ctx);
+        let pre = zodiac_rs::js::Owned::new(hooks::preprocess_split__preprocess_0(
+            v.map(zodiac_rs::js::clone_value),
+            ctx,
+        ));
         let v = pre.as_ref();
         array(
             ctx,
             v,
             &ArrayChecks {
                 min: None,
-                max: Some((3, None)),
+                max: Some((3.0, None)),
                 exact: None,
             },
             |ctx: &mut Ctx, v: Option<&Value>| string(ctx, v, false, &[StrCheck::Min(1, None)]),
@@ -1253,55 +1306,60 @@ fn p_preprocess_split(ctx: &mut Ctx, v: Option<&Value>) -> Option<Vec<String>> {
 }
 
 fn p_re_alternation(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
-    string(ctx, v, false, &[StrCheck::Regex(&RE_0, Some("pets only"))])
+    string(
+        ctx,
+        v,
+        false,
+        &[StrCheck::RegexUtf16(&RE_0, Some("pets only"))],
+    )
 }
 
 fn p_re_anchor_a(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
-    string(ctx, v, false, &[StrCheck::Regex(&RE_1, None)])
+    string(ctx, v, false, &[StrCheck::RegexUtf16(&RE_1, None)])
 }
 
 fn p_re_boundary(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
-    string(ctx, v, false, &[StrCheck::Regex(&RE_2, None)])
+    string(ctx, v, false, &[StrCheck::RegexUtf16(&RE_2, None)])
 }
 
 fn p_re_catastrophic(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
-    string(ctx, v, false, &[StrCheck::Regex(&RE_3, None)])
+    string(ctx, v, false, &[StrCheck::RegexUtf16(&RE_3, None)])
 }
 
 fn p_re_class_amp(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
-    string(ctx, v, false, &[StrCheck::Regex(&RE_4, None)])
+    string(ctx, v, false, &[StrCheck::RegexUtf16(&RE_4, None)])
 }
 
 fn p_re_class_dash_dash(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
-    string(ctx, v, false, &[StrCheck::Regex(&RE_5, None)])
+    string(ctx, v, false, &[StrCheck::RegexUtf16(&RE_5, None)])
 }
 
 fn p_re_class_digit_dash(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
-    string(ctx, v, false, &[StrCheck::Regex(&RE_6, None)])
+    string(ctx, v, false, &[StrCheck::RegexUtf16(&RE_6, None)])
 }
 
 fn p_re_class_tilde(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
-    string(ctx, v, false, &[StrCheck::Regex(&RE_7, None)])
+    string(ctx, v, false, &[StrCheck::RegexUtf16(&RE_7, None)])
 }
 
 fn p_re_class_word_dash(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
-    string(ctx, v, false, &[StrCheck::Regex(&RE_8, None)])
+    string(ctx, v, false, &[StrCheck::RegexUtf16(&RE_8, None)])
 }
 
 fn p_re_digits(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
-    string(ctx, v, false, &[StrCheck::Regex(&RE_9, None)])
+    string(ctx, v, false, &[StrCheck::RegexUtf16(&RE_9, None)])
 }
 
 fn p_re_dollar(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
-    string(ctx, v, false, &[StrCheck::Regex(&RE_10, None)])
+    string(ctx, v, false, &[StrCheck::RegexUtf16(&RE_10, None)])
 }
 
 fn p_re_dot_middle(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
-    string(ctx, v, false, &[StrCheck::Regex(&RE_11, None)])
+    string(ctx, v, false, &[StrCheck::RegexUtf16(&RE_11, None)])
 }
 
 fn p_re_dot(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
-    string(ctx, v, false, &[StrCheck::Regex(&RE_12, None)])
+    string(ctx, v, false, &[StrCheck::RegexUtf16(&RE_12, None)])
 }
 
 fn p_re_dot_u(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
@@ -1309,7 +1367,7 @@ fn p_re_dot_u(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
 }
 
 fn p_re_ignore_case(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
-    string(ctx, v, false, &[StrCheck::Regex(&RE_14, None)])
+    string(ctx, v, false, &[StrCheck::RegexUtf16(&RE_14, None)])
 }
 
 fn p_re_ignore_case_u(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
@@ -1317,19 +1375,19 @@ fn p_re_ignore_case_u(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
 }
 
 fn p_re_ignore_case_word(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
-    string(ctx, v, false, &[StrCheck::Regex(&RE_16, None)])
+    string(ctx, v, false, &[StrCheck::RegexUtf16(&RE_16, None)])
 }
 
 fn p_re_not_boundary(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
-    string(ctx, v, false, &[StrCheck::Regex(&RE_17, None)])
+    string(ctx, v, false, &[StrCheck::RegexUtf16(&RE_17, None)])
 }
 
 fn p_re_not_space(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
-    string(ctx, v, false, &[StrCheck::Regex(&RE_18, None)])
+    string(ctx, v, false, &[StrCheck::RegexUtf16(&RE_18, None)])
 }
 
 fn p_re_prop_no_u(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
-    string(ctx, v, false, &[StrCheck::Regex(&RE_19, None)])
+    string(ctx, v, false, &[StrCheck::RegexUtf16(&RE_19, None)])
 }
 
 fn p_re_prop_u(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
@@ -1337,19 +1395,19 @@ fn p_re_prop_u(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
 }
 
 fn p_re_slash(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
-    string(ctx, v, false, &[StrCheck::Regex(&RE_21, None)])
+    string(ctx, v, false, &[StrCheck::RegexUtf16(&RE_21, None)])
 }
 
 fn p_re_space(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
-    string(ctx, v, false, &[StrCheck::Regex(&RE_22, None)])
+    string(ctx, v, false, &[StrCheck::RegexUtf16(&RE_22, None)])
 }
 
 fn p_re_ubrace(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
-    string(ctx, v, false, &[StrCheck::Regex(&RE_23, None)])
+    string(ctx, v, false, &[StrCheck::RegexUtf16(&RE_23, None)])
 }
 
 fn p_re_word(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
-    string(ctx, v, false, &[StrCheck::Regex(&RE_24, None)])
+    string(ctx, v, false, &[StrCheck::RegexUtf16(&RE_24, None)])
 }
 
 fn p_refine_chain(ctx: &mut Ctx, v: Option<&Value>) -> Option<String> {
@@ -1738,7 +1796,7 @@ pub fn parse_arr_length(input: &Value) -> Result<Vec<String>, Errors> {
 }
 
 /// Validates a `ArrNested` like `ArrNested.safeParse` in Node.
-pub fn parse_arr_nested(input: &Value) -> Result<Vec<Vec<i64>>, Errors> {
+pub fn parse_arr_nested(input: &Value) -> Result<Vec<Vec<f64>>, Errors> {
     let mut ctx = Ctx::new();
     let out = p_arr_nested(&mut ctx, Some(input));
     ctx.finish(out)
@@ -1843,7 +1901,7 @@ pub fn parse_num_coerce_finite(input: &Value) -> Result<f64, Errors> {
 }
 
 /// Validates a `NumCoerceInt` like `NumCoerceInt.safeParse` in Node.
-pub fn parse_num_coerce_int(input: &Value) -> Result<i64, Errors> {
+pub fn parse_num_coerce_int(input: &Value) -> Result<f64, Errors> {
     let mut ctx = Ctx::new();
     let out = p_num_coerce_int(&mut ctx, Some(input));
     ctx.finish(out)
@@ -1864,7 +1922,7 @@ pub fn parse_num_coerce(input: &Value) -> Result<f64, Errors> {
 }
 
 /// Validates a `NumCustomMsg` like `NumCustomMsg.safeParse` in Node.
-pub fn parse_num_custom_msg(input: &Value) -> Result<i64, Errors> {
+pub fn parse_num_custom_msg(input: &Value) -> Result<f64, Errors> {
     let mut ctx = Ctx::new();
     let out = p_num_custom_msg(&mut ctx, Some(input));
     ctx.finish(out)
@@ -1899,21 +1957,21 @@ pub fn parse_num_gte_lt(input: &Value) -> Result<f64, Errors> {
 }
 
 /// Validates a `NumIntParse` like `NumIntParse.safeParse` in Node.
-pub fn parse_num_int_parse(input: &Value) -> Result<i64, Errors> {
+pub fn parse_num_int_parse(input: &Value) -> Result<f64, Errors> {
     let mut ctx = Ctx::new();
     let out = p_num_int_parse(&mut ctx, Some(input));
     ctx.finish(out)
 }
 
 /// Validates a `NumInt` like `NumInt.safeParse` in Node.
-pub fn parse_num_int(input: &Value) -> Result<i64, Errors> {
+pub fn parse_num_int(input: &Value) -> Result<f64, Errors> {
     let mut ctx = Ctx::new();
     let out = p_num_int(&mut ctx, Some(input));
     ctx.finish(out)
 }
 
 /// Validates a `NumMaxThenInt` like `NumMaxThenInt.safeParse` in Node.
-pub fn parse_num_max_then_int(input: &Value) -> Result<i64, Errors> {
+pub fn parse_num_max_then_int(input: &Value) -> Result<f64, Errors> {
     let mut ctx = Ctx::new();
     let out = p_num_max_then_int(&mut ctx, Some(input));
     ctx.finish(out)
