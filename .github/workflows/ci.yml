@@ -1,0 +1,55 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+env:
+  CARGO_TERM_COLOR: always
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @digitaltax/zodiac-rs build
+      - run: pnpm --filter @digitaltax/zodiac-rs typecheck
+      - run: pnpm --filter @digitaltax/zodiac-rs test
+  example:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @digitaltax/zodiac-rs build
+      - name: Export Zod schemas to IR and record expected outputs
+        run: pnpm --filter zodiac-rs-example-basic export
+      - name: Generated Rust is up to date
+        run: cargo run -q -p zodiac-rs-codegen -- --ir examples/basic/ir --out examples/basic/src/generated --hooks-path crate::hooks --overrides examples/basic/overrides.json --check
+      - name: Rust matches Zod
+        run: cargo test -p zodiac-rs-example-basic
+      - name: Recorded files are committed
+        run: git diff --exit-code examples/basic
