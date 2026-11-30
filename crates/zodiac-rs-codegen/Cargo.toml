@@ -1,0 +1,19 @@
+[package]
+name = "zodiac-rs-codegen"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Generates Rust structs and zodiac-rs validation code from the JSON IR exported from Zod schemas."
+readme = "../../README.md"
+keywords = ["zod", "codegen", "validation", "schema", "json"]
+categories = ["development-tools", "command-line-utilities"]
+
+[dependencies]
+regex = "1"
+serde_json = "1"
+
+[lints]
+workspace = true
