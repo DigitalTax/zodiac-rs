@@ -3,6 +3,18 @@
 Thanks for helping. Everything (code, comments, docs, commits) is in English; commits follow Conventional
 Commits (`fix(runtime): ...`, `feat(codegen): ...`).
 
+
+## Workflow: issue → development → PR → release
+
+Every change starts from an **issue** that states the problem and when it is done. Work happens on a branch named
+after it (`fix/12-short-name`), the pull request links it with `Closes #12`, CI must be green, and it is squash-merged.
+release-plz then opens the release PR; merging that one publishes. The only PRs without an issue are the automated
+ones (Dependabot and release-plz).
+
+Behaviour changes need conformance cases recorded from real Zod. Tests are written by someone other than the author of
+the change whenever possible, and they try to break it (edge cases, hostile input, differential checks against Zod),
+not only to confirm it.
+
 ## Setup
 
 Rust (stable, edition 2024), Node 20+, pnpm 11.
