@@ -515,8 +515,8 @@ fn p_num_coerce_finite(ctx: &mut Ctx, v: Option<&Value>) -> Option<f64> {
     number(ctx, v, true, &[NumCheck::Finite(None)])
 }
 
-fn p_num_coerce_int(ctx: &mut Ctx, v: Option<&Value>) -> Option<f64> {
-    number(
+fn p_num_coerce_int(ctx: &mut Ctx, v: Option<&Value>) -> Option<i64> {
+    int(
         ctx,
         v,
         true,
@@ -544,8 +544,8 @@ fn p_num_coerce(ctx: &mut Ctx, v: Option<&Value>) -> Option<f64> {
     number(ctx, v, true, &[])
 }
 
-fn p_num_custom_msg(ctx: &mut Ctx, v: Option<&Value>) -> Option<f64> {
-    number(
+fn p_num_custom_msg(ctx: &mut Ctx, v: Option<&Value>) -> Option<i64> {
+    int(
         ctx,
         v,
         false,
@@ -1901,7 +1901,7 @@ pub fn parse_num_coerce_finite(input: &Value) -> Result<f64, Errors> {
 }
 
 /// Validates a `NumCoerceInt` like `NumCoerceInt.safeParse` in Node.
-pub fn parse_num_coerce_int(input: &Value) -> Result<f64, Errors> {
+pub fn parse_num_coerce_int(input: &Value) -> Result<i64, Errors> {
     let mut ctx = Ctx::new();
     let out = p_num_coerce_int(&mut ctx, Some(input));
     ctx.finish(out)
@@ -1922,7 +1922,7 @@ pub fn parse_num_coerce(input: &Value) -> Result<f64, Errors> {
 }
 
 /// Validates a `NumCustomMsg` like `NumCustomMsg.safeParse` in Node.
-pub fn parse_num_custom_msg(input: &Value) -> Result<f64, Errors> {
+pub fn parse_num_custom_msg(input: &Value) -> Result<i64, Errors> {
     let mut ctx = Ctx::new();
     let out = p_num_custom_msg(&mut ctx, Some(input));
     ctx.finish(out)

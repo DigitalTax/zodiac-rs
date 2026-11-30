@@ -80,7 +80,10 @@ module (`hooks::<module>`) to the crate.
 
 ### Known differences
 
-- Number outputs: a schema with `.int()` yields `f64`, not `i64`, because Zod accepts `1e20` as an integer.
+- Number outputs: a schema with `.int()` yields `f64`, because Zod accepts `1e20` as an integer. It yields `i64`
+  only when its own bounds make every accepted value a safe integer (both a `min`/`gt` and a `max`/`lt` within
+  ±(2^53−1)) and no `refine`/`transform`/`preprocess` wraps it, directly or through a parent, so a hook never sees a
+  dirty value (`2.5`, out of range) truncated.
 - The generated crate needs `serde_json` with the `preserve_order` and `float_roundtrip` features (the
   `zodiac-rs` crate enables them, and Cargo unifies features).
 - `\p{...}` (with `u`) is limited to general categories and uses the Unicode tables of the Rust `regex` crate,
@@ -98,7 +101,7 @@ module (`hooks::<module>`) to the crate.
 | --- | --- |
 | `z.string()` and `z.coerce.string()` | yes |
 | string `min` `max` `length` `email` `uuid` `regex` `datetime` `startsWith` `endsWith` `trim` `toLowerCase` `toUpperCase` | yes, with custom messages |
-| `z.number()` and `z.coerce.number()` | yes, always `f64` (also with `int()`) |
+| `z.number()` and `z.coerce.number()` | yes: `f64`; `i64` for a bounded `.int()` (see Known differences) |
 | number `int` `min` `max` `gt` `gte` `lt` `lte` `positive` `negative` `nonnegative` `nonpositive` `finite` | yes |
 | `z.boolean()` and `z.coerce.boolean()` | yes |
 | `z.enum([...])` | yes (Rust enum) |

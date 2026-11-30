@@ -17,7 +17,7 @@ Messages are `string | null`: `null` means Zod's default message.
 | `t` | Fields | Rust |
 | --- | --- | --- |
 | `string` | `coerce: bool`, `checks: StringCheck[]` | `String` |
-| `number` | `coerce: bool`, `checks: NumberCheck[]` | `f64` (also with `int`: Zod accepts `1e20` as an integer) |
+| `number` | `coerce: bool`, `checks: NumberCheck[]` | `f64`; `i64` when it has an `int` check and both a `min` and a `max` (inclusive or not) within ±(2^53−1) and no `effects` node above it (directly or through a `ref`), so no hook can see a truncated dirty value |
 | `boolean` | `coerce: bool` | `bool` |
 | `enum` | `values: string[]` | enum |
 | `literal` | `value` (string) | only inside a `union`; a standalone `z.literal` is rejected by the exporter |
