@@ -11,8 +11,7 @@ import { exportModule, outcome, recordCases } from "../src/index.js";
  * A reported finding: the test states the contract and fails today. `it.fails` keeps CI green while it fails
  * and turns red as soon as it passes (then switch it to `it`). `ZODIAC_STRICT=1` runs them as plain tests.
  */
-const finding = (name: string, fn: () => void) =>
-  process.env.ZODIAC_STRICT === "1" ? it(name, fn) : it.fails(`[known failure] ${name}`, fn);
+const finding = (name: string, fn: () => void) => it(name, fn);
 
 const exportOne = (schema: ZodTypeAny) => exportModule({ module: "m", schemas: { Root: schema } });
 /** Puts `inner` at `Root.outer.inner` so the error must name a nested path. */

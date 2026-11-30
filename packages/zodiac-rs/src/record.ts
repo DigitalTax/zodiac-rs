@@ -16,7 +16,8 @@ export type Expected = Record<string, Record<string, Outcome>>;
 export function outcome(schema: ZodTypeAny, input: unknown): Outcome {
   const result = schema.safeParse(input);
   if (result.success) return { ok: result.data as unknown };
-  const fieldErrors: Record<string, string[]> = {};
+  // No prototype: a path called `constructor` or `__proto__` must be an ordinary key.
+  const fieldErrors = Object.create(null) as Record<string, string[]>;
   for (const issue of result.error.issues) {
     const key = issue.path.join(".") || "root";
     (fieldErrors[key] ??= []).push(issue.message);
@@ -31,7 +32,7 @@ export function outcome(schema: ZodTypeAny, input: unknown): Outcome {
  * @throws if `cases` names a schema that is not in `schemas`.
  */
 export function recordCases(schemas: Record<string, ZodTypeAny>, cases: Cases): Expected {
-  const expected: Expected = {};
+  const expected = Object.create(null) as Expected;
   for (const [name, inputs] of Object.entries(cases)) {
     const schema = schemas[name];
     if (!schema) throw new Error(`cases name the schema ${name}, which is not in \`schemas\``);
