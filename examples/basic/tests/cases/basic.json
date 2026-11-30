@@ -1,0 +1,528 @@
+{
+  "Address": {
+    "ok": {
+      "street": "Main St 1",
+      "city": "Madrid",
+      "postalCode": "28001"
+    },
+    "trims_text": {
+      "street": "  Main St  ",
+      "city": " Madrid ",
+      "postalCode": "28001"
+    },
+    "unknown_keys": {
+      "street": "a",
+      "city": "b",
+      "postalCode": "28001",
+      "extra": 1,
+      "more": 2
+    },
+    "bad_postal_code": {
+      "street": "a",
+      "city": "b",
+      "postalCode": "2800"
+    },
+    "postal_code_unicode_digits": {
+      "street": "a",
+      "city": "b",
+      "postalCode": "２８００１"
+    },
+    "blank_city_custom_message": {
+      "street": "a",
+      "city": "   ",
+      "postalCode": "28001"
+    },
+    "missing_everything": {},
+    "not_an_object": 5,
+    "null_input": null,
+    "array_input": []
+  },
+  "CreateUser": {
+    "minimal": {
+      "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+      "email": "ana@digitaltax.es",
+      "name": "Ana",
+      "tags": [
+        "a"
+      ],
+      "address": {
+        "street": "s",
+        "city": "c",
+        "postalCode": "28001"
+      },
+      "createdAt": "2026-01-01T10:00:00Z"
+    },
+    "full": {
+      "id": "1A044291-9BE7-43B9-896B-60023B8EA8D3",
+      "email": "  Ana.Lopez@DigitalTax.es ",
+      "name": "  Ana López  ",
+      "role": "admin",
+      "phone": "+34600000000",
+      "nickname": "  anita ",
+      "tags": [
+        " a ",
+        "b",
+        "c"
+      ],
+      "address": {
+        "street": "s",
+        "city": "c",
+        "postalCode": "28001"
+      },
+      "createdAt": "2026-01-01T10:00:00.123+01:00"
+    },
+    "phone_null": {
+      "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+      "email": "ana@digitaltax.es",
+      "name": "Ana",
+      "tags": [
+        "a"
+      ],
+      "address": {
+        "street": "s",
+        "city": "c",
+        "postalCode": "28001"
+      },
+      "createdAt": "2026-01-01T10:00:00Z",
+      "phone": null
+    },
+    "phone_too_short": {
+      "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+      "email": "ana@digitaltax.es",
+      "name": "Ana",
+      "tags": [
+        "a"
+      ],
+      "address": {
+        "street": "s",
+        "city": "c",
+        "postalCode": "28001"
+      },
+      "createdAt": "2026-01-01T10:00:00Z",
+      "phone": "123"
+    },
+    "phone_wrong_type": {
+      "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+      "email": "ana@digitaltax.es",
+      "name": "Ana",
+      "tags": [
+        "a"
+      ],
+      "address": {
+        "street": "s",
+        "city": "c",
+        "postalCode": "28001"
+      },
+      "createdAt": "2026-01-01T10:00:00Z",
+      "phone": 123456789
+    },
+    "everything_wrong": {
+      "id": "nope",
+      "email": "a..b@x.es",
+      "name": "   ",
+      "role": "owner",
+      "tags": [],
+      "address": {
+        "street": "",
+        "city": "",
+        "postalCode": "1",
+        "extra": true
+      },
+      "createdAt": "yesterday"
+    },
+    "missing_required": {},
+    "name_trimmed_to_empty": {
+      "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+      "email": "ana@digitaltax.es",
+      "name": "   ﻿ ",
+      "tags": [
+        "a"
+      ],
+      "address": {
+        "street": "s",
+        "city": "c",
+        "postalCode": "28001"
+      },
+      "createdAt": "2026-01-01T10:00:00Z"
+    },
+    "name_51_chars": {
+      "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+      "email": "ana@digitaltax.es",
+      "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "tags": [
+        "a"
+      ],
+      "address": {
+        "street": "s",
+        "city": "c",
+        "postalCode": "28001"
+      },
+      "createdAt": "2026-01-01T10:00:00Z"
+    },
+    "name_utf16_length": {
+      "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+      "email": "ana@digitaltax.es",
+      "name": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+      "tags": [
+        "a"
+      ],
+      "address": {
+        "street": "s",
+        "city": "c",
+        "postalCode": "28001"
+      },
+      "createdAt": "2026-01-01T10:00:00Z"
+    },
+    "name_exactly_50": {
+      "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+      "email": "ana@digitaltax.es",
+      "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "tags": [
+        "a"
+      ],
+      "address": {
+        "street": "s",
+        "city": "c",
+        "postalCode": "28001"
+      },
+      "createdAt": "2026-01-01T10:00:00Z"
+    },
+    "email_uppercase": {
+      "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+      "email": "ANA@DIGITALTAX.ES",
+      "name": "Ana",
+      "tags": [
+        "a"
+      ],
+      "address": {
+        "street": "s",
+        "city": "c",
+        "postalCode": "28001"
+      },
+      "createdAt": "2026-01-01T10:00:00Z"
+    },
+    "email_no_tld": {
+      "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+      "email": "ana@digitaltax",
+      "name": "Ana",
+      "tags": [
+        "a"
+      ],
+      "address": {
+        "street": "s",
+        "city": "c",
+        "postalCode": "28001"
+      },
+      "createdAt": "2026-01-01T10:00:00Z"
+    },
+    "email_leading_dot": {
+      "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+      "email": ".ana@digitaltax.es",
+      "name": "Ana",
+      "tags": [
+        "a"
+      ],
+      "address": {
+        "street": "s",
+        "city": "c",
+        "postalCode": "28001"
+      },
+      "createdAt": "2026-01-01T10:00:00Z"
+    },
+    "role_default": {
+      "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+      "email": "ana@digitaltax.es",
+      "name": "Ana",
+      "tags": [
+        "a"
+      ],
+      "address": {
+        "street": "s",
+        "city": "c",
+        "postalCode": "28001"
+      },
+      "createdAt": "2026-01-01T10:00:00Z"
+    },
+    "role_unknown": {
+      "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+      "email": "ana@digitaltax.es",
+      "name": "Ana",
+      "tags": [
+        "a"
+      ],
+      "address": {
+        "street": "s",
+        "city": "c",
+        "postalCode": "28001"
+      },
+      "createdAt": "2026-01-01T10:00:00Z",
+      "role": "owner"
+    },
+    "role_wrong_type": {
+      "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+      "email": "ana@digitaltax.es",
+      "name": "Ana",
+      "tags": [
+        "a"
+      ],
+      "address": {
+        "street": "s",
+        "city": "c",
+        "postalCode": "28001"
+      },
+      "createdAt": "2026-01-01T10:00:00Z",
+      "role": 3
+    },
+    "tags_empty": {
+      "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+      "email": "ana@digitaltax.es",
+      "name": "Ana",
+      "tags": [],
+      "address": {
+        "street": "s",
+        "city": "c",
+        "postalCode": "28001"
+      },
+      "createdAt": "2026-01-01T10:00:00Z"
+    },
+    "tags_too_many": {
+      "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+      "email": "ana@digitaltax.es",
+      "name": "Ana",
+      "tags": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "address": {
+        "street": "s",
+        "city": "c",
+        "postalCode": "28001"
+      },
+      "createdAt": "2026-01-01T10:00:00Z"
+    },
+    "tags_blank_item_and_wrong_type": {
+      "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+      "email": "ana@digitaltax.es",
+      "name": "Ana",
+      "tags": [
+        "a",
+        "  ",
+        5
+      ],
+      "address": {
+        "street": "s",
+        "city": "c",
+        "postalCode": "28001"
+      },
+      "createdAt": "2026-01-01T10:00:00Z"
+    },
+    "tags_not_array": {
+      "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+      "email": "ana@digitaltax.es",
+      "name": "Ana",
+      "tags": "a",
+      "address": {
+        "street": "s",
+        "city": "c",
+        "postalCode": "28001"
+      },
+      "createdAt": "2026-01-01T10:00:00Z"
+    },
+    "address_nested_errors": {
+      "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+      "email": "ana@digitaltax.es",
+      "name": "Ana",
+      "tags": [
+        "a"
+      ],
+      "address": {
+        "street": "",
+        "city": "c",
+        "postalCode": "abc",
+        "x": 1
+      },
+      "createdAt": "2026-01-01T10:00:00Z"
+    },
+    "address_missing": {
+      "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+      "email": "ana@digitaltax.es",
+      "name": "Ana",
+      "tags": [
+        "a"
+      ],
+      "createdAt": "2026-01-01T10:00:00Z"
+    },
+    "created_at_without_offset": {
+      "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+      "email": "ana@digitaltax.es",
+      "name": "Ana",
+      "tags": [
+        "a"
+      ],
+      "address": {
+        "street": "s",
+        "city": "c",
+        "postalCode": "28001"
+      },
+      "createdAt": "2026-01-01T10:00:00"
+    },
+    "created_at_offset_no_colon": {
+      "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+      "email": "ana@digitaltax.es",
+      "name": "Ana",
+      "tags": [
+        "a"
+      ],
+      "address": {
+        "street": "s",
+        "city": "c",
+        "postalCode": "28001"
+      },
+      "createdAt": "2026-01-01T10:00:00+0100"
+    },
+    "created_at_bad_leap_day": {
+      "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+      "email": "ana@digitaltax.es",
+      "name": "Ana",
+      "tags": [
+        "a"
+      ],
+      "address": {
+        "street": "s",
+        "city": "c",
+        "postalCode": "28001"
+      },
+      "createdAt": "2025-02-29T10:00:00Z"
+    },
+    "nickname_blank_after_preprocess": {
+      "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+      "email": "ana@digitaltax.es",
+      "name": "Ana",
+      "tags": [
+        "a"
+      ],
+      "address": {
+        "street": "s",
+        "city": "c",
+        "postalCode": "28001"
+      },
+      "createdAt": "2026-01-01T10:00:00Z",
+      "nickname": "   "
+    },
+    "nickname_wrong_type": {
+      "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+      "email": "ana@digitaltax.es",
+      "name": "Ana",
+      "tags": [
+        "a"
+      ],
+      "address": {
+        "street": "s",
+        "city": "c",
+        "postalCode": "28001"
+      },
+      "createdAt": "2026-01-01T10:00:00Z",
+      "nickname": 5
+    },
+    "body_null": null
+  },
+  "ListUsersQuery": {
+    "empty": {},
+    "ok": {
+      "limit": "20",
+      "offset": "5",
+      "role": "guest",
+      "includeArchived": "true",
+      "updatedSince": "2026-01-01T00:00:00Z"
+    },
+    "limit_text": {
+      "limit": "abc"
+    },
+    "limit_decimal": {
+      "limit": "2.5"
+    },
+    "limit_too_big_and_negative_offset": {
+      "limit": "500",
+      "offset": "-1"
+    },
+    "limit_empty_string": {
+      "limit": ""
+    },
+    "limit_padded": {
+      "limit": "  30 "
+    },
+    "limit_hex": {
+      "limit": "0x10"
+    },
+    "limit_exponent": {
+      "limit": "1e2"
+    },
+    "limit_infinity": {
+      "limit": "Infinity"
+    },
+    "limit_repeated_param": {
+      "limit": [
+        "10",
+        "20"
+      ]
+    },
+    "limit_number": {
+      "limit": 7
+    },
+    "limit_null": {
+      "limit": null
+    },
+    "limit_bool": {
+      "limit": true
+    },
+    "include_false": {
+      "includeArchived": "false"
+    },
+    "include_bad": {
+      "includeArchived": "yes"
+    },
+    "include_boolean_not_text": {
+      "includeArchived": true
+    },
+    "role_bad": {
+      "role": "root"
+    },
+    "updated_since_offset": {
+      "updatedSince": "2026-03-04T05:06:07.089+01:00"
+    },
+    "updated_since_no_seconds": {
+      "updatedSince": "2026-03-04T05:06Z"
+    },
+    "updated_since_bad": {
+      "updatedSince": "2026-03-04"
+    },
+    "updated_since_null": {
+      "updatedSince": null
+    },
+    "not_an_object": "limit=5"
+  },
+  "DateRange": {
+    "ok": {
+      "from": "2026-01-01T00:00:00Z",
+      "to": "2026-02-01T00:00:00Z"
+    },
+    "equal": {
+      "from": "2026-01-01T00:00:00Z",
+      "to": "2026-01-01T00:00:00Z"
+    },
+    "reversed": {
+      "from": "2026-02-01T00:00:00Z",
+      "to": "2026-01-01T00:00:00Z"
+    },
+    "bad_format_skips_refine": {
+      "from": "2026-02-01",
+      "to": "2026-01-01T00:00:00Z"
+    },
+    "missing": {
+      "from": "2026-01-01T00:00:00Z"
+    },
+    "not_an_object": "x"
+  }
+}

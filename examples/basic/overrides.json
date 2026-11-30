@@ -1,0 +1,4 @@
+{
+  "list_users_query__updated_since__transform_0": "zodiac_rs::JsDate",
+  "list_users_query__include_archived__transform_0": "bool"
+}

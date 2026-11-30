@@ -1,0 +1,619 @@
+{
+  "Address": {
+    "ok": {
+      "ok": {
+        "street": "Main St 1",
+        "city": "Madrid",
+        "postalCode": "28001"
+      }
+    },
+    "trims_text": {
+      "ok": {
+        "street": "Main St",
+        "city": "Madrid",
+        "postalCode": "28001"
+      }
+    },
+    "unknown_keys": {
+      "fieldErrors": {
+        "root": [
+          "Unrecognized key(s) in object: 'extra', 'more'"
+        ]
+      }
+    },
+    "bad_postal_code": {
+      "fieldErrors": {
+        "postalCode": [
+          "Invalid postal code"
+        ]
+      }
+    },
+    "postal_code_unicode_digits": {
+      "fieldErrors": {
+        "postalCode": [
+          "Invalid postal code"
+        ]
+      }
+    },
+    "blank_city_custom_message": {
+      "fieldErrors": {
+        "city": [
+          "City is required"
+        ]
+      }
+    },
+    "missing_everything": {
+      "fieldErrors": {
+        "street": [
+          "Required"
+        ],
+        "city": [
+          "Required"
+        ],
+        "postalCode": [
+          "Required"
+        ]
+      }
+    },
+    "not_an_object": {
+      "fieldErrors": {
+        "root": [
+          "Expected object, received number"
+        ]
+      }
+    },
+    "null_input": {
+      "fieldErrors": {
+        "root": [
+          "Expected object, received null"
+        ]
+      }
+    },
+    "array_input": {
+      "fieldErrors": {
+        "root": [
+          "Expected object, received array"
+        ]
+      }
+    }
+  },
+  "CreateUser": {
+    "minimal": {
+      "ok": {
+        "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+        "email": "ana@digitaltax.es",
+        "name": "Ana",
+        "role": "member",
+        "tags": [
+          "a"
+        ],
+        "address": {
+          "street": "s",
+          "city": "c",
+          "postalCode": "28001"
+        },
+        "createdAt": "2026-01-01T10:00:00Z"
+      }
+    },
+    "full": {
+      "ok": {
+        "id": "1A044291-9BE7-43B9-896B-60023B8EA8D3",
+        "email": "ana.lopez@digitaltax.es",
+        "name": "Ana López",
+        "role": "admin",
+        "phone": "+34600000000",
+        "nickname": "anita",
+        "tags": [
+          "a",
+          "b",
+          "c"
+        ],
+        "address": {
+          "street": "s",
+          "city": "c",
+          "postalCode": "28001"
+        },
+        "createdAt": "2026-01-01T10:00:00.123+01:00"
+      }
+    },
+    "phone_null": {
+      "ok": {
+        "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+        "email": "ana@digitaltax.es",
+        "name": "Ana",
+        "role": "member",
+        "phone": null,
+        "tags": [
+          "a"
+        ],
+        "address": {
+          "street": "s",
+          "city": "c",
+          "postalCode": "28001"
+        },
+        "createdAt": "2026-01-01T10:00:00Z"
+      }
+    },
+    "phone_too_short": {
+      "fieldErrors": {
+        "phone": [
+          "String must contain at least 6 character(s)"
+        ]
+      }
+    },
+    "phone_wrong_type": {
+      "fieldErrors": {
+        "phone": [
+          "Expected string, received number"
+        ]
+      }
+    },
+    "everything_wrong": {
+      "fieldErrors": {
+        "id": [
+          "Invalid uuid"
+        ],
+        "email": [
+          "Invalid email"
+        ],
+        "name": [
+          "String must contain at least 1 character(s)"
+        ],
+        "role": [
+          "Invalid enum value. Expected 'admin' | 'member' | 'guest', received 'owner'"
+        ],
+        "tags": [
+          "Array must contain at least 1 element(s)"
+        ],
+        "address.street": [
+          "String must contain at least 1 character(s)"
+        ],
+        "address.city": [
+          "City is required"
+        ],
+        "address.postalCode": [
+          "Invalid postal code"
+        ],
+        "address": [
+          "Unrecognized key(s) in object: 'extra'"
+        ],
+        "createdAt": [
+          "Invalid datetime"
+        ]
+      }
+    },
+    "missing_required": {
+      "fieldErrors": {
+        "id": [
+          "Required"
+        ],
+        "email": [
+          "Required"
+        ],
+        "name": [
+          "Required"
+        ],
+        "tags": [
+          "Required"
+        ],
+        "address": [
+          "Required"
+        ],
+        "createdAt": [
+          "Required"
+        ]
+      }
+    },
+    "name_trimmed_to_empty": {
+      "fieldErrors": {
+        "name": [
+          "String must contain at least 1 character(s)"
+        ]
+      }
+    },
+    "name_51_chars": {
+      "fieldErrors": {
+        "name": [
+          "String must contain at most 50 character(s)"
+        ]
+      }
+    },
+    "name_utf16_length": {
+      "fieldErrors": {
+        "name": [
+          "String must contain at most 50 character(s)"
+        ]
+      }
+    },
+    "name_exactly_50": {
+      "ok": {
+        "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+        "email": "ana@digitaltax.es",
+        "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "role": "member",
+        "tags": [
+          "a"
+        ],
+        "address": {
+          "street": "s",
+          "city": "c",
+          "postalCode": "28001"
+        },
+        "createdAt": "2026-01-01T10:00:00Z"
+      }
+    },
+    "email_uppercase": {
+      "ok": {
+        "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+        "email": "ana@digitaltax.es",
+        "name": "Ana",
+        "role": "member",
+        "tags": [
+          "a"
+        ],
+        "address": {
+          "street": "s",
+          "city": "c",
+          "postalCode": "28001"
+        },
+        "createdAt": "2026-01-01T10:00:00Z"
+      }
+    },
+    "email_no_tld": {
+      "fieldErrors": {
+        "email": [
+          "Invalid email"
+        ]
+      }
+    },
+    "email_leading_dot": {
+      "fieldErrors": {
+        "email": [
+          "Invalid email"
+        ]
+      }
+    },
+    "role_default": {
+      "ok": {
+        "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+        "email": "ana@digitaltax.es",
+        "name": "Ana",
+        "role": "member",
+        "tags": [
+          "a"
+        ],
+        "address": {
+          "street": "s",
+          "city": "c",
+          "postalCode": "28001"
+        },
+        "createdAt": "2026-01-01T10:00:00Z"
+      }
+    },
+    "role_unknown": {
+      "fieldErrors": {
+        "role": [
+          "Invalid enum value. Expected 'admin' | 'member' | 'guest', received 'owner'"
+        ]
+      }
+    },
+    "role_wrong_type": {
+      "fieldErrors": {
+        "role": [
+          "Expected 'admin' | 'member' | 'guest', received number"
+        ]
+      }
+    },
+    "tags_empty": {
+      "fieldErrors": {
+        "tags": [
+          "Array must contain at least 1 element(s)"
+        ]
+      }
+    },
+    "tags_too_many": {
+      "fieldErrors": {
+        "tags": [
+          "Array must contain at most 3 element(s)"
+        ]
+      }
+    },
+    "tags_blank_item_and_wrong_type": {
+      "fieldErrors": {
+        "tags.1": [
+          "String must contain at least 1 character(s)"
+        ],
+        "tags.2": [
+          "Expected string, received number"
+        ]
+      }
+    },
+    "tags_not_array": {
+      "fieldErrors": {
+        "tags": [
+          "Expected array, received string"
+        ]
+      }
+    },
+    "address_nested_errors": {
+      "fieldErrors": {
+        "address.street": [
+          "String must contain at least 1 character(s)"
+        ],
+        "address.postalCode": [
+          "Invalid postal code"
+        ],
+        "address": [
+          "Unrecognized key(s) in object: 'x'"
+        ]
+      }
+    },
+    "address_missing": {
+      "fieldErrors": {
+        "address": [
+          "Required"
+        ]
+      }
+    },
+    "created_at_without_offset": {
+      "fieldErrors": {
+        "createdAt": [
+          "Invalid datetime"
+        ]
+      }
+    },
+    "created_at_offset_no_colon": {
+      "ok": {
+        "id": "1a044291-9be7-43b9-896b-60023b8ea8d3",
+        "email": "ana@digitaltax.es",
+        "name": "Ana",
+        "role": "member",
+        "tags": [
+          "a"
+        ],
+        "address": {
+          "street": "s",
+          "city": "c",
+          "postalCode": "28001"
+        },
+        "createdAt": "2026-01-01T10:00:00+0100"
+      }
+    },
+    "created_at_bad_leap_day": {
+      "fieldErrors": {
+        "createdAt": [
+          "Invalid datetime"
+        ]
+      }
+    },
+    "nickname_blank_after_preprocess": {
+      "fieldErrors": {
+        "nickname": [
+          "String must contain at least 1 character(s)"
+        ]
+      }
+    },
+    "nickname_wrong_type": {
+      "fieldErrors": {
+        "nickname": [
+          "Expected string, received number"
+        ]
+      }
+    },
+    "body_null": {
+      "fieldErrors": {
+        "root": [
+          "Expected object, received null"
+        ]
+      }
+    }
+  },
+  "ListUsersQuery": {
+    "empty": {
+      "ok": {
+        "limit": 20,
+        "offset": 0
+      }
+    },
+    "ok": {
+      "ok": {
+        "limit": 20,
+        "offset": 5,
+        "role": "guest",
+        "includeArchived": true,
+        "updatedSince": "2026-01-01T00:00:00.000Z"
+      }
+    },
+    "limit_text": {
+      "fieldErrors": {
+        "limit": [
+          "Expected number, received nan"
+        ]
+      }
+    },
+    "limit_decimal": {
+      "fieldErrors": {
+        "limit": [
+          "Expected integer, received float"
+        ]
+      }
+    },
+    "limit_too_big_and_negative_offset": {
+      "fieldErrors": {
+        "limit": [
+          "Number must be less than or equal to 100"
+        ],
+        "offset": [
+          "Number must be greater than or equal to 0"
+        ]
+      }
+    },
+    "limit_empty_string": {
+      "fieldErrors": {
+        "limit": [
+          "Number must be greater than or equal to 1"
+        ]
+      }
+    },
+    "limit_padded": {
+      "ok": {
+        "limit": 30,
+        "offset": 0
+      }
+    },
+    "limit_hex": {
+      "ok": {
+        "limit": 16,
+        "offset": 0
+      }
+    },
+    "limit_exponent": {
+      "ok": {
+        "limit": 100,
+        "offset": 0
+      }
+    },
+    "limit_infinity": {
+      "fieldErrors": {
+        "limit": [
+          "Expected integer, received float",
+          "Number must be less than or equal to 100"
+        ]
+      }
+    },
+    "limit_repeated_param": {
+      "fieldErrors": {
+        "limit": [
+          "Expected number, received nan"
+        ]
+      }
+    },
+    "limit_number": {
+      "ok": {
+        "limit": 7,
+        "offset": 0
+      }
+    },
+    "limit_null": {
+      "fieldErrors": {
+        "limit": [
+          "Number must be greater than or equal to 1"
+        ]
+      }
+    },
+    "limit_bool": {
+      "ok": {
+        "limit": 1,
+        "offset": 0
+      }
+    },
+    "include_false": {
+      "ok": {
+        "limit": 20,
+        "offset": 0,
+        "includeArchived": false
+      }
+    },
+    "include_bad": {
+      "fieldErrors": {
+        "includeArchived": [
+          "Invalid input"
+        ]
+      }
+    },
+    "include_boolean_not_text": {
+      "fieldErrors": {
+        "includeArchived": [
+          "Invalid input"
+        ]
+      }
+    },
+    "role_bad": {
+      "fieldErrors": {
+        "role": [
+          "Invalid enum value. Expected 'admin' | 'member' | 'guest', received 'root'"
+        ]
+      }
+    },
+    "updated_since_offset": {
+      "ok": {
+        "limit": 20,
+        "offset": 0,
+        "updatedSince": "2026-03-04T04:06:07.089Z"
+      }
+    },
+    "updated_since_no_seconds": {
+      "ok": {
+        "limit": 20,
+        "offset": 0,
+        "updatedSince": "2026-03-04T05:06:00.000Z"
+      }
+    },
+    "updated_since_bad": {
+      "fieldErrors": {
+        "updatedSince": [
+          "Invalid datetime"
+        ]
+      }
+    },
+    "updated_since_null": {
+      "fieldErrors": {
+        "updatedSince": [
+          "Expected string, received null"
+        ]
+      }
+    },
+    "not_an_object": {
+      "fieldErrors": {
+        "root": [
+          "Expected object, received string"
+        ]
+      }
+    }
+  },
+  "DateRange": {
+    "ok": {
+      "ok": {
+        "from": "2026-01-01T00:00:00Z",
+        "to": "2026-02-01T00:00:00Z"
+      }
+    },
+    "equal": {
+      "ok": {
+        "from": "2026-01-01T00:00:00Z",
+        "to": "2026-01-01T00:00:00Z"
+      }
+    },
+    "reversed": {
+      "fieldErrors": {
+        "to": [
+          "to must not be before from"
+        ]
+      }
+    },
+    "bad_format_skips_refine": {
+      "fieldErrors": {
+        "from": [
+          "Invalid datetime"
+        ],
+        "to": [
+          "to must not be before from"
+        ]
+      }
+    },
+    "missing": {
+      "fieldErrors": {
+        "to": [
+          "Required"
+        ]
+      }
+    },
+    "not_an_object": {
+      "fieldErrors": {
+        "root": [
+          "Expected object, received string"
+        ]
+      }
+    }
+  }
+}

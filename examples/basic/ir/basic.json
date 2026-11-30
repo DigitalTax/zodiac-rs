@@ -1,0 +1,460 @@
+{
+  "irVersion": 1,
+  "module": "basic",
+  "defs": {
+    "Role": {
+      "t": "enum",
+      "values": [
+        "admin",
+        "member",
+        "guest"
+      ]
+    },
+    "Address": {
+      "t": "object",
+      "unknownKeys": "strict",
+      "shape": [
+        {
+          "key": "street",
+          "node": {
+            "t": "string",
+            "coerce": false,
+            "checks": [
+              {
+                "kind": "trim"
+              },
+              {
+                "kind": "min",
+                "value": 1,
+                "message": null
+              }
+            ]
+          }
+        },
+        {
+          "key": "city",
+          "node": {
+            "t": "string",
+            "coerce": false,
+            "checks": [
+              {
+                "kind": "trim"
+              },
+              {
+                "kind": "min",
+                "value": 1,
+                "message": "City is required"
+              }
+            ]
+          }
+        },
+        {
+          "key": "postalCode",
+          "node": {
+            "t": "string",
+            "coerce": false,
+            "checks": [
+              {
+                "kind": "regex",
+                "source": "^\\d{5}$",
+                "flags": "",
+                "message": "Invalid postal code"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "schemas": [
+    {
+      "name": "Address",
+      "node": {
+        "t": "object",
+        "unknownKeys": "strict",
+        "shape": [
+          {
+            "key": "street",
+            "node": {
+              "t": "string",
+              "coerce": false,
+              "checks": [
+                {
+                  "kind": "trim"
+                },
+                {
+                  "kind": "min",
+                  "value": 1,
+                  "message": null
+                }
+              ]
+            }
+          },
+          {
+            "key": "city",
+            "node": {
+              "t": "string",
+              "coerce": false,
+              "checks": [
+                {
+                  "kind": "trim"
+                },
+                {
+                  "kind": "min",
+                  "value": 1,
+                  "message": "City is required"
+                }
+              ]
+            }
+          },
+          {
+            "key": "postalCode",
+            "node": {
+              "t": "string",
+              "coerce": false,
+              "checks": [
+                {
+                  "kind": "regex",
+                  "source": "^\\d{5}$",
+                  "flags": "",
+                  "message": "Invalid postal code"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "CreateUser",
+      "node": {
+        "t": "object",
+        "unknownKeys": "strip",
+        "shape": [
+          {
+            "key": "id",
+            "node": {
+              "t": "string",
+              "coerce": false,
+              "checks": [
+                {
+                  "kind": "uuid",
+                  "message": null
+                }
+              ]
+            }
+          },
+          {
+            "key": "email",
+            "node": {
+              "t": "string",
+              "coerce": false,
+              "checks": [
+                {
+                  "kind": "trim"
+                },
+                {
+                  "kind": "toLowerCase"
+                },
+                {
+                  "kind": "email",
+                  "message": null
+                }
+              ]
+            }
+          },
+          {
+            "key": "name",
+            "node": {
+              "t": "string",
+              "coerce": false,
+              "checks": [
+                {
+                  "kind": "trim"
+                },
+                {
+                  "kind": "min",
+                  "value": 1,
+                  "message": null
+                },
+                {
+                  "kind": "max",
+                  "value": 50,
+                  "message": null
+                }
+              ]
+            }
+          },
+          {
+            "key": "role",
+            "node": {
+              "t": "default",
+              "value": "member",
+              "inner": {
+                "t": "ref",
+                "name": "Role"
+              }
+            }
+          },
+          {
+            "key": "phone",
+            "node": {
+              "t": "nullable",
+              "inner": {
+                "t": "optional",
+                "inner": {
+                  "t": "string",
+                  "coerce": false,
+                  "checks": [
+                    {
+                      "kind": "min",
+                      "value": 6,
+                      "message": null
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "key": "nickname",
+            "node": {
+              "t": "optional",
+              "inner": {
+                "t": "effects",
+                "effect": "preprocess",
+                "hook": "create_user__nickname__preprocess_0",
+                "inner": {
+                  "t": "string",
+                  "coerce": false,
+                  "checks": [
+                    {
+                      "kind": "min",
+                      "value": 1,
+                      "message": null
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "key": "tags",
+            "node": {
+              "t": "array",
+              "item": {
+                "t": "string",
+                "coerce": false,
+                "checks": [
+                  {
+                    "kind": "trim"
+                  },
+                  {
+                    "kind": "min",
+                    "value": 1,
+                    "message": null
+                  }
+                ]
+              },
+              "min": {
+                "value": 1
+              },
+              "max": {
+                "value": 3
+              },
+              "exact": null
+            }
+          },
+          {
+            "key": "address",
+            "node": {
+              "t": "ref",
+              "name": "Address"
+            }
+          },
+          {
+            "key": "createdAt",
+            "node": {
+              "t": "string",
+              "coerce": false,
+              "checks": [
+                {
+                  "kind": "datetime",
+                  "offset": true,
+                  "local": false,
+                  "precision": null,
+                  "message": null
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ListUsersQuery",
+      "node": {
+        "t": "object",
+        "unknownKeys": "strip",
+        "shape": [
+          {
+            "key": "limit",
+            "node": {
+              "t": "default",
+              "value": 20,
+              "inner": {
+                "t": "number",
+                "coerce": true,
+                "checks": [
+                  {
+                    "kind": "int",
+                    "message": null
+                  },
+                  {
+                    "kind": "min",
+                    "value": 1,
+                    "inclusive": true,
+                    "message": null
+                  },
+                  {
+                    "kind": "max",
+                    "value": 100,
+                    "inclusive": true,
+                    "message": null
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "key": "offset",
+            "node": {
+              "t": "default",
+              "value": 0,
+              "inner": {
+                "t": "number",
+                "coerce": true,
+                "checks": [
+                  {
+                    "kind": "int",
+                    "message": null
+                  },
+                  {
+                    "kind": "min",
+                    "value": 0,
+                    "inclusive": true,
+                    "message": null
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "key": "role",
+            "node": {
+              "t": "optional",
+              "inner": {
+                "t": "ref",
+                "name": "Role"
+              }
+            }
+          },
+          {
+            "key": "includeArchived",
+            "node": {
+              "t": "optional",
+              "inner": {
+                "t": "effects",
+                "effect": "transform",
+                "hook": "list_users_query__include_archived__transform_0",
+                "inner": {
+                  "t": "union",
+                  "options": [
+                    {
+                      "t": "literal",
+                      "value": "true"
+                    },
+                    {
+                      "t": "literal",
+                      "value": "false"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "key": "updatedSince",
+            "node": {
+              "t": "optional",
+              "inner": {
+                "t": "effects",
+                "effect": "transform",
+                "hook": "list_users_query__updated_since__transform_0",
+                "inner": {
+                  "t": "string",
+                  "coerce": false,
+                  "checks": [
+                    {
+                      "kind": "datetime",
+                      "offset": true,
+                      "local": false,
+                      "precision": null,
+                      "message": null
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "DateRange",
+      "node": {
+        "t": "effects",
+        "effect": "refinement",
+        "hook": "date_range__refine_0",
+        "inner": {
+          "t": "object",
+          "unknownKeys": "strip",
+          "shape": [
+            {
+              "key": "from",
+              "node": {
+                "t": "string",
+                "coerce": false,
+                "checks": [
+                  {
+                    "kind": "datetime",
+                    "offset": false,
+                    "local": false,
+                    "precision": null,
+                    "message": null
+                  }
+                ]
+              }
+            },
+            {
+              "key": "to",
+              "node": {
+                "t": "string",
+                "coerce": false,
+                "checks": [
+                  {
+                    "kind": "datetime",
+                    "offset": false,
+                    "local": false,
+                    "precision": null,
+                    "message": null
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

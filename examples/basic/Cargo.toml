@@ -1,0 +1,17 @@
+[package]
+name = "zodiac-rs-example-basic"
+version = "0.0.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "End-to-end example: Zod schemas -> IR -> generated Rust -> hooks -> conformance test."
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+zodiac-rs = { path = "../../crates/zodiac-rs" }
+
+[lints]
+workspace = true
